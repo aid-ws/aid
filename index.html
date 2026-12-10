@@ -491,11 +491,135 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
   }
 }
 
+
+/* ===== PC 메뉴: 사업소개 페이지와 동일한 스타일 ===== */
+@media (min-width:951px){
+  .brand-logo{
+    display:block;
+    width:auto;
+    height:38px;
+    max-width:190px;
+    object-fit:contain;
+  }
+  .nav{
+    width:min(660px, calc(100% - 360px));
+    max-width:660px;
+    flex:0 1 660px;
+    margin-left:auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+    justify-content:initial;
+    gap:0;
+  }
+  .nav-group{
+    width:100%;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+  }
+  .nav-group>.nav-top{
+    position:relative;
+    display:inline-flex;
+    width:max-content;
+    max-width:100%;
+    height:auto;
+    align-self:center;
+    padding:6px 0;
+    justify-content:flex-start;
+    text-align:left;
+    white-space:nowrap;
+    color:#26364d;
+    font-size:15px;
+    font-weight:500;
+  }
+  .nav-group>.nav-top:after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:auto;
+    bottom:-2px;
+    width:100%;
+    height:2px;
+    background:#1769d2;
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .2s;
+  }
+  .nav-group>.nav-top:hover:after,
+  .nav-group>.nav-top:focus-visible:after{
+    transform:scaleX(1);
+  }
+  .mega-menu{
+    position:fixed;
+    top:78px;
+    left:0;
+    width:100vw;
+    padding:24px 0 30px;
+    background:rgba(25,38,72,.08);
+    color:#101d35;
+    z-index:90;
+    box-shadow:0 16px 28px #101d3515;
+    backdrop-filter:blur(12px) saturate(1.2);
+    -webkit-backdrop-filter:blur(12px) saturate(1.2);
+  }
+  .mega-menu-inner{
+    width:min(660px, calc(100% - 360px));
+    max-width:660px;
+    margin:0 5% 0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:0;
+    row-gap:0;
+    justify-content:initial;
+  }
+  .mega-column{
+    width:100%;
+    min-width:0;
+    max-width:none;
+    text-align:left;
+  }
+  .mega-column ul{
+    width:100%;
+    justify-items:start;
+    gap:14px;
+  }
+  .mega-column li{
+    width:100%;
+    white-space:nowrap;
+  }
+  .mega-column li a{
+    display:inline-block;
+    width:auto;
+    color:#101d35;
+    font-size:14px;
+    font-weight:400;
+    line-height:1.55;
+    letter-spacing:-.025em;
+    white-space:nowrap;
+  }
+  .mega-column li a:hover,
+  .mega-column li a:focus{
+    color:#1769d2;
+    transform:translateY(-1px);
+  }
+}
+@media (max-width:950px){
+  .brand-logo{
+    display:block;
+    width:auto;
+    height:32px;
+    max-width:150px;
+    object-fit:contain;
+  }
+}
+
 </style>
 </head>
 <body>
 <header class="header">
-  <a class="brand" href="#/" aria-label="홈으로"><b>WOOSONG<span>.</span></b><small>AID 전환 중점<br>전문대학 지원사업</small></a>
+  <a class="brand" href="#/" aria-label="홈으로"><img class="brand-logo" src="wsi_logo.png" alt="우송정보대학 로고"><small>AID 전환 중점<br>전문대학 지원사업</small></a>
   <nav class="nav" id="mainNav" aria-label="주요 메뉴">
     <div class="nav-group"><a class="nav-top" href="woosong_aid_about.html">AID사업단</a></div>
     <div class="nav-group"><a class="nav-top" href="#notice">공지사항</a></div>
