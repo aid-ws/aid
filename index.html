@@ -1,4343 +1,920 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AIDX 사업단 | 에이아이디(AID) 전환 중점 전문대학 지원사업 (대전보건대 × 우송정보대)</title>
-  <meta name="description" content="2026학년도 교육부 · 한국연구재단 선정 에이아이디(AID, AI+Digital) 전환 중점 전문대학 지원사업 - 대전보건대학교(주관)와 우송정보대학(참여) 연합 사업단 공식 포털">
-  
-  <!-- Pretendard & Inter Web Fonts -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Embedded CSS Stylesheet -->
-  <style>
-    /* ==========================================================================
-       AIDX 사업단 공식 포털 - Modern SaaS Design System
-       Color Palette: Clean Slate & White + Deep Indigo/Violet Accent
-       ========================================================================== */
-
-    :root {
-      /* Brand Primary Colors */
-      --primary-50: #eef2ff;
-      --primary-100: #e0e7ff;
-      --primary-200: #c7d2fe;
-      --primary-500: #6366f1;
-      --primary-600: #4f46e5;
-      --primary-700: #4338ca;
-      --primary-900: #312e81;
-
-      /* Accent & Gradients */
-      --accent-purple: #7c3aed;
-      --accent-blue: #2563eb;
-      --accent-cyan: #06b6d4;
-      --accent-emerald: #10b981;
-      --accent-rose: #f43f5e;
-      --accent-amber: #f59e0b;
-
-      /* Neutral Surface Colors */
-      --bg-main: #ffffff;
-      --bg-alt: #f8fafc;
-      --bg-subtle: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-glass: rgba(255, 255, 255, 0.85);
-
-      /* Borders & Dividers */
-      --border-subtle: #f1f5f9;
-      --border-light: #e2e8f0;
-      --border-medium: #cbd5e1;
-      --border-focus: #6366f1;
-
-      /* Typography Colors */
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-subtle: #64748b;
-      --text-light: #94a3b8;
-      --text-inverse: #ffffff;
-
-      /* Shadows */
-      --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-      --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 4px -1px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 16px 40px -8px rgba(15, 23, 42, 0.12), 0 8px 20px -4px rgba(15, 23, 42, 0.06);
-      --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.25);
-
-      /* Radii */
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --radius-xl: 28px;
-      --radius-full: 9999px;
-
-      /* Transitions */
-      --transition-fast: 0.15s ease;
-      --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-
-      /* Layout */
-      --max-width: 1240px;
-      --header-height: 72px;
-    }
-
-    /* Reset & Base Setup */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: var(--transition-fast);
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      border: none;
-      outline: none;
-    }
-
-    img, svg, iframe {
-      display: block;
-      max-width: 100%;
-    }
-
-    /* Utility Containers */
-    .section-container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .section {
-      padding: 100px 0;
-      position: relative;
-    }
-
-    /* Typography Helpers */
-    .section-header {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 60px;
-    }
-
-    .section-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--primary-600);
-      background: var(--primary-50);
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-      margin-bottom: 16px;
-      border: 1px solid var(--primary-100);
-    }
-
-    .section-tag.locked-tag {
-      color: #dc2626;
-      background: #fef2f2;
-      border-color: #fee2e2;
-    }
-
-    .section-title {
-      font-size: 2.25rem;
-      font-weight: 800;
-      line-height: 1.3;
-      color: var(--text-main);
-      letter-spacing: -0.025em;
-      margin-bottom: 16px;
-    }
-
-    .section-subtitle {
-      font-size: 1.0625rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .gradient-text {
-      background: linear-gradient(135deg, var(--primary-600) 0%, var(--accent-purple) 60%, var(--accent-blue) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* ==========================================================================
-       Buttons & Interactive Elements
-       ========================================================================== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-weight: 600;
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      transition: all var(--transition-normal);
-      white-space: nowrap;
-    }
-
-    .btn i, .btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .btn-sm {
-      padding: 8px 16px;
-      font-size: 0.875rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .btn-md {
-      padding: 12px 22px;
-      font-size: 0.9375rem;
-    }
-
-    .btn-lg {
-      padding: 14px 28px;
-      font-size: 1.0625rem;
-      border-radius: var(--radius-md);
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary-600) 0%, var(--accent-purple) 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.45);
-    }
-
-    .btn-secondary {
-      background: var(--bg-main);
-      color: var(--text-main);
-      border: 1px solid var(--border-light);
-      box-shadow: var(--shadow-xs);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-alt);
-      border-color: var(--border-medium);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text-main);
-      border: 1px solid var(--border-medium);
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-alt);
-      border-color: var(--text-main);
-    }
-
-    .btn-danger {
-      background: #ef4444;
-      color: #ffffff;
-    }
-
-    .btn-danger:hover {
-      background: #dc2626;
-    }
-
-    /* ==========================================================================
-       Announcement Bar
-       ========================================================================== */
-    .announcement-bar {
-      background: linear-gradient(90deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
-      color: #ffffff;
-      font-size: 0.875rem;
-      padding: 8px 16px;
-      position: relative;
-      z-index: 60;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .announcement-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .badge-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 2px 10px;
-      border-radius: var(--radius-full);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .badge-tag i {
-      width: 14px;
-      height: 14px;
-      color: #facc15;
-    }
-
-    .announcement-text {
-      font-weight: 400;
-    }
-
-    .announcement-text strong {
-      font-weight: 700;
-      color: #a5b4fc;
-    }
-
-    .announcement-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: #ffffff;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .announcement-link:hover {
-      color: #c7d2fe;
-    }
-
-    .announcement-link i {
-      width: 14px;
-      height: 14px;
-    }
-
-    /* ==========================================================================
-       Header & Navigation
-       ========================================================================== */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      height: var(--header-height);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-light);
-      transition: all var(--transition-fast);
-    }
-
-    .header-container {
-      max-width: var(--max-width);
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Logo */
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-icon-box {
-      position: relative;
-      width: 40px;
-      height: 40px;
-      background: linear-gradient(135deg, var(--primary-600), var(--accent-purple));
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-weight: 900;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
-    }
-
-    .logo-icon-box.sm {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 0.8125rem;
-    }
-
-    .logo-symbol {
-      font-size: 0.9375rem;
-      letter-spacing: -0.02em;
-    }
-
-    .logo-text-group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .logo-title {
-      font-size: 1.125rem;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .logo-subtitle {
-      font-size: 0.75rem;
-      color: var(--text-subtle);
-      font-weight: 500;
-    }
-
-    /* Nav Menu */
-    .main-nav {
-      display: flex;
-      align-items: center;
-    }
-
-    .nav-list {
-      display: flex;
-      align-items: center;
-      list-style: none;
-      gap: 6px;
-    }
-
-    .nav-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      border-radius: var(--radius-sm);
-      transition: all var(--transition-fast);
-    }
-
-    .nav-item:hover {
-      color: var(--primary-600);
-      background: var(--bg-subtle);
-    }
-
-    .nav-highlight {
-      color: var(--primary-600);
-      background: var(--primary-50);
-      border: 1px solid var(--primary-100);
-    }
-
-    .nav-highlight:hover {
-      background: var(--primary-100);
-      color: var(--primary-700);
-    }
-
-    .nav-icon {
-      width: 15px;
-      height: 15px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .mobile-toggle-btn {
-      display: none;
-      background: transparent;
-      padding: 6px;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .mobile-toggle-btn i {
-      width: 24px;
-      height: 24px;
-    }
-
-    /* Mobile Drawer */
-    .mobile-drawer {
-      display: none;
-      position: absolute;
-      top: var(--header-height);
-      left: 0;
-      width: 100%;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border-light);
-      box-shadow: var(--shadow-lg);
-      padding: 20px 24px;
-    }
-
-    .mobile-drawer.open {
-      display: block;
-    }
-
-    .mobile-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .mobile-nav-link {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--text-main);
-      border-radius: var(--radius-sm);
-      background: var(--bg-alt);
-    }
-
-    .mobile-nav-link.text-primary {
-      color: var(--primary-600);
-      background: var(--primary-50);
-    }
-
-    .mobile-drawer-cta {
-      margin-top: 14px;
-    }
-
-    /* ==========================================================================
-       Hero Section (with 3D Spline Robot)
-       ========================================================================== */
-    .hero-section {
-      padding: 60px 0 80px;
-      background: radial-gradient(circle at 80% 20%, rgba(224, 231, 255, 0.6) 0%, rgba(255, 255, 255, 0) 50%),
-                  radial-gradient(circle at 10% 80%, rgba(243, 232, 255, 0.4) 0%, rgba(255, 255, 255, 0) 40%),
-                  #ffffff;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-bg-glow {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      filter: blur(100px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .glow-top {
-      top: -150px;
-      right: -100px;
-      background: rgba(99, 102, 241, 0.15);
-    }
-
-    .glow-bottom {
-      bottom: -200px;
-      left: -100px;
-      background: rgba(168, 85, 247, 0.12);
-    }
-
-    .hero-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-content {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      background: var(--primary-50);
-      border: 1px solid var(--primary-200);
-      color: var(--primary-700);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--primary-600);
-      border-radius: 50%;
-      box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7);
-      animation: pulse-ring 2s infinite cubic-bezier(0.66, 0, 0, 1);
-    }
-
-    @keyframes pulse-ring {
-      0% {
-        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7);
-      }
-      70% {
-        box-shadow: 0 0 0 10px rgba(79, 70, 229, 0);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
-      }
-    }
-
-    .hero-headline {
-      font-size: 3rem;
-      font-weight: 850;
-      line-height: 1.22;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
-    }
-
-    .hero-subtext {
-      font-size: 1.125rem;
-      color: var(--text-muted);
-      line-height: 1.75;
-      max-width: 600px;
-    }
-
-    .hero-subtext strong {
-      color: var(--text-main);
-      font-weight: 700;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .hero-feature-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .feature-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--bg-alt);
-      border: 1px solid var(--border-light);
-      padding: 6px 12px;
-      border-radius: var(--radius-full);
-    }
-
-    .feature-pill i {
-      width: 14px;
-      height: 14px;
-      color: var(--accent-emerald);
-    }
-
-    /* 3D Spline Robot Frame Wrapper */
-    .hero-visual {
-      position: relative;
-    }
-
-    .spline-card {
-      position: relative;
-      width: 100%;
-      height: 520px;
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .spline-card-header {
-      padding: 14px 20px;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.5);
-      z-index: 10;
-    }
-
-    .spline-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .status-indicator {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
-    .status-indicator.online {
-      background-color: var(--accent-emerald);
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
-    }
-
-    .status-label {
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: -0.01em;
-    }
-
-    .spline-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--text-subtle);
-    }
-
-    .spline-hint i {
-      width: 13px;
-      height: 13px;
-    }
-
-    .spline-frame-wrapper {
-      position: relative;
-      width: 100%;
-      flex: 1;
-      background: radial-gradient(circle at 50% 50%, rgba(238, 242, 255, 0.5) 0%, rgba(255, 255, 255, 0.2) 80%);
-    }
-
-    .spline-frame-wrapper iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      position: relative;
-      z-index: 2;
-    }
-
-    .spline-loading {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: #ffffff;
-      z-index: 1;
-      font-size: 0.875rem;
-      color: var(--text-subtle);
-    }
-
-    .spinner {
-      width: 32px;
-      height: 32px;
-      border: 3px solid var(--primary-100);
-      border-top-color: var(--primary-600);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Floating Widgets on 3D Card */
-    .floating-widget {
-      position: absolute;
-      z-index: 5;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: var(--shadow-md);
-      pointer-events: none;
-      animation: float 4s ease-in-out infinite;
-    }
-
-    .widget-left {
-      bottom: 24px;
-      left: 20px;
-      animation-delay: 0s;
-    }
-
-    .widget-right {
-      top: 70px;
-      right: 20px;
-      animation-delay: 2s;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    .widget-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-    }
-
-    .widget-icon.bg-blue {
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    }
-
-    .widget-icon.bg-purple {
-      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-    }
-
-    .widget-icon i {
-      width: 18px;
-      height: 18px;
-    }
-
-    .widget-content {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .widget-title {
-      font-size: 0.6875rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--text-subtle);
-      letter-spacing: 0.04em;
-    }
-
-    .widget-value {
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    /* ==========================================================================
-       Key Metrics Stats Section
-       ========================================================================== */
-    .stats-section {
-      padding: 30px 0 60px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .stat-card {
-      background: var(--bg-alt);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      transition: all var(--transition-normal);
-    }
-
-    .stat-card:hover {
-      background: #ffffff;
-      border-color: var(--primary-200);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-3px);
-    }
-
-    .stat-icon-wrapper {
-      width: 44px;
-      height: 44px;
-      background: var(--primary-50);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary-600);
-      flex-shrink: 0;
-    }
-
-    .stat-icon-wrapper i {
-      width: 22px;
-      height: 22px;
-    }
-
-    .stat-info {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .stat-number {
-      font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
-      font-size: 1.875rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-    }
-
-    .stat-unit {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--primary-600);
-      margin-left: 4px;
-    }
-
-    .stat-label {
-      font-size: 0.9375rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-top: 4px;
-    }
-
-    .stat-desc {
-      font-size: 0.75rem;
-      color: var(--text-subtle);
-      margin-top: 2px;
-    }
-
-    /* ==========================================================================
-       Overview Section
-       ========================================================================== */
-    .overview-section {
-      background: #ffffff;
-    }
-
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .overview-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 32px 28px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      transition: all var(--transition-normal);
-    }
-
-    .overview-card:hover {
-      border-color: var(--primary-300);
-      box-shadow: var(--shadow-lg);
-      transform: translateY(-4px);
-    }
-
-    .overview-card.active-card {
-      border-color: var(--primary-500);
-      box-shadow: 0 0 0 1px var(--primary-500), var(--shadow-md);
-      background: linear-gradient(180deg, #ffffff 0%, var(--primary-50) 150%);
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--primary-50);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary-600);
-      margin-bottom: 20px;
-    }
-
-    .card-icon i {
-      width: 24px;
-      height: 24px;
-    }
-
-    .overview-card h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-
-    .overview-card p {
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 20px;
-      flex: 1;
-    }
-
-    .card-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 16px;
-    }
-
-    .card-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .card-list li i {
-      width: 16px;
-      height: 16px;
-      color: var(--primary-600);
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* ==========================================================================
-       4 Core Strategies (Bento Grid)
-       ========================================================================== */
-    .strategy-section {
-      background: var(--bg-alt);
-    }
-
-.strategy-bento-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr); /* 정확한 2열 구조 */
-      grid-template-rows: repeat(2, auto);     /* 2행 구조 */
-      gap: 24px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-.bento-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 20px;
-      padding: 32px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-.bento-card:hover {
-      box-shadow: var(--shadow-lg);
-      border-color: var(--primary-200);
-      transform: translateY(-4px);
-    }
-
-    .bento-large {
-      grid-column: span 2;
-      background: linear-gradient(135deg, #ffffff 0%, var(--primary-50) 100%);
-    }
-
-    .bento-wide {
-      grid-column: span 3;
-      background: linear-gradient(90deg, #ffffff 0%, #fdf4ff 100%);
-    }
-
- .bento-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-    }
-
-    .bento-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.375rem;
-      font-weight: 800;
-      color: var(--primary-600);
-    }
-
-    .bento-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: var(--radius-full);
-      background: var(--primary-50);
-      color: var(--primary-700);
-      border: 1px solid var(--primary-100);
-    }
-
-.bento-body {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .bento-body h3 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.35;
-    }
-
-    .bento-body p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .bento-icon i {
-      width: 20px;
-      height: 20px;
-    }
-
-    .bento-body h3 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.35;
-    }
-
-
-    .bento-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .bento-tags span {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--primary-700);
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid var(--primary-200);
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-    }
-
-    .bento-stats-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(0, 0, 0, 0.06);
-    }
-
-    .bento-stat-item {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .bento-stat-item strong {
-      font-size: 0.9375rem;
-      color: var(--text-main);
-    }
-
-    .bento-stat-item span {
-      font-size: 0.8125rem;
-      color: var(--text-subtle);
-    }
-
-    /* ==========================================================================
-       Roadmap Section
-       ========================================================================== */
-    .roadmap-section {
-      background: #ffffff;
-    }
-
-    .roadmap-tab-nav {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 40px;
-    }
-
-    .roadmap-tab-btn {
-      background: var(--bg-alt);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 14px 28px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      transition: all var(--transition-normal);
-    }
-
-    .roadmap-tab-btn.active {
-      background: var(--primary-600);
-      border-color: var(--primary-600);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
-    }
-
-    .tab-badge {
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      background: rgba(0, 0, 0, 0.08);
-    }
-
-    .roadmap-tab-btn.active .tab-badge {
-      background: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-    }
-
-    .tab-title {
-      font-weight: 700;
-      font-size: 0.9375rem;
-    }
-
-    .roadmap-panel {
-      display: none;
-    }
-
-    .roadmap-panel.active {
-      display: block;
-      animation: fadeIn 0.3s ease-in-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .roadmap-timeline-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .timeline-box {
-      background: var(--bg-alt);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      transition: all var(--transition-normal);
-    }
-
-    .timeline-box:hover {
-      background: #ffffff;
-      border-color: var(--primary-300);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-4px);
-    }
-
-    .timeline-step {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--primary-600);
-      margin-bottom: 12px;
-    }
-
-    .timeline-box h4 {
-      font-size: 1.0625rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.35;
-      margin-bottom: 10px;
-    }
-
-    .timeline-box p {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 16px;
-      flex: 1;
-    }
-
-    .timeline-metric {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent-emerald);
-      background: #ecfdf5;
-      border: 1px solid #d1fae5;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      width: fit-content;
-    }
-
-    .timeline-metric i {
-      width: 14px;
-      height: 14px;
-    }
-
-    /* ==========================================================================
-       Consortium Section
-       ========================================================================== */
-    .consortium-section {
-      background: var(--bg-alt);
-    }
-
-    .consortium-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-      margin-bottom: 40px;
-    }
-
-    .consortium-card {
-      background: #ffffff;
-      border-radius: var(--radius-xl);
-      padding: 36px 32px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: all var(--transition-normal);
-    }
-
-    .consortium-card.primary-border {
-      border: 2px solid var(--primary-500);
-    }
-
-    .consortium-card.secondary-border {
-      border: 2px solid var(--accent-blue);
-    }
-
-    .consortium-badge {
-      position: absolute;
-      top: 24px;
-      right: 24px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: var(--radius-full);
-    }
-
-    .consortium-badge.leader {
-      background: var(--primary-50);
-      color: var(--primary-700);
-      border: 1px solid var(--primary-200);
-    }
-
-    .consortium-badge.partner {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-    }
-
-    .consortium-logo-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .consortium-logo-box .icon-accent {
-      width: 28px;
-      height: 28px;
-      color: var(--primary-600);
-    }
-
-    .consortium-logo-box h3 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .consortium-role-desc {
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-      line-height: 1.75;
-      margin-bottom: 20px;
-    }
-
-    .consortium-features {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
-      flex: 1;
-    }
-
-    .feature-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .feature-item i {
-      width: 16px;
-      height: 16px;
-      color: var(--primary-600);
-    }
-
-    .consortium-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--primary-600);
-      padding-top: 14px;
-      border-top: 1px solid var(--border-light);
-    }
-
-    .consortium-link:hover {
-      color: var(--primary-700);
-      text-decoration: underline;
-    }
-
-    .consortium-link i {
-      width: 15px;
-      height: 15px;
-    }
-
-    /* Gov Support Banner */
-    .gov-support-banner {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 24px 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .gov-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .gov-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--bg-alt);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary-600);
-    }
-
-    .gov-icon i {
-      width: 22px;
-      height: 22px;
-    }
-
-    .gov-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .gov-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-subtle);
-      text-transform: uppercase;
-    }
-
-    .gov-name {
-      font-size: 1.0625rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .gov-divider {
-      width: 1px;
-      height: 40px;
-      background: var(--border-light);
-    }
-
-    /* ==========================================================================
-       Protected Document Portal (Google Drive Integration)
-       ========================================================================== */
-    .drive-section {
-      background: #ffffff;
-    }
-
-    /* Locked Gate State */
-    .drive-gate-card {
-      max-width: 680px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-xl);
-      padding: 40px;
-      box-shadow: var(--shadow-lg);
-      text-align: center;
-    }
-
-    .gate-icon-wrapper {
-      width: 64px;
-      height: 64px;
-      background: #fef2f2;
-      border-radius: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #ef4444;
-      margin-bottom: 20px;
-    }
-
-    .gate-icon-wrapper i {
-      width: 32px;
-      height: 32px;
-    }
-
-    .gate-info h3 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 10px;
-    }
-
-    .gate-info p {
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    .quick-pass-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--primary-50);
-      border: 1px dashed var(--primary-200);
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.8125rem;
-      color: var(--primary-700);
-      margin-bottom: 28px;
-    }
-
-    .quick-pass-hint i {
-      width: 15px;
-      height: 15px;
-    }
-
-    .gate-form {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      text-align: left;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .input-group label {
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .form-select, .form-input, .form-textarea {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-sm);
-      background: #ffffff;
-      color: var(--text-main);
-      font-size: 0.9375rem;
-      transition: all var(--transition-fast);
-    }
-
-    .form-select:focus, .form-input:focus, .form-textarea:focus {
-      border-color: var(--primary-600);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-    }
-
-    .password-input-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .btn-toggle-pw {
-      position: absolute;
-      right: 10px;
-      background: transparent;
-      color: var(--text-subtle);
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    .btn-toggle-pw i {
-      width: 16px;
-      height: 16px;
-    }
-
-    .gate-actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .gate-actions button {
-      flex: 1;
-    }
-
-    .auth-error-msg {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: #dc2626;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      margin-top: 10px;
-    }
-
-    .auth-error-msg.visible {
-      display: flex;
-    }
-
-    /* Unlocked Drive Hub State */
-    .drive-hub-container {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .drive-hub-container.hidden {
-      display: none;
-    }
-
-    .hub-user-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-alt);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 14px 20px;
-    }
-
-    .user-profile {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .user-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--primary-100);
-      color: var(--primary-700);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .user-avatar i {
-      width: 20px;
-      height: 20px;
-    }
-
-    .user-meta {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .user-role-badge {
-      font-size: 0.875rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .user-session-text {
-      font-size: 0.75rem;
-      color: var(--accent-emerald);
-      font-weight: 600;
-    }
-
-    .hub-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Drive Connect Banner */
-    .drive-connect-banner {
-      background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: var(--radius-lg);
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .drive-banner-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .drive-logo-box {
-      background: #ffffff;
-      padding: 8px;
-      border-radius: 10px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .drive-banner-info h4 {
-      font-size: 1.0625rem;
-      font-weight: 800;
-      color: #1e3a8a;
-      margin-bottom: 2px;
-    }
-
-    .drive-banner-info p {
-      font-size: 0.8125rem;
-      color: #3b82f6;
-      font-weight: 600;
-    }
-
-    /* Drive Toolbar */
-    .drive-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .filter-tabs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: var(--bg-alt);
-      border: 1px solid var(--border-light);
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all var(--transition-fast);
-    }
-
-    .filter-btn:hover {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-    }
-
-    .filter-btn.active {
-      background: var(--primary-600);
-      border-color: var(--primary-600);
-      color: #ffffff;
-    }
-
-    .search-box {
-      position: relative;
-      min-width: 260px;
-    }
-
-    .search-box i {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
-      color: var(--text-subtle);
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 8px 12px 8px 36px;
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-sm);
-      font-size: 0.875rem;
-    }
-
-    /* File Grid & Cards */
-    .file-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .file-item-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: all var(--transition-normal);
-    }
-
-    .file-item-card:hover {
-      border-color: var(--primary-300);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-
-    .file-card-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .file-type-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: #ffffff;
-      flex-shrink: 0;
-    }
-
-    .file-type-badge.pdf { background: #ef4444; }
-    .file-type-badge.doc { background: #2563eb; }
-    .file-type-badge.xls { background: #10b981; }
-    .file-type-badge.ppt { background: #f97316; }
-
-    .file-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-    }
-
-    .file-name {
-      font-size: 0.9375rem;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.35;
-    }
-
-    .file-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.75rem;
-      color: var(--text-subtle);
-    }
-
-    .file-category-tag {
-      background: var(--bg-subtle);
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      font-weight: 600;
-    }
-
-    .file-card-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .file-auth-level {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      color: var(--primary-700);
-      background: var(--primary-50);
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .file-actions-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-file-action {
-      background: transparent;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 6px 10px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: var(--transition-fast);
-    }
-
-    .btn-file-action:hover {
-      background: var(--primary-50);
-      border-color: var(--primary-300);
-      color: var(--primary-600);
-    }
-
-    .btn-file-action i {
-      width: 13px;
-      height: 13px;
-    }
-
-    /* ==========================================================================
-       Contacts Directory Section
-       ========================================================================== */
-    .contact-section {
-      background: var(--bg-alt);
-    }
-
-    .contact-layout-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-    }
-
-    /* POC Directory */
-    .poc-directory {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .directory-heading {
-      font-size: 1.125rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .directory-heading i {
-      width: 20px;
-      height: 20px;
-      color: var(--primary-600);
-    }
-
-    .poc-cards-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .poc-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-xs);
-      transition: all var(--transition-fast);
-    }
-
-    .poc-card:hover {
-      border-color: var(--primary-200);
-      box-shadow: var(--shadow-md);
-    }
-
-    .poc-card.highlight-poc {
-      border-left: 4px solid var(--primary-600);
-    }
-
-    .poc-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .poc-badge {
-      font-size: 0.6875rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .poc-badge.gov {
-      background: #f1f5f9;
-      color: #334155;
-    }
-
-    .poc-badge.leader {
-      background: var(--primary-50);
-      color: var(--primary-700);
-    }
-
-    .poc-badge.partner {
-      background: #eff6ff;
-      color: #1e40af;
-    }
-
-    .poc-affiliation {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-subtle);
-    }
-
-    .poc-body {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .poc-person {
-      font-size: 0.9375rem;
-      color: var(--text-main);
-    }
-
-    .poc-contacts {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--primary-600);
-    }
-
-    .contact-link:hover {
-      color: var(--primary-700);
-      text-decoration: underline;
-    }
-
-    .contact-link i {
-      width: 14px;
-      height: 14px;
-    }
-
-    /* Inquiry Form Box */
-    .inquiry-box {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-xl);
-      padding: 32px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .inquiry-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .inquiry-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--primary-50);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary-600);
-      flex-shrink: 0;
-    }
-
-    .inquiry-icon i {
-      width: 20px;
-      height: 20px;
-    }
-
-    .inquiry-header h3 {
-      font-size: 1.125rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .inquiry-header p {
-      font-size: 0.8125rem;
-      color: var(--text-subtle);
-      margin-top: 2px;
-    }
-
-    .inquiry-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group label {
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .req {
-      color: #ef4444;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    /* ==========================================================================
-       Related Sites Section (User Requested)
-       ========================================================================== */
-    .related-section {
-      background: #ffffff;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .related-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .related-card {
-      background: var(--bg-alt);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: all var(--transition-normal);
-      position: relative;
-    }
-
-    .related-card:hover {
-      background: #ffffff;
-      border-color: var(--primary-300);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-4px);
-    }
-
-    .related-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-    }
-
-    .related-icon.bg-nrf { background: linear-gradient(135deg, #0284c7, #0369a1); }
-    .related-icon.bg-hit { background: linear-gradient(135deg, #059669, #047857); }
-    .related-icon.bg-wsi { background: linear-gradient(135deg, #dc2626, #b91c1c); }
-    .related-icon.bg-moe { background: linear-gradient(135deg, #4f46e5, #3730a3); }
-
-    .related-icon i {
-      width: 22px;
-      height: 22px;
-    }
-
-    .related-info h4 {
-      font-size: 1.0625rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.3;
-    }
-
-    .related-info p {
-      font-size: 0.75rem;
-      color: var(--text-subtle);
-      margin-top: 2px;
-    }
-
-    .related-sub {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--primary-600);
-      margin-top: 8px;
-    }
-
-    .related-arrow {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      color: var(--text-light);
-      transition: var(--transition-fast);
-    }
-
-    .related-card:hover .related-arrow {
-      color: var(--primary-600);
-      transform: translate(2px, -2px);
-    }
-
-    .related-arrow i {
-      width: 18px;
-      height: 18px;
-    }
-
-    /* ==========================================================================
-       Modals & Overlays
-       ========================================================================== */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 800px;
-      max-height: 90vh;
-      background: #ffffff;
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .modal-card.modal-sm {
-      max-width: 520px;
-    }
-
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.95) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .modal-header {
-      padding: 18px 24px;
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .modal-badge {
-      font-size: 0.6875rem;
-      font-weight: 800;
-      background: #ef4444;
-      color: #ffffff;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .modal-title-group h3 {
-      font-size: 1.125rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .modal-close-btn {
-      background: transparent;
-      color: var(--text-subtle);
-      cursor: pointer;
-      padding: 4px;
-      border-radius: 6px;
-    }
-
-    .modal-close-btn:hover {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-    }
-
-    .modal-close-btn i {
-      width: 20px;
-      height: 20px;
-    }
-
-    .modal-body {
-      padding: 24px;
-      overflow-y: auto;
-      flex: 1;
-      font-size: 0.9375rem;
-      line-height: 1.7;
-    }
-
-    .doc-viewer-card {
-      background: var(--bg-alt);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 24px;
-    }
-
-    .doc-viewer-card h4 {
-      font-size: 1.125rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 12px;
-    }
-
-    .doc-viewer-card p {
-      margin-bottom: 14px;
-      color: var(--text-muted);
-    }
-
-    .doc-section-block {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-
-    .doc-section-block h5 {
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--primary-700);
-      margin-bottom: 6px;
-    }
-
-    .doc-section-block ul {
-      padding-left: 20px;
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-    }
-
-    .config-desc {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
-
-    .modal-footer {
-      padding: 16px 24px;
-      background: var(--bg-alt);
-      border-top: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-footer-meta {
-      font-size: 0.8125rem;
-      color: var(--text-subtle);
-    }
-
-    .modal-footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .mt-4 {
-      margin-top: 16px;
-    }
-
-    /* ==========================================================================
-       Toast Notifications
-       ========================================================================== */
-    .toast-container {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .toast {
-      background: #1e1b4b;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: var(--radius-md);
-      padding: 14px 20px;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      animation: slideToast 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes slideToast {
-      from { opacity: 0; transform: translateX(20px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    .toast i {
-      width: 18px;
-      height: 18px;
-      color: var(--accent-emerald);
-    }
-
-    /* ==========================================================================
-       Site Footer
-       ========================================================================== */
-    .site-footer {
-      background: #0f172a;
-      color: #94a3b8;
-      padding: 70px 0 30px;
-      border-top: 1px solid #1e293b;
-    }
-
-    .footer-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .footer-top-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 0.8fr 1.2fr;
-      gap: 40px;
-      padding-bottom: 48px;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .footer-brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .footer-brand-title {
-      font-size: 1.125rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .footer-notice-text {
-      font-size: 0.875rem;
-      line-height: 1.7;
-      color: #cbd5e1;
-      margin-bottom: 16px;
-    }
-
-    .footer-notice-text strong {
-      color: #ffffff;
-    }
-
-    .footer-consortium-names {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.8125rem;
-      color: #94a3b8;
-    }
-
-    .footer-consortium-names strong {
-      color: #e2e8f0;
-    }
-
-    .footer-links-col h4, .footer-contact-col h4 {
-      font-size: 0.9375rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 16px;
-    }
-
-    .footer-links-col ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .footer-links-col a {
-      font-size: 0.875rem;
-      color: #94a3b8;
-    }
-
-    .footer-links-col a:hover {
-      color: #ffffff;
-      padding-left: 4px;
-    }
-
-    .footer-contact-col p {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8125rem;
-      line-height: 1.6;
-      margin-bottom: 8px;
-      color: #cbd5e1;
-    }
-
-    .footer-contact-col i {
-      width: 14px;
-      height: 14px;
-      color: var(--primary-500);
-      flex-shrink: 0;
-    }
-
-    .footer-bottom-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 28px;
-      font-size: 0.75rem;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .copyright {
-      color: #64748b;
-    }
-
-    .footer-legal {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #64748b;
-    }
-
-    .footer-legal a:hover {
-      color: #cbd5e1;
-    }
-
-    /* ==========================================================================
-       Responsive Breakpoints
-       ========================================================================== */
-    @media (max-width: 1024px) {
-      .hero-container {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .spline-card {
-        height: 440px;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-
-      .overview-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .strategy-bento-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .bento-large, .bento-wide {
-        grid-column: span 1;
-      }
-
-      .bento-stats-row {
-        grid-template-columns: repeat(4, 1fr);
-      }
-
-      .roadmap-timeline-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-
-      .consortium-cards-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-layout-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .related-cards-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-
-      .footer-top-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .main-nav {
-        display: none;
-      }
-
-      .mobile-toggle-btn {
-        display: block;
-      }
-    }
-
-/* 반응형: 화면이 좁아지면 1열로 변경 */
-        @media (max-width: 600px) {
-            .strategy-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-    @media (max-width: 640px) {
-      .hero-headline {
-        font-size: 2.125rem;
-      }
-
-      .spline-card {
-        height: 380px;
-      }
-
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .roadmap-timeline-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .file-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .form-row, .form-row-2 {
-        grid-template-columns: 1fr;
-      }
-
-      .related-cards-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .gov-support-banner {
-        flex-direction: column;
-        gap: 16px;
-        align-items: flex-start;
-      }
-
-      .gov-divider {
-        display: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="우송정보대학교 AID 전환 중점 전문대학 지원사업">
+<title>우송정보대학교 AID 전환 중점 전문대학 지원사업</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<style>
+:root{--navy:#101d35;--blue:#1769d2;--sky:#75b8ff;--pale:#edf4ff;--ink:#142746;--muted:#66758b;--line:#dce7f5;--bg:#f7f9fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;padding-top:78px;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);letter-spacing:-.035em}a{color:inherit;text-decoration:none}button{font:inherit}
+.header{height:78px;padding:0 4.5%;display:flex;position:fixed;align-items:center;justify-content:space-between;gap:28px;background:#fff;border-bottom:1px solid #e8edf4;top:0;left:0;right:0;width:100%;z-index:100}
+.brand{display:flex;align-items:center;gap:14px;font-weight:850;color:var(--navy);flex:0 0 auto;min-width:max-content}.brand b{font-size:22px;letter-spacing:-.04em}.brand b span{color:#1687d9}.brand small{border-left:1px solid #dce3ec;padding-left:14px;font-size:12px;line-height:1.4}
+.nav{position:relative;left:auto;top:auto;transform:none;width:auto;max-width:900px;flex:1;height:100%;margin-left:clamp(28px,5vw,82px);display:flex;align-items:center;justify-content:space-between;gap:clamp(22px,3vw,48px);font-size:15px;font-weight:500;letter-spacing:-.035em}
+.nav a{position:relative}
+.nav a:hover,.nav a.active{color:var(--blue)}
+.nav-group{height:100%;display:flex;align-items:center;justify-content:center;flex:1;min-width:0}
+.nav-group>.nav-top{display:flex;align-items:center;justify-content:center;height:100%;padding:0 12px;white-space:nowrap;font-weight:500;color:#26364d}
+.nav-group>.nav-top:after{content:"";position:absolute;left:12px;right:12px;bottom:20px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:center;transition:transform .2s}
+.nav-group:hover>.nav-top:after,.nav-group:focus-within>.nav-top:after{transform:scaleX(1)}
+.mega-menu{display:none;position:absolute;top:100%;left:0;width:100%;padding:24px 0 30px;background:rgba(25,38,72,.30);color:#fff;z-index:90;box-shadow:0 16px 28px #101d3515;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.mega-menu-inner{width:max-content;max-width:92%;margin:0 auto;display:grid;grid-template-columns:repeat(3,max-content);column-gap:clamp(54px,7vw,112px);row-gap:0;justify-content:center}
+.mega-column{min-width:0;width:max-content;max-width:100%;padding:0;text-align:center;border:0}
+.mega-column h3{display:none}
+.mega-column ul{list-style:none;padding:0;margin:0;display:grid;justify-items:center;gap:14px}
+.mega-column li{width:100%;white-space:nowrap;}
+.mega-column li a{display:inline-block;max-width:100%;color:#f2eef7;font-size:14px;font-weight:400;line-height:1.55;letter-spacing:-.025em;white-space:normal;word-break:keep-all;transition:color .18s,transform .18s}
+.mega-column li a:hover,.mega-column li a:focus{color:#a9d8ff;transform:translateY(-1px)}
+.nav:hover .mega-menu,.nav:focus-within .mega-menu{display:block}
+.header{isolation:isolate}
+
+.header-cta{border:1px solid #c8d5e7;border-radius:24px;padding:10px 17px;font-size:12px;font-weight:750;white-space:nowrap}
+.menu-toggle{display:none;width:42px;height:42px;border:1px solid #d8e2ef;border-radius:10px;background:#fff;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}.menu-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:#142746;transition:.2s}.menu-toggle[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}.menu-toggle[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hero{background:var(--navy);position:relative}.heroSwiper{height:clamp(430px,43vw,590px);min-height:430px}.slide{position:relative;overflow:hidden;display:flex;align-items:center;padding:55px 6%;color:white;background:radial-gradient(ellipse at 80% 48%,#327fc2 0%,transparent 34%),linear-gradient(112deg,#0c1d38,#102b50 57%,#1b5d9c);background-size:cover;background-position:center}.slide.s2{background:radial-gradient(ellipse at 80% 48%,#3679ac 0%,transparent 35%),linear-gradient(112deg,#101d35,#18345a 58%,#245b91)}.slide.s3{background:radial-gradient(ellipse at 80% 48%,#328c91 0%,transparent 35%),linear-gradient(112deg,#10252f,#153d55 58%,#1d6b83)}
+/* 이미지 파일이 확인된 슬라이드에만 배경 이미지를 적용 */
+.slide.has-hero-image{background-repeat:no-repeat;background-size:cover;background-position:right center}
+.slide.has-hero-image:after,.slide.has-hero-image .hero-art{display:none}
+.slide.has-hero-image:before{content:"";position:absolute;inset:0;z-index:1;background:transparent}
+.slide.has-hero-image .copy{z-index:2}
+.slide:after{content:"";position:absolute;width:700px;height:700px;border:1px solid #a4d5ff55;border-radius:50%;right:-100px;top:-270px;box-shadow:0 0 0 50px #a4d5ff09,0 0 0 110px #a4d5ff08}
+.copy{position:relative;z-index:2;width:58%}.eyebrow{color:#82ccff;font-size:13px;font-weight:800;letter-spacing:.13em;margin-bottom:20px}.copy h1{font-size:clamp(38px,4.3vw,64px);line-height:1.18;letter-spacing:-.065em;margin:0 0 22px;font-weight:850}.copy h1 em{font-style:normal;color:#63baff}.copy p{color:#d7e7f8;font-size:17px;margin:0 0 30px}.buttons{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:12px;border-radius:28px;padding:13px 22px;font-size:13px;font-weight:750}.primary{background:#0878e8;color:#fff}.outline{border:1px solid #ffffffaa;color:white}.hero-art{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:43%;height:78%;display:grid;place-items:center;z-index:1}.orbit{position:absolute;width:100%;height:40%;border:1px solid #b1e0ff;border-radius:50%;transform:rotate(-13deg);box-shadow:0 0 25px #4baeff72}.letters{font-size:clamp(110px,17vw,240px);font-weight:900;letter-spacing:-.12em;color:#fffffff0;text-shadow:0 12px 45px #0005,0 0 30px #97d5ff9c}
+/* 히어로 배경 이미지가 자리 잡은 뒤 문구를 천천히 순차 노출 */
+.copy h1.hero-title{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.hero-line{display:block;will-change:transform,opacity,filter}
+.hero-line-left{opacity:0;transform:translateX(64px);filter:blur(3px)}
+.hero-line-mask{display:block;overflow:hidden;line-height:1.18}
+.hero-line-up{opacity:0;transform:translateY(115%);filter:blur(2px)}
+.slide.is-text-animated .hero-line-left{animation:heroFromRight 1.25s cubic-bezier(.2,.72,.2,1) forwards}
+.slide.is-text-animated .hero-line-left:nth-of-type(1){animation-delay:.35s}
+.slide.is-text-animated .hero-line-left:nth-of-type(2){animation-delay:1.05s}
+.slide.is-text-animated .hero-line-up{animation:heroFromBelow 1.35s cubic-bezier(.2,.72,.2,1) 1.85s forwards}
+@keyframes heroFromRight{to{opacity:1;transform:translateX(0);filter:blur(0)}}
+@keyframes heroFromBelow{to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){
+ .hero-line-left,.hero-line-up{opacity:1;transform:none;filter:none}
+ .slide.is-text-animated .hero-line-left,.slide.is-text-animated .hero-line-up{animation:none}
+}
+
+.controls{position:absolute;z-index:4;bottom:25px;left:6%;display:flex;align-items:center;gap:12px}.swiper-pagination{position:static!important;width:auto!important}.swiper-pagination-bullet{width:22px;height:5px;border-radius:8px;background:#ffffff70;opacity:1}.swiper-pagination-bullet-active{width:34px;background:white}.arrows{display:flex;gap:6px}.arrows button{width:30px;height:30px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid #ffffff70;border-radius:50%;background:#ffffff12;color:#fff;cursor:pointer;line-height:1;text-align:center;box-sizing:border-box}.arrows .hero-toggle{font-size:12px;font-weight:800;letter-spacing:0;padding:0;line-height:1;display:flex;align-items:center;justify-content:center}.arrows button:hover{background:#ffffff30}
+
+/* 히어로 바로 아래: 공지사항 + 팝업존 */
+.notice-popup-section{padding:54px 0 62px;background:#fff}
+.notice-popup-grid{width:min(1240px,88%);margin:auto;display:grid;grid-template-columns:minmax(0,2.25fr) minmax(260px,.9fr);gap:40px;align-items:stretch}
+.notice-board{min-width:0}
+.notice-board-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+.notice-board-title{font-size:clamp(28px,3vw,40px);font-weight:850;letter-spacing:-.055em;color:#101d35;margin:0}
+.notice-tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.notice-tab{border:1px solid #d9e0e9;background:#fff;border-radius:28px;padding:10px 18px;color:#24364f;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.notice-tab.is-active{background:#1769d2;border-color:#1769d2;color:#fff}
+.notice-more{border:0;background:transparent;color:#7c8ba0;font-size:27px;line-height:1;cursor:pointer;padding:4px 8px;transform-origin:center}
+.notice-more.is-spinning{animation:noticePlusSpin .65s ease-in-out}
+@keyframes noticePlusSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.notice-list{border-top:1px solid #d8e0ea}
+.notice-item{min-height:78px;display:grid;grid-template-columns:66px minmax(0,1fr) 22px;align-items:center;gap:18px;border-bottom:1px solid #d8e0ea}
+.notice-date{width:62px;height:66px;border-radius:0 16px 16px 0;background:#f2f5f9;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1769d2}
+.notice-date strong{font-size:22px;line-height:1;font-weight:850;letter-spacing:-.04em}
+.notice-date span{font-size:11px;color:#718096;margin-top:6px;font-weight:650}
+.notice-item-title{font-size:15px;line-height:1.5;color:#172a45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notice-new{width:19px;height:19px;border-radius:5px;background:#ff3f91;color:#fff;font-size:11px;font-weight:850;display:grid;place-items:center}
+.notice-empty{padding:28px 0;color:#8290a3;font-size:14px}
+.popup-zone{min-width:0;align-self:start;padding:12px;background:#edf0ff;border-radius:18px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px}
+.popupzone{width:100%;overflow:hidden;border-radius:13px;aspect-ratio:4/5;background:#e5e7eb}
+.popupzone .swiper-wrapper{padding:0;margin:0;list-style:none}
+.popupzone .swiper-slide{width:100%;height:100%}
+.popupzone .swiper-slide a,.popupzone .swiper-slide img{display:block;width:100%;height:100%}
+.popupzone .swiper-slide img{object-fit:contain;object-position:center;background:#e5e7eb}
+.popup-zone .title-bar{display:flex;align-items:center;justify-content:space-between;color:#1769d2}
+.popup-zone .title-bar h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-.04em}
+.popup-zone .title-bar h3 strong{font-weight:850}
+.popup-zone .pagination{display:flex;align-items:center}
+.popupzone-swiper-pagination{display:flex;align-items:center;gap:7px}
+.popupzone-swiper-pagination .swiper-pagination-bullet{width:10px;height:10px;margin:0!important;border:1px solid #1769d2;background:transparent;opacity:1;cursor:pointer}
+.popupzone-swiper-pagination .swiper-pagination-bullet-active{background:#1769d2}
+
+/* Popup zone visual cards: self-contained, no external image files required */
+.popupzone .swiper-slide a.popup-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  width:100%;height:100%;box-sizing:border-box;padding:26px 23px;
+  color:#173456;text-decoration:none;border-radius:13px;
+  background:linear-gradient(135deg,#f5faff 0%,#dcecff 55%,#c7ddf8 100%);
+}
+.popupzone .popup-card-two{background:linear-gradient(135deg,#f4fbf8 0%,#d9f2e9 55%,#bfe6d9 100%)!important}
+.popupzone .popup-card-three{background:linear-gradient(135deg,#fff9f1 0%,#ffebd4 55%,#f7d8b5 100%)!important}
+.popupzone .popup-card-four{background:linear-gradient(135deg,#f7f4ff 0%,#e9e0ff 55%,#d7c8fa 100%)!important}
+.popupzone .popup-card-five{background:linear-gradient(135deg,#fff8f1 0%,#ffe8d6 55%,#ffd4b4 100%)!important}
+.popup-kicker{position:relative;z-index:2;font-size:9px;font-weight:850;letter-spacing:.15em;color:#3477bd;margin-bottom:17px}
+.popup-main{position:relative;z-index:2;font-size:clamp(21px,2vw,29px);font-weight:500;line-height:1.35;letter-spacing:-.065em}
+.popup-main strong{font-weight:900;color:#1769d2}
+.popup-card-two .popup-main strong{color:#168568}
+.popup-card-three .popup-main strong{color:#c87928}
+.popup-card-four .popup-main strong{color:#7652c8}
+.popup-card-five .popup-main strong{color:#d16b35}
+.popup-sub{position:relative;z-index:2;margin-top:13px;font-size:11px;line-height:1.55;color:#536b84;word-break:keep-all}
+.popup-chip{position:relative;z-index:2;margin-top:21px;padding:6px 10px;border:1px solid #6c9bca80;border-radius:30px;font-size:8px;font-weight:850;letter-spacing:.1em;color:#356d9e}
+.popup-orbit{position:absolute;z-index:1;width:155px;height:155px;border:1px solid #ffffffb8;border-radius:50%;right:-40px;bottom:-48px;background:radial-gradient(circle at 35% 30%,#ffffffb8,#ffffff05 68%);box-shadow:0 0 0 17px #ffffff30,0 0 0 34px #ffffff1c}
+.popup-card-two .popup-orbit{background:radial-gradient(circle at 35% 30%,#ffffffc9,#ffffff05 68%)}
+.popup-card-three .popup-orbit{background:radial-gradient(circle at 35% 30%,#ffffffc9,#ffffff05 68%)}
+.popup-card-four .popup-orbit,.popup-card-five .popup-orbit{background:radial-gradient(circle at 35% 30%,#ffffffc9,#ffffff05 68%)}
+
+@media(max-width:850px){
+ .notice-popup-grid{grid-template-columns:1fr;gap:24px}
+ .popup-zone{max-width:420px;width:100%;justify-self:center;margin-inline:auto}
+ .popupzone{aspect-ratio:4/5}
+}
+@media(max-width:600px){
+ .notice-popup-section{padding:38px 0 44px}
+ .notice-popup-grid{width:90%;gap:20px}
+ .notice-board-head{align-items:flex-start;flex-direction:column;gap:13px}
+ .notice-tabs{width:100%;gap:6px}
+ .notice-tab{padding:8px 12px;font-size:12px}
+ .notice-item{grid-template-columns:54px minmax(0,1fr) 18px;gap:10px;min-height:70px}
+ .notice-date{width:50px;height:58px}
+ .notice-date strong{font-size:19px}
+ .notice-item-title{font-size:13px}
+ .popup-zone{max-width:420px;width:100%;justify-self:center;margin-inline:auto}
+}
+
+.wrap{width:min(1240px,88%);margin:auto}.section{padding:78px 0}.section.soft{background:#f7f9fc}.section-head{max-width:700px;margin-bottom:34px}.kicker{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:13px;font-weight:800}.kicker:before{content:"";width:25px;height:4px;background:var(--blue)}h2{font-size:clamp(29px,3vw,42px);line-height:1.22;letter-spacing:-.06em;color:var(--navy);margin:14px 0 18px}.desc{color:var(--muted);font-size:15px;line-height:1.8}.textbtn{display:inline-block;border:1px solid #aebed3;border-radius:28px;padding:12px 21px;margin-top:22px;font-size:13px;font-weight:750}
+.overview-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:6%;align-items:center}.overview-copy{padding-right:5%}.overview-copy .desc{max-width:450px}.audience-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.audience{min-height:155px;padding:22px;border:1px solid #d8e6fa;border-radius:17px;background:linear-gradient(135deg,#f8fbff,#edf4ff);transition:.25s}.audience:hover{transform:translateY(-3px);box-shadow:0 14px 35px #183d7014}.audience .tag{font-size:11px;color:var(--blue);font-weight:850;letter-spacing:.08em}.audience h3{margin:10px 0 7px;font-size:19px;color:var(--navy)}.audience p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.program-intro{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}.program-intro .section-head{margin:0}.filter{display:flex;gap:7px;flex-wrap:wrap}.filter button{border:1px solid #d7e2f0;border-radius:24px;padding:9px 15px;background:white;color:#586a82;font-size:12px;font-weight:750;cursor:pointer}.filter button.active,.filter button:hover{background:var(--blue);border-color:var(--blue);color:white}
+.programSwiper-wrap{position:relative;min-width:0;padding:0 2px 30px}
+.programSwiper{height:auto;overflow:hidden;padding:6px 4px 14px;margin:-6px -4px -14px}
+.programSwiper .swiper-slide{height:auto;min-width:0;display:flex}
+.programSwiper .program-card{width:100%;height:100%;display:flex;flex-direction:column}
+.programSwiper .program-card-body{flex:1}
+.program-arrow{position:absolute;top:42%;z-index:3;width:36px;height:36px;border:1px solid #b8c9df;border-radius:50%;background:#fff;color:#142746;font-size:23px;line-height:1;cursor:pointer;box-shadow:0 4px 14px #183d7018}
+.program-prev{left:-14px}.program-next{right:-14px}
+.program-dots{display:flex;justify-content:center;gap:7px;margin-top:18px}
+.program-dots .swiper-pagination-bullet{width:8px;height:8px;border-radius:20px;background:#b7c8dc;opacity:1;margin:0!important}
+.program-dots .swiper-pagination-bullet-active{width:23px;background:#1769d2}.program-card{background:white;border:1px solid #dce7f5;border-radius:17px;overflow:hidden;transition:.25s}.program-card:hover{transform:translateY(-4px);box-shadow:0 15px 36px #183d7015}.program-photo{height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#d9e7f5,#b8cde4);color:#718ba9;font-size:12px;font-weight:850;letter-spacing:.1em;position:relative}.program-photo:after{content:"";position:absolute;width:76px;height:76px;border:1px solid #fff9;border-radius:22px;transform:rotate(25deg);background:#ffffff22}.program-photo span{z-index:1}.program-card-body{padding:19px 20px 21px}.program-card-body small{color:var(--blue);font-weight:800;font-size:11px}.program-card-body h3{font-size:18px;margin:8px 0}.program-card-body p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}.state{display:inline-block;margin-top:13px;border-radius:20px;padding:5px 10px;font-size:10px;font-weight:800;background:#e8f2ff;color:#1769d2}.state.done{background:#e1f5eb;color:#16845c}.state.plan{background:#fff0d9;color:#bd7416}
+.archive-panel{border:1px solid #d9e7fb;border-radius:20px;background:linear-gradient(120deg,#f2f7ff,#e8f1ff);padding:34px;display:grid;grid-template-columns:.7fr 1.8fr;gap:35px;align-items:center}.archive-panel h2{font-size:30px}.archive-view{position:relative;min-width:0;padding:0 2px 28px}.archiveSwiper{height:auto;min-height:0;overflow:hidden;padding:6px 4px 14px;margin:-6px -4px -14px}.archiveSwiper .swiper-slide{height:auto}.archive-card{height:100%;background:#fff;border:1px solid #dce7f5;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(31,55,79,.08)}.archive-photo{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,#cfdef1,#b4c9e2);color:#7894b7;font-size:12px;font-weight:800}.archive-card-body{padding:15px 17px 18px}.archive-card-body small{font-size:12px;color:#1769d2;font-weight:800}.archive-card-body h3{font-size:16px;line-height:1.4;margin:5px 0 7px}.archive-card-body p{font-size:12px;line-height:1.5;color:#66758b;margin:0}.archive-arrow{position:absolute;top:36%;z-index:2;width:32px;height:32px;border:1px solid #b8c9df;border-radius:50%;background:#fff;color:#142746;font-size:21px;cursor:pointer}.archive-prev{left:-12px}.archive-next{right:-12px}.archive-dots{display:flex;justify-content:center;gap:6px;margin-top:16px}.archive-dots .swiper-pagination-bullet{width:8px;height:8px;border-radius:20px;background:#b7c8dc;opacity:1;margin:0!important}.archive-dots .swiper-pagination-bullet-active{width:23px;background:#1769d2}
+.curriculum-heading{max-width:760px;margin-bottom:34px}.curriculum-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.curriculum-card{position:relative;min-height:230px;padding:25px 22px;border:1px solid #dce7f5;border-radius:17px;background:linear-gradient(145deg,#fff,#f5f8fd);transition:.25s}.curriculum-card:hover{transform:translateY(-4px);box-shadow:0 15px 36px #183d7015}.curriculum-num{position:absolute;top:20px;right:21px;color:#a8bad0;font-size:12px;font-weight:900;letter-spacing:.08em}.curriculum-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#eaf2ff;color:#1769d2;font-size:16px;font-weight:900;margin-bottom:23px}.curriculum-card h3{font-size:17px;line-height:1.4;color:var(--navy);margin:0 0 10px}.curriculum-card p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.notice-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:6%;align-items:center}.notice-box{padding:28px 30px;border:1px solid #dce7f5;border-radius:16px;background:#fff}.notice-row{display:flex;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #edf1f6;font-size:14px}.notice-row:last-child{border:0}.notice-row span{color:var(--muted);font-size:12px;white-space:nowrap}.contact{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:#526b8b;font-size:13px}.contact b{color:var(--navy)}
+footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px}.footbrand{font-size:18px;font-weight:900;color:white}.footcopy,.footlinks{font-size:11px;color:#aabbd0}.footlinks{display:flex;gap:20px}
+@media(max-width:950px){body{padding-top:70px}.menu-toggle{display:flex;flex:0 0 42px}.header{height:70px;padding:0 5%;gap:14px}.brand{min-width:0}.brand small{white-space:nowrap}.nav{display:none;position:absolute;top:100%;left:auto;right:5%;transform:none;width:max-content;max-width:calc(100vw - 24px);margin:0;background:#fff;padding:8px 16px 18px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;border:1px solid #e2eaf4;border-top:0;border-radius:0 0 12px 12px;box-shadow:0 12px 24px #102b5018;height:auto;max-height:calc(100vh - 70px);overflow-y:auto}.nav.is-open{display:flex}.nav-group{display:block;width:max-content;max-width:100%;height:auto;flex:none}.nav-group>.nav-top{display:flex;width:100%;min-width:max-content;justify-content:space-between;align-items:center;gap:28px;padding:15px 2px;border-bottom:1px solid #edf1f6;font-weight:500;white-space:nowrap}.nav-group>.nav-top:after{display:none}.nav-group>.nav-top:before{content:"⌃";order:2;display:inline-block;color:#718096;font-size:19px;font-weight:500;line-height:1;transform:rotate(0deg);transform-origin:center;transition:transform .38s cubic-bezier(.22,.7,.2,1),color .25s}.nav-group>.nav-top[aria-expanded="true"]:before{transform:rotate(180deg);color:var(--blue)}.mega-menu{display:contents;position:static;top:auto;left:auto;width:auto;padding:0;margin:0;background:transparent;color:#26364d;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}.mega-menu-inner{display:contents;width:100%;padding:0}.mega-column{display:grid;width:max-content;max-width:100%;grid-template-rows:0fr;overflow:hidden;padding:0 10px;text-align:left;border:0;background:#f5f7fb;transition:grid-template-rows .38s cubic-bezier(.22,.7,.2,1),padding .38s ease}.mega-column.is-expanded{grid-template-rows:1fr;padding:0 10px 4px}.mega-column h3{display:none}.mega-column ul{display:grid;min-height:0;overflow:hidden;justify-items:stretch;gap:0;padding:0 0 0 10px;opacity:0;transition:opacity .25s ease,padding .38s ease}.mega-column.is-expanded ul{padding:4px 0 10px 10px;opacity:1}.mega-column li{width:100%;white-space:nowrap}.mega-column li a{display:block;padding:9px 4px;color:#526176;font-size:13px;font-weight:400;line-height:1.45;white-space:nowrap}.mega-column li a:hover,.mega-column li a:focus{color:var(--blue);transform:none}.header-cta{display:none}.overview-grid,.notice-layout{grid-template-columns:1fr}.curriculum-cards{grid-template-columns:repeat(2,1fr)}.overview-copy{padding:0;margin-bottom:25px}.program-intro{align-items:flex-start;flex-direction:column}.archive-panel{grid-template-columns:1fr}.archive-panel .section-head{margin:0}}
+/* 작은 노트북·가로형 태블릿: 세로 높이를 줄이고 이미지 오른쪽을 우선 보존 */
+@media (min-width:601px) and (max-width:1200px){
+  .heroSwiper{height:clamp(410px,44vw,530px);min-height:410px}
+  .slide{padding-left:5%;padding-right:5%}
+  .copy{width:61%}
+  .slide.has-hero-image{background-position:right center}
+}
+@media(max-width:600px){body{padding-top:66px}.header{padding:0 5%;height:66px}.brand b{font-size:19px}.brand small{font-size:10px}.heroSwiper{height:590px;min-height:560px}.slide{padding:55px 7%;align-items:flex-start}.slide.has-hero-image{background-position:right center}.copy{width:100%}.copy h1{font-size:39px}.copy p{font-size:14px;max-width:300px}.hero-art{width:75%;right:-5%;bottom:7%;top:auto;height:40%;transform:none;opacity:.7}.letters{font-size:125px}.controls{left:7%}.wrap{width:90%}.section{padding:58px 0}.audience-grid{gap:9px}.audience{min-height:145px;padding:16px 14px}.audience h3{font-size:16px}.audience p{font-size:11px}.program-arrow{width:32px;height:32px}.program-prev{left:-10px}.program-next{right:-10px}.program-photo{height:105px}.program-card-body{padding:14px 13px 16px}.program-card-body h3{font-size:15px}.program-card-body p{font-size:11px}.filter{gap:5px}.filter button{padding:8px 11px;font-size:11px}.archive-panel{padding:24px 18px}.archive-arrow{display:none}.curriculum-cards{gap:9px}.curriculum-card{padding:18px 15px;min-height:205px}.curriculum-card h3{font-size:15px}.curriculum-card p{font-size:11px}.curriculum-icon{width:42px;height:42px;margin-bottom:18px}.info-grid{grid-template-columns:1fr}.sub-hero{padding:48px 0}.sub-content{padding:42px 0 65px}.notice-box{padding:20px}.notice-row{font-size:12px}footer{align-items:flex-start;flex-direction:column;padding:30px 5%}.footlinks{flex-wrap:wrap}}
+
+/* Footer Family Site 드롭다운 */
+.family-site{display:flex;align-items:center;gap:12px}
+.family-site-label{font-size:11px;font-weight:800;color:#dce8f7;letter-spacing:.08em;white-space:nowrap}
+.family-site-select{width:220px;max-width:100%;height:42px;padding:0 38px 0 14px;border:1px solid #ffffff55;border-radius:6px;background:#fff;color:#26364d;font:600 12px Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;cursor:pointer;outline:none}
+.family-site-select:focus{border-color:#75b8ff;box-shadow:0 0 0 3px #75b8ff30}
+@media(max-width:950px){
+  .family-site{width:100%;justify-content:flex-start;flex-wrap:wrap}
+  .family-site-select{width:min(100%,320px)}
+}
+
+
+/* ===== Navigation alignment refinement ===== */
+/* Desktop: three compact, equally spaced columns. Main and submenu labels share
+   the same column start positions; the menu block is anchored to the header's right edge. */
+@media (min-width:951px){
+  .nav{
+    width:min(760px, calc(100% - 300px));
+    max-width:760px;
+    flex:0 1 760px;
+    margin-left:auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+    justify-content:initial;
+    gap:0;
+  }
+  .nav-group{
+    width:auto;
+    min-width:0;
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+  }
+  .nav-group>.nav-top{
+    width:100%;
+    justify-content:flex-start;
+    padding:0;
+    text-align:left;
+  }
+  .nav-group>.nav-top:after{
+    left:0;
+    right:auto;
+    width:calc(100% - 22px);
+  }
+  .mega-menu{
+    position:fixed;
+    top:78px;
+    left:0;
+    width:100vw;
+    padding:24px 0 30px;
+  }
+  .mega-menu-inner{
+    width:min(760px, calc(100% - 300px));
+    max-width:760px;
+    margin:0 4.5% 0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:0;
+    justify-content:initial;
+  }
+  .mega-column{
+    width:auto;
+    min-width:0;
+    max-width:none;
+    text-align:left;
+  }
+  .mega-column ul{
+    justify-items:start;
+  }
+  .mega-column li{
+    width:100%;
+    white-space:nowrap;
+  }
+  .mega-column li a{
+    white-space:nowrap;
+  }
+}
+
+/* Mobile: the dropdown hugs its content. Each accordion group takes the width
+   of its longest submenu label, and its arrow stays at the far right. */
+@media (max-width:950px){
+  .nav{
+    left:auto;
+    right:5%;
+    width:max-content;
+    max-width:calc(100vw - 24px);
+    padding:8px 14px 16px;
+    align-items:stretch;
+    overflow-x:hidden;
+  }
+  .nav-group{
+    display:block;
+    width:max-content;
+    max-width:100%;
+    min-width:0;
+    flex:0 0 auto;
+  }
+  .nav-group>.nav-top{
+    display:flex;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+    padding:15px 2px;
+    white-space:nowrap;
+  }
+  .nav-group>.nav-top:before{
+    flex:0 0 auto;
+    margin-left:16px;
+  }
+  .mega-column{
+    display:grid;
+    width:max-content;
+    max-width:100%;
+    min-width:0;
+    grid-template-rows:0fr;
+    overflow:hidden;
+    box-sizing:border-box;
+    padding:0 10px;
+    text-align:left;
+    background:#f5f7fb;
+    transition:grid-template-rows .38s cubic-bezier(.22,.7,.2,1),padding .38s ease;
+  }
+  .mega-column.is-expanded{
+    grid-template-rows:1fr;
+    padding:0 10px 4px;
+  }
+  .mega-column ul{
+    display:grid;
+    width:max-content;
+    max-width:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+    justify-items:stretch;
+    gap:0;
+    padding:0;
+    opacity:0;
+    transition:opacity .25s ease,padding .38s ease;
+  }
+  .mega-column.is-expanded ul{
+    padding:4px 0 10px;
+    opacity:1;
+  }
+  .mega-column li{
+    width:100%;
+    white-space:nowrap;
+  }
+  .mega-column li a{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:9px 4px;
+    white-space:nowrap;
+    color:#526176;
+    font-size:13px;
+    line-height:1.45;
+  }
+}
+
+
+/* ===== FINAL NAV FIX: shared column starts, compact underline, full mobile submenu ===== */
+@media (min-width:951px){
+  /* Header navigation is a centered compact group, not three items spread edge-to-edge. */
+  .nav{
+    width:min(660px, calc(100% - 360px));
+    max-width:660px;
+    flex:0 1 660px;
+    margin-left:auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:0;
+    justify-content:initial;
+  }
+  .nav-group{
+    width:100%;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+  }
+  .nav-group>.nav-top{
+    position:relative;
+    display:inline-flex;
+    width:max-content;
+    max-width:100%;
+    height:100%;
+    padding:0;
+    justify-content:flex-start;
+    white-space:nowrap;
+  }
+  .nav-group>.nav-top:after{
+    left:0;
+    right:auto;
+    width:100%;
+    bottom:20px;
+    height:2px;
+  }
+  .mega-menu{
+    position:fixed;
+    top:78px;
+    left:0;
+    width:100vw;
+    padding:24px 0 30px;
+  }
+  .mega-menu-inner{
+    width:min(660px, calc(100% - 360px));
+    max-width:660px;
+    margin:0 5% 0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:0;
+    justify-content:initial;
+  }
+  .mega-column{
+    width:100%;
+    min-width:0;
+    max-width:none;
+    text-align:left;
+  }
+  .mega-column ul{
+    width:100%;
+    justify-items:start;
+  }
+  .mega-column li{
+    width:100%;
+    white-space:nowrap;
+  }
+  .mega-column li a{
+    display:inline-block;
+    width:auto;
+    white-space:nowrap;
+  }
+}
+
+@media (max-width:950px){
+  .nav{
+    left:auto;
+    right:5%;
+    width:max-content;
+    max-width:calc(100vw - 24px);
+    padding:8px 14px 16px;
+    align-items:stretch;
+    overflow-x:hidden;
+    box-sizing:border-box;
+  }
+  .nav-group{
+    display:block;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    flex:0 0 auto;
+    box-sizing:border-box;
+  }
+  .nav-group>.nav-top{
+    display:flex;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:15px 2px;
+    white-space:nowrap;
+  }
+  .nav-group>.nav-top:before{
+    flex:0 0 14px;
+    width:14px;
+    margin:0 2px 0 12px;
+    text-align:center;
+  }
+  /* The submenu background fills the entire accordion width, not just its text. */
+  .mega-column{
+    display:grid;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    grid-template-rows:0fr;
+    overflow:hidden;
+    box-sizing:border-box;
+    padding:0;
+    text-align:left;
+    background:#f3f6fa;
+    border-radius:0;
+    transition:grid-template-rows .38s cubic-bezier(.22,.7,.2,1);
+  }
+  .mega-column.is-expanded{
+    grid-template-rows:1fr;
+    padding:0;
+  }
+  .mega-column ul{
+    display:grid;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+    box-sizing:border-box;
+    justify-items:stretch;
+    gap:0;
+    padding:0;
+    opacity:0;
+    transition:opacity .25s ease,padding .38s ease;
+  }
+  .mega-column.is-expanded ul{
+    padding:5px 0 8px;
+    opacity:1;
+  }
+  .mega-column li{
+    display:block;
+    width:100%;
+    white-space:nowrap;
+  }
+  .mega-column li a{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:10px 4px;
+    white-space:nowrap;
+    color:#526176;
+    font-size:13px;
+    line-height:1.45;
+  }
+}
+
+</style>
 </head>
 <body>
-
-  <!-- Top Announcement Bar -->
-  <aside class="announcement-bar">
-    <div class="announcement-container">
-      <div class="badge-tag">
-        <i data-lucide="sparkles"></i> 2026 국고지원사업 선정
-      </div>
-      <p class="announcement-text">
-        <strong>교육부 · 한국연구재단</strong> 주관 「2026학년도 에이아이디(AID) 전환 중점 전문대학 지원사업」 충청·강원권 연합형 최종 선정!
-      </p>
-      <a href="#overview" class="announcement-link">
-        사업 개요 보기 <i data-lucide="arrow-right"></i>
-      </a>
-    </div>
-  </aside>
-
-  <!-- Navigation Header -->
-  <header class="site-header" id="header">
-    <div class="header-container">
-      <a href="#" class="brand-logo" aria-label="AIDX 사업단 홈">
-        <div class="logo-icon-box">
-          <span class="logo-symbol">AID</span>
-        </div>
-        <div class="logo-text-group">
-          <span class="logo-title">AIDX 사업단</span>
-          <span class="logo-subtitle">대전보건대 × 우송정보대 연합</span>
-        </div>
-      </a>
-
-      <!-- Desktop Nav -->
-      <nav class="main-nav" aria-label="주요 메뉴">
-        <ul class="nav-list">
-          <li><a href="#overview" class="nav-item">사업 개요</a></li>
-          <li><a href="#strategy" class="nav-item">핵심 추진과제</a></li>
-          <li><a href="#roadmap" class="nav-item">연차별 로드맵</a></li>
-          <li><a href="#consortium" class="nav-item">연합 추진체계</a></li>
-          <li><a href="#secure-drive" class="nav-item nav-highlight"><i data-lucide="lock" class="nav-icon"></i> 보안 자료실</a></li>
-          <li><a href="#contact" class="nav-item">담당자 연락망</a></li>
-          <li><a href="#related-sites" class="nav-item">관련 사이트</a></li>
-        </ul>
-      </nav>
-
-      <!-- Header Action -->
-      <div class="header-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="quick-drive-btn">
-          <i data-lucide="folder-git-2"></i>
-          <span>자료실 바로가기</span>
-        </button>
-        <button type="button" class="mobile-toggle-btn" id="mobile-menu-btn" aria-label="메뉴 열기">
-          <i data-lucide="menu" id="menu-icon"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Drawer Menu -->
-    <div class="mobile-drawer" id="mobile-drawer">
-      <nav class="mobile-nav">
-        <a href="#overview" class="mobile-nav-link">사업 개요</a>
-        <a href="#strategy" class="mobile-nav-link">핵심 추진과제</a>
-        <a href="#roadmap" class="mobile-nav-link">연차별 로드맵</a>
-        <a href="#consortium" class="mobile-nav-link">연합 추진체계</a>
-        <a href="#secure-drive" class="mobile-nav-link text-primary"><i data-lucide="lock"></i> 보안 자료실 (구글 드라이브)</a>
-        <a href="#contact" class="mobile-nav-link">담당자 연락망</a>
-        <a href="#related-sites" class="mobile-nav-link">관련 기관 사이트</a>
-        <div class="mobile-drawer-cta">
-          <a href="#secure-drive" class="btn btn-primary btn-full">
-            <i data-lucide="shield-check"></i> 인가 사용자 로그인
-          </a>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main>
-    <!-- Hero Section -->
-    <section class="hero-section" id="hero">
-      <div class="hero-bg-glow glow-top"></div>
-      <div class="hero-bg-glow glow-bottom"></div>
-      
-      <div class="hero-container">
-        <!-- Hero Text Content (Left) -->
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            <span>교육부 · 한국연구재단 국고지원 2026~2027</span>
-          </div>
-
-          <h1 class="hero-headline">
-            인공지능(AI)과 디지털(DX)로<br>
-            <span class="gradient-text">미래 실무형 전문기술인재</span>를<br>
-            선도하는 AIDX 혁신 사업단
-          </h1>
-
-          <p class="hero-subtext">
-            <strong>대전보건대학교(주관)</strong>와 <strong>우송정보대학(참여)</strong>이 연합하여 
-            보건의료 바이오헬스 및 실무 지능정보 기술을 융합합니다. 
-            재학생뿐만 아니라 재직자와 지역주민까지 아우르는 
-            <strong>지역 평생·직업교육의 AI 거점</strong>을 구축합니다.
-          </p>
-
-          <!-- Quick Action Buttons -->
-          <div class="hero-cta-group">
-            <a href="#secure-drive" class="btn btn-primary btn-lg" id="hero-drive-cta">
-              <i data-lucide="folder-lock"></i>
-              <span>보안 자료실 (Drive) 접근</span>
-            </a>
-            <a href="#overview" class="btn btn-outline btn-lg">
-              <i data-lucide="file-text"></i>
-              <span>사업계획 요약보기</span>
-            </a>
-          </div>
-
-          <!-- Trust Badges -->
-          <div class="hero-feature-pills">
-            <div class="feature-pill">
-              <i data-lucide="check-circle-2"></i>
-              <span>총 2년 국고 20억 지원</span>
-            </div>
-            <div class="feature-pill">
-              <i data-lucide="check-circle-2"></i>
-              <span>생성형 AI 계정 및 스마트 실습실 보급</span>
-            </div>
-            <div class="feature-pill">
-              <i data-lucide="check-circle-2"></i>
-              <span>충청·강원권 연합형 선정</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hero 3D Spline Robot Integration (Right) -->
-        <div class="hero-visual">
-          <div class="spline-card">
-            <!-- Glass Header inside 3D Card -->
-            <div class="spline-card-header">
-              <div class="spline-status">
-                <span class="status-indicator online"></span>
-                <span class="status-label">AIDX Interactive 3D Agent</span>
-              </div>
-              <div class="spline-hint">
-                <i data-lucide="mouse-pointer-click"></i> 마우스 커서를 따라 반응합니다
-              </div>
-            </div>
-
-            <!-- Spline 3D Frame Container -->
-            <div class="spline-frame-wrapper" id="spline-container">
-              <iframe 
-                src="https://my.spline.design/robotfollowcursorforlandingpage-gcnhn5rxdTajAQKFlGZwlfSy/" 
-                frameborder="0" 
-                width="100%" 
-                height="100%"
-                title="AIDX 3D Robot Interactive Agent"
-                allow="autoplay; fullscreen; xr-spatial-tracking"
-                loading="lazy">
-              </iframe>
-              <div class="spline-loading" id="spline-loader">
-                <div class="spinner"></div>
-                <p>3D 인터랙티브 에이전트 로딩 중...</p>
-              </div>
-            </div>
-
-            <!-- Floating Data Widgets on 3D Card -->
-            <div class="floating-widget widget-left">
-              <div class="widget-icon bg-blue"><i data-lucide="cpu"></i></div>
-              <div class="widget-content">
-                <span class="widget-title">AI 특화 인프라</span>
-                <span class="widget-value">스마트 AI 실습실 구축</span>
-              </div>
-            </div>
-
-            <div class="floating-widget widget-right">
-              <div class="widget-icon bg-purple"><i data-lucide="activity"></i></div>
-              <div class="widget-content">
-                <span class="widget-title">보건의료 × AI 융합</span>
-                <span class="widget-value">X+AI 맞춤형 커리큘럼</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Key Metrics Stats Section -->
-    <section class="stats-section">
-      <div class="section-container">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-icon-wrapper">
-              <i data-lucide="landmark"></i>
-            </div>
-            <div class="stat-info">
-              <span class="stat-number">20<span class="stat-unit">억 원</span></span>
-              <span class="stat-label">총 사업비 지원 (2년)</span>
-              <span class="stat-desc">2026년 기준 사업단별 10억원</span>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon-wrapper">
-              <i data-lucide="calendar-range"></i>
-            </div>
-            <div class="stat-info">
-              <span class="stat-number">24<span class="stat-unit">개월</span></span>
-              <span class="stat-label">사업 수행 기간</span>
-              <span class="stat-desc">2026. 05 ~ 2028. 02</span>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon-wrapper">
-              <i data-lucide="users-2"></i>
-            </div>
-            <div class="stat-info">
-              <span class="stat-number">연합형<span class="stat-unit">2개 대학</span></span>
-              <span class="stat-label">추진 컨소시엄</span>
-              <span class="stat-desc">대전보건대(주관) × 우송정보대(참여)</span>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon-wrapper">
-              <i data-lucide="award"></i>
-            </div>
-            <div class="stat-info">
-              <span class="stat-number">100<span class="stat-unit">%</span></span>
-              <span class="stat-label">실무형 AI 교육 지원</span>
-              <span class="stat-desc">재학생 전공연계 + 재직자·지역주민</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Overview Section -->
-    <section class="section overview-section" id="overview">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-tag">PROJECT OVERVIEW</span>
-          <h2 class="section-title">AIDX 전환 중점 전문대학 지원사업이란?</h2>
-          <p class="section-subtitle">
-            교육부와 한국연구재단이 주관하여 전문대학을 통해 다양한 전공의 재학생, 지역주민, 재직자까지<br>
-            인공지능(AI)을 실질적으로 배우고 산업 현장에서 활용할 수 있도록 지원하는 국가 핵심 재정지원사업입니다.
-          </p>
-        </div>
-
-        <div class="overview-grid">
-          <!-- Overview Card 1 -->
-          <div class="overview-card">
-            <div class="card-icon"><i data-lucide="target"></i></div>
-            <h3>추진 배경 및 목적</h3>
-            <p>
-              AI·디지털 전환(DX) 시대 도래에 따라 지역 산업체의 AI 인력 수요가 급증하고 있습니다. 
-              단순 도구 활용을 넘어 <strong>산업 현장의 실질적인 문제를 AI로 해결하는 실무형 전문기술인재</strong>를 집중 양성합니다.
-            </p>
-            <ul class="card-list">
-              <li><i data-lucide="check"></i> 충청·강원권 지역 산업체 연계 AI 수요 기술 반영</li>
-              <li><i data-lucide="check"></i> 전공별 AI 융합 교육을 통한 청년 취업 역량 극대화</li>
-            </ul>
-          </div>
-
-          <!-- Overview Card 2 -->
-          <div class="overview-card active-card">
-            <div class="card-icon"><i data-lucide="layers"></i></div>
-            <h3>연합형 사업단 특화 방향</h3>
-            <p>
-              <strong>대전보건대학교</strong>의 보건·의료·바이오 헬스케어 독보적 인프라와 
-              <strong>우송정보대학</strong>의 ICT 지능정보 실무 기술을 결합하여, 
-              충청권 최고의 <strong>「보건의료 × AI·DX 융합 특화 모형」</strong>을 완성합니다.
-            </p>
-            <ul class="card-list">
-              <li><i data-lucide="check"></i> 대전보건대: 메디컬·헬스케어 AI 및 스마트 바이오 실습</li>
-              <li><i data-lucide="check"></i> 우송정보대: 산업 연계 지능정보 소프트웨어 및 DX 응용</li>
-            </ul>
-          </div>
-
-          <!-- Overview Card 3 -->
-          <div class="overview-card">
-            <div class="card-icon"><i data-lucide="compass"></i></div>
-            <h3>평생·직업교육 지역 거점화</h3>
-            <p>
-              대학의 울타리를 넘어 <strong>지역 재직자 단기 직무연계(X+AI) 과정</strong>과 
-              <strong>지역주민 대상 단기 AI 기초 소양 교육</strong>을 상설 운영하여 
-              지역사회 평생직업교육의 든든한 허브 역할을 수행합니다.
-            </p>
-            <ul class="card-list">
-              <li><i data-lucide="check"></i> 지역 소상공인 및 중소기업 재직자 맞춤형 AI 리터러시</li>
-              <li><i data-lucide="check"></i> 대학 첨단 AI 실습 시설 및 생성형 AI 인프라 개방</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-<!-- 4 Core Strategies Section -->
-    <section class="section strategy-section" id="strategy">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-tag">CORE STRATEGIES</span>
-          <h2 class="section-title">4대 핵심 세부 이행 계획</h2>
-          <p class="section-subtitle">
-            인프라 구축부터 교육과정 혁신, 특화 모델 개발, 지역 상생 거점화까지 빈틈없는 체계를 가동합니다.
-          </p>
-        </div>
-
-        <div class="strategy-bento-grid">
-          <!-- Bento Box 1 -->
-          <div class="bento-card">
-            <div class="bento-header">
-              <span class="bento-num">01</span>
-              <div class="bento-badge">인프라 고도화</div>
-            </div>
-            <div class="bento-body">
-              <div class="bento-icon"><i data-lucide="server"></i></div>
-              <h3>AI 교육 기반 마련 및 생성형 AI 인프라 보급</h3>
-              <p>클라우드 기반의 AI 학습 환경 조성, 데이터 통합 플랫폼 고도화 및 생성형 AI 계정 보급.</p>
-              <div class="bento-tags">
-                <span>#AI교육인프라</span>
-                <span>#데이터클라우드</span>
-                <span>#생성형AI보급</span>
-                <span>#AI학습진단</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bento Box 2 -->
-          <div class="bento-card">
-            <div class="bento-header">
-              <span class="bento-num">02</span>
-              <div class="bento-badge">교육과정 혁신</div>
-            </div>
-            <div class="bento-body">
-              <div class="bento-icon"><i data-lucide="graduation-cap"></i></div>
-              <h3>수요자 맞춤형 AI 교육과정 개발·운영</h3>
-              <p>전공별 AI 융합 커리큘럼(Micro Degree) 운영 및 디지털 배지 기반의 학습성과 관리 체계 구축.</p>
-              <div class="bento-tags">
-                <span>#AI융합교육과정</span>
-                <span>#소단위전공과정</span>
-                <span>#산학연계인턴십</span>
-                <span>#디지털배지</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bento Box 3 -->
-          <div class="bento-card">
-            <div class="bento-header">
-              <span class="bento-num">03</span>
-              <div class="bento-badge">교직원 역량 강화</div>
-            </div>
-            <div class="bento-body">
-              <div class="bento-icon"><i data-lucide="user-check"></i></div>
-              <h3>AI 기반 교수학습법 및 스마트 행정 혁신</h3>
-              <p>교원 교수학습법 혁신 연수 및 직원의 AI 행정 도구 활용 역량 강화 지원.</p>
-              <div class="bento-tags">
-                <span>#교수학습법혁신</span>
-                <span>#스마트행정역량</span>
-                <span>#우수교원확보</span>
-                <span>#교직원AI연수</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bento Box 4 -->
-          <div class="bento-card">
-            <div class="bento-header">
-              <span class="bento-num">04</span>
-              <div class="bento-badge">대학 특화 모델</div>
-            </div>
-            <div class="bento-body">
-              <div class="bento-icon"><i data-lucide="dna"></i></div>
-              <h3>보건의료·ICT 융합 AIDX 특화 모델</h3>
-              <p>대전보건대×우송정보대 상생 거버넌스 구축 및 AI 산학협력 혁신 성과 확산.</p>
-              <div class="bento-tags">
-                <span>#보건의료ICT융합</span>
-                <span>#데이터기반학생지원</span>
-                <span>#산학협력교육혁신</span>
-                <span>#평생학습거점화</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Roadmap Section -->
-    <section class="section roadmap-section" id="roadmap">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-tag">2-YEAR ROADMAP</span>
-          <h2 class="section-title">연차별 단계적 추진 로드맵 (2026 ~ 2028)</h2>
-          <p class="section-subtitle">
-            1차년도 인프라 및 기반 구축부터 2차년도 성과 창출 및 전국 단위 확산까지 체계적으로 추진합니다.
-          </p>
-        </div>
-
-        <!-- Roadmap Switcher Tabs -->
-        <div class="roadmap-tab-nav">
-          <button class="roadmap-tab-btn active" data-target="year-1">
-            <span class="tab-badge">1차년도</span>
-            <span class="tab-title">2026.05 ~ 2027.02 (기반 구축)</span>
-          </button>
-          <button class="roadmap-tab-btn" data-target="year-2">
-            <span class="tab-badge">2차년도</span>
-            <span class="tab-title">2027.03 ~ 2028.02 (성과창출 및 확산)</span>
-          </button>
-        </div>
-
-        <!-- Roadmap Content Cards -->
-        <div class="roadmap-panel active" id="year-1">
-          <div class="roadmap-timeline-grid">
-            <div class="timeline-box">
-              <div class="timeline-step">STEP 01</div>
-              <h4>AI 인프라 및 환경 조성</h4>
-              <p>스마트 AI 실습실, 최첨단 GPU 서버 및 협업형 인터랙티브 강의실 구축 완료</p>
-              <div class="timeline-metric"><i data-lucide="check-circle"></i> AI 실습 인프라 완비</div>
-            </div>
-
-            <div class="timeline-box">
-              <div class="timeline-step">STEP 02</div>
-              <h4>생성형 AI 계정 및 라이선스 보급</h4>
-              <p>전체 재학생 및 교직원 대상 생성형 AI 계정 및 프롬프트 활용 가이드 배포</p>
-              <div class="timeline-metric"><i data-lucide="check-circle"></i> 전교생 계정 100% 보급</div>
-            </div>
-
-            <div class="timeline-box">
-              <div class="timeline-step">STEP 03</div>
-              <h4>소단위 모듈형 AI 교육과정 개발</h4>
-              <p>AI 기초 리터러시 및 보건·IT 융합 소단위 마이크로디그리 교과목 개발</p>
-              <div class="timeline-metric"><i data-lucide="check-circle"></i> 표준 교육과정 12종 개발</div>
-            </div>
-
-            <div class="timeline-box">
-              <div class="timeline-step">STEP 04</div>
-              <h4>연합 사업단 거버넌스 출범</h4>
-              <p>대전보건대-우송정보대 공동 AIDX 운영위원회 및 성과관리 분과 가동</p>
-              <div class="timeline-metric"><i data-lucide="check-circle"></i> 연합 산학 협의체 구성</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Year 2 -->
-        <div class="roadmap-panel" id="year-2">
-          <div class="roadmap-timeline-grid">
-            <div class="timeline-box">
-              <div class="timeline-step">STEP 05</div>
-              <h4>전공 연계 X+AI 심화과정 본격 운영</h4>
-              <p>보건의료, 간호, 임상병리, 방사선 및 IT 전공별 AI 실무 프로젝트 심화 실습</p>
-              <div class="timeline-metric"><i data-lucide="trending-up"></i> 전공 연계율 80% 달성</div>
-            </div>
-
-            <div class="timeline-box">
-              <div class="timeline-step">STEP 06</div>
-              <h4>재직자·지역주민 AI 평생교육 상설화</h4>
-              <p>충청권 지역 산업체 재직자 단기 직무 AI 과정 및 소상공인 AI 마케팅 교육 개설</p>
-              <div class="timeline-metric"><i data-lucide="trending-up"></i> 지역 수혜 인원 500명+</div>
-            </div>
-
-            <div class="timeline-box">
-              <div class="timeline-step">STEP 07</div>
-              <h4>AIDX 성과 페스티벌 & 캡스톤 경진대회</h4>
-              <p>학생 AI 창작 프로젝트 및 산학협력 실증 결과물 전시, 우수 성과 포상</p>
-              <div class="timeline-metric"><i data-lucide="trending-up"></i> 우수 프로젝트 30건 선정</div>
-            </div>
-
-            <div class="timeline-box">
-              <div class="timeline-step">STEP 08</div>
-              <h4>우수 특화모델 전국 전문대 확산</h4>
-              <p>한국연구재단 연계 연차평가 최우수 등급 획득 및 전국 전문대 확산 백서 발간</p>
-              <div class="timeline-metric"><i data-lucide="trending-up"></i> 표준 운영 매뉴얼 공유</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Consortium Section -->
-    <section class="section consortium-section" id="consortium">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-tag">CONSORTIUM & GOVERNANCE</span>
-          <h2 class="section-title">대전보건대학교 × 우송정보대학 연합 추진 체계</h2>
-          <p class="section-subtitle">
-            주관기관과 참여기관의 강점을 유기적으로 결합하여 최고의 시너지를 창출합니다.
-          </p>
-        </div>
-
-        <div class="consortium-cards-grid">
-          <!-- Leading Univ: Daejeon Health Sciences -->
-          <div class="consortium-card primary-border">
-            <div class="consortium-badge leader">주관 연구개발기관</div>
-            <div class="consortium-logo-box">
-              <i data-lucide="cross" class="icon-accent"></i>
-              <h3>대전보건대학교</h3>
-            </div>
-            <p class="consortium-role-desc">
-              대한민국 보건의료 특성화 선도 전문대학으로서 <strong>AIDX 사업단 총괄 관리</strong>, 
-              <strong>보건의료 바이오헬스 AI 인프라 구축</strong>, <strong>메디컬 AI 융합 교육과정 총괄</strong>을 담당합니다.
-            </p>
-            <div class="consortium-features">
-              <div class="feature-item"><i data-lucide="check"></i> 총괄 사업비 관리 및 사업단 본부 운영</div>
-              <div class="feature-item"><i data-lucide="check"></i> 바이오헬스케어 AI 스마트 실습실 구축</div>
-              <div class="feature-item"><i data-lucide="check"></i> 임상·보건 데이터 분석 마이크로디그리 운영</div>
-            </div>
-            <a href="https://www.hit.ac.kr" target="_blank" rel="noopener noreferrer" class="consortium-link">
-              대전보건대학교 공식 웹사이트 <i data-lucide="external-link"></i>
-            </a>
-          </div>
-
-          <!-- Partner Univ: Woosong College -->
-          <div class="consortium-card secondary-border">
-            <div class="consortium-badge partner">참여 연구개발기관</div>
-            <div class="consortium-logo-box">
-              <i data-lucide="laptop" class="icon-accent"></i>
-              <h3>우송정보대학</h3>
-            </div>
-            <p class="consortium-role-desc">
-              실무 직업교육의 대표 대학으로서 <strong>지능정보 소프트웨어 실습 인프라</strong>, 
-              <strong>산업체 맞춤형 X+AI 실무 교육과정</strong>, <strong>지역 재직자 평생직업교육 거점 운영</strong>을 담당합니다.
-            </p>
-            <div class="consortium-features">
-              <div class="feature-item"><i data-lucide="check"></i> 지능정보 SW 및 DX 실무 커리큘럼 개발</div>
-              <div class="feature-item"><i data-lucide="check"></i> 지역 산업체 연계 산학협력 캡스톤 프로젝트</div>
-              <div class="feature-item"><i data-lucide="check"></i> 재직자·지역주민 단기 직무연계(X+AI) 과정 운영</div>
-            </div>
-            <a href="https://www.wsi.ac.kr" target="_blank" rel="noopener noreferrer" class="consortium-link">
-              우송정보대학 공식 웹사이트 <i data-lucide="external-link"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Government & Foundation Banner -->
-        <div class="gov-support-banner">
-          <div class="gov-item">
-            <div class="gov-icon"><i data-lucide="shield"></i></div>
-            <div class="gov-text">
-              <span class="gov-label">주관 부처</span>
-              <strong class="gov-name">교육부 (평생교육지원관 전문대학지원과)</strong>
-            </div>
-          </div>
-          <div class="gov-divider"></div>
-          <div class="gov-item">
-            <div class="gov-icon"><i data-lucide="award"></i></div>
-            <div class="gov-text">
-              <span class="gov-label">전담 기관</span>
-              <strong class="gov-name">한국연구재단 (전문대학지원팀)</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Protected Document Portal (Google Drive Integration) -->
-    <section class="section drive-section" id="secure-drive">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-tag locked-tag"><i data-lucide="lock"></i> RESTRICTED ARCHIVE</span>
-          <h2 class="section-title">AIDX 사업단 보안 자료실 (구글 드라이브 연동)</h2>
-          <p class="section-subtitle">
-            본 자료실은 <strong>사업 총괄책임자, 참여연구원, 전담기관 평가위원</strong> 등 
-            인가된 사용자만 열람 가능한 사업계획서, 회의록, 결과보고서 및 공통 서식 저장소입니다.
-          </p>
-        </div>
-
-        <!-- Locked Gate State (Default when not logged in) -->
-        <div class="drive-gate-card" id="drive-gate">
-          <div class="gate-icon-wrapper">
-            <i data-lucide="shield-alert"></i>
-          </div>
-          <div class="gate-info">
-            <h3>인가된 관계자 보안 인증</h3>
-            <p>
-              국고사업 보안 지침에 따라 사업계획서 원문, 회의록, 연구비 집행 내역 등 비공개 자료는 
-              패스코드 인증 후 구글 드라이브(Google Drive) 연동 저장소에서 안전하게 열람하실 수 있습니다.
-            </p>
-            <div class="quick-pass-hint">
-              <span class="hint-label"><i data-lucide="info"></i> 테스트용 빠른 접속 안내:</span>
-              <span class="hint-code">기본 패스코드: <strong>aidx2026</strong></span>
-            </div>
-          </div>
-
-          <form class="gate-form" id="gate-auth-form">
-            <div class="form-row">
-              <div class="input-group">
-                <label for="user-role-select">접근 권한 역할</label>
-                <select id="user-role-select" class="form-select">
-                  <option value="총괄책임자">총괄책임자 (대전보건대)</option>
-                  <option value="참여연구원" selected>참여연구원 (우송정보대/공동)</option>
-                  <option value="전담기관 평가위원">전담기관 평가위원 (교육부/연구재단)</option>
-                  <option value="사업단 행정간사">사업단 행정/예산 간사</option>
-                </select>
-              </div>
-
-              <div class="input-group">
-                <label for="passcode-input">보안 패스코드</label>
-                <div class="password-input-wrapper">
-                  <input type="password" id="passcode-input" class="form-input" placeholder="패스코드를 입력하세요 (예: aidx2026)" required>
-                  <button type="button" class="btn-toggle-pw" id="toggle-pw-btn" aria-label="비밀번호 보기/숨기기">
-                    <i data-lucide="eye" id="eye-icon"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="gate-actions">
-              <button type="submit" class="btn btn-primary btn-md" id="auth-submit-btn">
-                <i data-lucide="key"></i>
-                <span>보안 인증 및 자료실 열기</span>
-              </button>
-              <button type="button" class="btn btn-outline btn-md" id="quick-login-btn">
-                <i data-lucide="zap"></i>
-                <span>원클릭 데모 로그인</span>
-              </button>
-            </div>
-            <div class="auth-error-msg" id="auth-error-msg">
-              <i data-lucide="alert-circle"></i> 패스코드가 일치하지 않습니다. (테스트: aidx2026)
-            </div>
-          </form>
-        </div>
-
-        <!-- Unlocked Drive Hub State (Shown after Auth) -->
-        <div class="drive-hub-container hidden" id="drive-hub">
-          <!-- Hub User Status Bar -->
-          <div class="hub-user-bar">
-            <div class="user-profile">
-              <div class="user-avatar"><i data-lucide="user-check"></i></div>
-              <div class="user-meta">
-                <span class="user-role-badge" id="current-role-badge">참여연구원 (우송정보대/공동)</span>
-                <span class="user-session-text">보안 세션 활성화됨 (Google Drive API Ready)</span>
-              </div>
-            </div>
-            <div class="hub-actions">
-              <button type="button" class="btn btn-secondary btn-sm" id="configure-drive-url-btn">
-                <i data-lucide="settings"></i> 구글 드라이브 URL 설정
-              </button>
-              <button type="button" class="btn btn-danger btn-sm" id="logout-btn">
-                <i data-lucide="log-out"></i> 로그아웃
-              </button>
-            </div>
-          </div>
-
-          <!-- Google Drive Linked Banner -->
-          <div class="drive-connect-banner">
-            <div class="drive-banner-left">
-              <div class="drive-logo-box">
-                <svg width="28" height="28" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg">
-                  <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
-                  <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
-                  <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.5l5.85 10.15z" fill="#ea4335"/>
-                  <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
-                  <path d="m59.8 53h-32.5l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.9c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
-                  <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.25 28h27.5c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
-                </svg>
-              </div>
-              <div class="drive-banner-info">
-                <h4>AIDX 국고사업단 공식 공유 드라이브</h4>
-                <p id="current-drive-folder-name">📁 [AIDX_공동연구단] 2026~2027_사업관리_공식폴더</p>
-              </div>
-            </div>
-            <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="main-google-drive-link">
-              <i data-lucide="external-link"></i> 구글 드라이브 전체 열기
-            </a>
-          </div>
-
-          <!-- File Filter Tabs & Search -->
-          <div class="drive-toolbar">
-            <div class="filter-tabs">
-              <button class="filter-btn active" data-category="all">전체 (All)</button>
-              <button class="filter-btn" data-category="plan">사업계획서/협약서</button>
-              <button class="filter-btn" data-category="minutes">정기 회의록</button>
-              <button class="filter-btn" data-category="report">성과/보고서</button>
-              <button class="filter-btn" data-category="forms">연구비/공통서식</button>
-            </div>
-            <div class="search-box">
-              <i data-lucide="search"></i>
-              <input type="text" id="file-search-input" placeholder="파일명 또는 키워드 검색...">
-            </div>
-          </div>
-
-          <!-- File Cards List -->
-          <div class="file-grid" id="file-list-container">
-            <!-- Files populated via JavaScript -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contacts Directory Section -->
-    <section class="section contact-section" id="contact">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-tag">DIRECTORY & INQUIRY</span>
-          <h2 class="section-title">AIDX 사업단 담당자 연락망 및 문의</h2>
-          <p class="section-subtitle">
-            과제 추진 관련 행정, 예산, 교육과정, 산학협력 문의처를 안내해 드립니다.
-          </p>
-        </div>
-
-        <div class="contact-layout-grid">
-          <!-- Left: Official POC Directory Cards -->
-          <div class="poc-directory">
-            <h3 class="directory-heading"><i data-lucide="building-2"></i> 전담기관 및 사업단 공식 연락처</h3>
-
-            <div class="poc-cards-list">
-              <!-- Gov POC: 교육부 -->
-              <div class="poc-card">
-                <div class="poc-header">
-                  <div class="poc-badge gov">주관부처</div>
-                  <span class="poc-affiliation">교육부 평생교육지원관 전문대학지원과</span>
-                </div>
-                <div class="poc-body">
-                  <div class="poc-person">
-                    <strong>이운식 과장</strong> / <strong>김대성 사무관</strong>
-                  </div>
-                  <div class="poc-contacts">
-                    <a href="tel:044-203-6415" class="contact-link"><i data-lucide="phone"></i> 044-203-6415</a>
-                    <a href="tel:044-203-6420" class="contact-link"><i data-lucide="phone"></i> 044-203-6420</a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Gov POC: 한국연구재단 -->
-              <div class="poc-card">
-                <div class="poc-header">
-                  <div class="poc-badge gov">전담기관</div>
-                  <span class="poc-affiliation">한국연구재단 전문대학지원팀</span>
-                </div>
-                <div class="poc-body">
-                  <div class="poc-person">
-                    <strong>김현희 팀장</strong> / <strong>윤원형 연구원</strong>
-                  </div>
-                  <div class="poc-contacts">
-                    <a href="tel:042-869-6420" class="contact-link"><i data-lucide="phone"></i> 042-869-6420</a>
-                    <a href="tel:042-869-6424" class="contact-link"><i data-lucide="phone"></i> 042-869-6424</a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Univ POC: 대전보건대학교 -->
-              <div class="poc-card highlight-poc">
-                <div class="poc-header">
-                  <div class="poc-badge leader">주관대학</div>
-                  <span class="poc-affiliation">대전보건대학교 AIDX 사업단 총괄본부</span>
-                </div>
-                <div class="poc-body">
-                  <div class="poc-person">
-                    <strong>사업 총괄책임자 (PM)</strong> · 행정/연구비 지원실
-                  </div>
-                  <div class="poc-contacts">
-                    <a href="tel:042-670-9000" class="contact-link"><i data-lucide="phone"></i> 042-670-9000 (사업단 직통)</a>
-                    <a href="mailto:aidx@hit.ac.kr" class="contact-link"><i data-lucide="mail"></i> aidx@hit.ac.kr</a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Univ POC: 우송정보대학 -->
-              <div class="poc-card highlight-poc">
-                <div class="poc-header">
-                  <div class="poc-badge partner">참여대학</div>
-                  <span class="poc-affiliation">우송정보대학 AIDX 실무사업추진단</span>
-                </div>
-                <div class="poc-body">
-                  <div class="poc-person">
-                    <strong>실무 책임자</strong> · 산학협력/교육과정 개발팀
-                  </div>
-                  <div class="poc-contacts">
-                    <a href="tel:042-629-6114" class="contact-link"><i data-lucide="phone"></i> 042-629-6114 (산학협력관)</a>
-                    <a href="mailto:aidx@wsi.ac.kr" class="contact-link"><i data-lucide="mail"></i> aidx@wsi.ac.kr</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Interactive Online Inquiry Form -->
-          <div class="inquiry-box">
-            <div class="inquiry-header">
-              <div class="inquiry-icon"><i data-lucide="message-square"></i></div>
-              <div>
-                <h3>온라인 사업 문의 및 자료 열람 신청</h3>
-                <p>궁금하신 사항이나 협약 서류 열람 요청을 남겨주시면 사업단 담당자가 신속히 답변드립니다.</p>
-              </div>
-            </div>
-
-            <form class="inquiry-form" id="quick-inquiry-form">
-              <div class="form-group">
-                <label for="sender-name">성명 / 담당자명 <span class="req">*</span></label>
-                <input type="text" id="sender-name" class="form-input" placeholder="홍길동" required>
-              </div>
-
-              <div class="form-group">
-                <label for="sender-org">소속 기관 / 부서 <span class="req">*</span></label>
-                <input type="text" id="sender-org" class="form-input" placeholder="예: 대전보건대학교 간호학과 / OO기업" required>
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label for="sender-email">이메일 주소 <span class="req">*</span></label>
-                  <input type="email" id="sender-email" class="form-input" placeholder="example@domain.ac.kr" required>
-                </div>
-                <div class="form-group">
-                  <label for="sender-phone">연락처</label>
-                  <input type="tel" id="sender-phone" class="form-input" placeholder="010-1234-5678">
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="inquiry-type">문의 유형</label>
-                <select id="inquiry-type" class="form-select">
-                  <option value="교육과정">AI 교육과정 및 마이크로디그리 문의</option>
-                  <option value="보안자료">보안 자료실 열람 권한 승인 요청</option>
-                  <option value="연구비집행">연구비 집행 및 행정 서식 문의</option>
-                  <option value="산학협력">지역 산업체 연계 산학협력 제휴</option>
-                  <option value="기타">기타 일반 문의</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="sender-message">문의 내용 <span class="req">*</span></label>
-                <textarea id="sender-message" class="form-textarea" rows="4" placeholder="문의하실 세부 내용을 입력해주세요..." required></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-full" id="submit-inquiry-btn">
-                <i data-lucide="send"></i>
-                <span>문의 내용 발송하기</span>
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Related Websites Section (User Requested) -->
-    <section class="section related-section" id="related-sites">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-tag">AFFILIATED SITES</span>
-          <h2 class="section-title">주요 관련 기관 및 대학 바로가기</h2>
-          <p class="section-subtitle">
-            AIDX 사업과 관련된 정부 부처, 전담 연구재단 및 연합 참여 대학 공식 포털입니다.
-          </p>
-        </div>
-
-        <div class="related-cards-grid">
-          <!-- 1. 한국연구재단 -->
-          <a href="https://www.nrf.re.kr" target="_blank" rel="noopener noreferrer" class="related-card">
-            <div class="related-icon bg-nrf">
-              <i data-lucide="award"></i>
-            </div>
-            <div class="related-info">
-              <h4>한국연구재단 (NRF)</h4>
-              <p>National Research Foundation of Korea</p>
-              <span class="related-sub">에이아이디(AID) 지원사업 전담평가관리</span>
-            </div>
-            <div class="related-arrow"><i data-lucide="arrow-up-right"></i></div>
-          </a>
-
-          <!-- 2. 대전보건대학교 -->
-          <a href="https://www.hit.ac.kr" target="_blank" rel="noopener noreferrer" class="related-card">
-            <div class="related-icon bg-hit">
-              <i data-lucide="graduation-cap"></i>
-            </div>
-            <div class="related-info">
-              <h4>대전보건대학교</h4>
-              <p>Daejeon Health Sciences College</p>
-              <span class="related-sub">AIDX 국고사업 주관 연구개발기관</span>
-            </div>
-            <div class="related-arrow"><i data-lucide="arrow-up-right"></i></div>
-          </a>
-
-          <!-- 3. 우송정보대학 -->
-          <a href="https://www.wsi.ac.kr" target="_blank" rel="noopener noreferrer" class="related-card">
-            <div class="related-icon bg-wsi">
-              <i data-lucide="laptop"></i>
-            </div>
-            <div class="related-info">
-              <h4>우송정보대학</h4>
-              <p>Woosong College</p>
-              <span class="related-sub">AIDX 국고사업 참여 연구개발기관</span>
-            </div>
-            <div class="related-arrow"><i data-lucide="arrow-up-right"></i></div>
-          </a>
-
-          <!-- 4. 대한민국 교육부 -->
-          <a href="https://www.moe.go.kr" target="_blank" rel="noopener noreferrer" class="related-card">
-            <div class="related-icon bg-moe">
-              <i data-lucide="landmark"></i>
-            </div>
-            <div class="related-info">
-              <h4>대한민국 교육부</h4>
-              <p>Ministry of Education</p>
-              <span class="related-sub">평생교육지원관 전문대학지원과</span>
-            </div>
-            <div class="related-arrow"><i data-lucide="arrow-up-right"></i></div>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Document Preview Modal -->
-  <div class="modal-overlay" id="doc-preview-modal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div class="modal-title-group">
-          <span class="modal-badge" id="modal-doc-type">PDF</span>
-          <h3 id="modal-doc-title">사업계획서 요약본 미리보기</h3>
-        </div>
-        <button type="button" class="modal-close-btn" id="close-preview-modal-btn" aria-label="닫기">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-
-      <div class="modal-body" id="modal-doc-content">
-        <!-- Document rendered dynamically -->
-      </div>
-
-      <div class="modal-footer">
-        <div class="modal-footer-meta" id="modal-doc-meta">
-          <span>최종 수정: 2026.05.15</span> · <span>용량: 2.4 MB</span>
-        </div>
-        <div class="modal-footer-actions">
-          <a href="#" target="_blank" id="modal-drive-link" class="btn btn-outline btn-sm">
-            <i data-lucide="external-link"></i> 구글 드라이브에서 열기
-          </a>
-          <button type="button" class="btn btn-primary btn-sm" id="modal-download-btn">
-            <i data-lucide="download"></i> 파일 다운로드
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Google Drive URL Configuration Modal -->
-  <div class="modal-overlay" id="drive-config-modal">
-    <div class="modal-card modal-sm">
-      <div class="modal-header">
-        <div class="modal-title-group">
-          <i data-lucide="settings" class="icon-accent"></i>
-          <h3>구글 드라이브(Google Drive) 링크 설정</h3>
-        </div>
-        <button type="button" class="modal-close-btn" id="close-config-modal-btn" aria-label="닫기">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <p class="config-desc">
-          사업단 전용 구글 드라이브 폴더 공유 링크를 입력하시면, 
-          포털 내의 모든 [구글 드라이브 전체 열기] 및 파일 바로가기 링크가 해당 폴더로 자동 연결됩니다.
-        </p>
-        <form id="drive-config-form">
-          <div class="form-group">
-            <label for="custom-folder-name">드라이브 폴더명</label>
-            <input type="text" id="custom-folder-name" class="form-input" value="📁 [AIDX_공동연구단] 2026~2027_사업관리_공식폴더" required>
-          </div>
-          <div class="form-group">
-            <label for="custom-drive-url">구글 드라이브 공유 폴더 URL</label>
-            <input type="url" id="custom-drive-url" class="form-input" placeholder="https://drive.google.com/drive/folders/..." value="https://drive.google.com" required>
-          </div>
-          <div class="modal-footer-actions mt-4">
-            <button type="submit" class="btn btn-primary btn-full">
-              <i data-lucide="check"></i> 설정 저장 및 즉시 반영
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification Container -->
-  <div class="toast-container" id="toast-container"></div>
-
-  <!-- Site Footer -->
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-top-grid">
-        <!-- Footer Brand Info -->
-        <div class="footer-brand-col">
-          <div class="footer-brand-logo">
-            <div class="logo-icon-box sm">
-              <span class="logo-symbol">AID</span>
-            </div>
-            <span class="footer-brand-title">AIDX 혁신 선도 사업단</span>
-          </div>
-          <p class="footer-notice-text">
-            본 사업은 <strong>교육부</strong> 및 <strong>한국연구재단</strong>의 
-            「2026학년도 에이아이디(AID) 전환 중점 전문대학 지원사업」의 재정 지원을 받아 수행됩니다.
-          </p>
-          <div class="footer-consortium-names">
-            <span><strong>주관기관:</strong> 대전보건대학교 AIDX 사업단</span>
-            <span><strong>참여기관:</strong> 우송정보대학 AIDX 사업단</span>
-          </div>
-        </div>
-
-        <!-- Footer Quick Links -->
-        <div class="footer-links-col">
-          <h4>사업단 바로가기</h4>
+<header class="header">
+  <a class="brand" href="#/" aria-label="홈으로"><b>WOOSONG<span>.</span></b><small>AID 전환 중점<br>전문대학 지원사업</small></a>
+  <nav class="nav" id="mainNav" aria-label="주요 메뉴">
+    <div class="nav-group"><a class="nav-top" href="woosong_aid_about.html">AID사업단</a></div>
+    <div class="nav-group"><a class="nav-top" href="#notice">공지사항</a></div>
+    <div class="nav-group"><a class="nav-top" href="#notice">자료&홍보실</a></div>
+    <div class="mega-menu" aria-label="전체 메뉴">
+      <div class="mega-menu-inner">
+        <section class="mega-column">
+          <h3><a href="woosong_aid_about.html">AID사업단</a></h3>
           <ul>
-            <li><a href="#overview">사업 개요 및 목표</a></li>
-            <li><a href="#strategy">4대 세부 이행계획</a></li>
-            <li><a href="#roadmap">연차별 추진 로드맵</a></li>
-            <li><a href="#consortium">연합 거버넌스 체계</a></li>
-            <li><a href="#secure-drive">🔒 보안 구글 드라이브 자료실</a></li>
+            <li><a href="woosong_aid_about.html">사업소개</a></li>
+            <li><a href="woosong_aid_location.html">오시는 길</a></li>
+          </ul>
+        </section>
+        <section class="mega-column">
+          <h3><a href="#notice">공지사항</a></h3>
+          <ul>
+            <li><a href="#notice">AID 공지사항</a></li>
+            <li><a href="https://www.wsi.ac.kr/" target="_blank" rel="noopener">우송정보대 공지사항</a></li>
+          </ul>
+        </section>
+        <section class="mega-column">
+          <h3><a href="#notice">자료&홍보실</a></h3>
+          <ul>
+            <li><a href="#notice">자료실</a></li>
+            <li><a href="#programs">홍보</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </nav>
+  <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+<div class="page home-page active" id="homePage">
+  <section class="hero">
+    <div class="swiper heroSwiper"><div class="swiper-wrapper">
+      <article class="swiper-slide slide"><div class="copy"><div class="eyebrow">AI · DIGITAL TRANSFORMATION</div><h1 class="hero-title"><span class="hero-line hero-line-left">AI로 배우고,</span><span class="hero-line hero-line-left"><em>함께 성장하는</em></span><span class="hero-line-mask"><span class="hero-line hero-line-up">대학과 지역사회</span></span></h1><p>우송정보대학교 AID 전환 중점 전문대학 지원사업</p><div class="buttons"><a class="btn primary" href="woosong_aid_about.html">사업 알아보기　→</a></div></div><div class="hero-art"><div class="orbit"></div><div class="letters">AID</div></div></article>
+      <article class="swiper-slide slide s2"><div class="copy"><div class="eyebrow">AI COMPETENCY · CAMPUS</div><h1 class="hero-title"><span class="hero-line hero-line-left">대학에서 지역·산업체까지,</span><span class="hero-line hero-line-left"><em>현장 중심 AI 역량</em> 강화</span></h1><p>교직원 연수 · 재학생 프로그램 · 지역사회 맞춤형 교육 운영</p><div class="buttons"><a class="btn primary" href="#programs">실행사업 보기　→</a></div></div><div class="hero-art"><div class="orbit"></div><div class="letters">AI+</div></div></article>
+      <article class="swiper-slide slide s3"><div class="copy"><div class="eyebrow">AI-BASED CURRICULUM</div><h1 class="hero-title"><span class="hero-line hero-line-left">전공과 AI가 만나는</span><span class="hero-line hero-line-left"><em>실무형 교육과정</em></span></h1><p>AI 기초부터 전공연계 · 소단위 과정(MD)까지 단계별 운영</p><div class="buttons"><a class="btn primary" href="#curriculum">교육과정 보기　→</a></div></div><div class="hero-art"><div class="orbit"></div><div class="letters">X+AI</div></div></article>
+    </div><div class="controls"><div class="swiper-pagination"></div><div class="arrows"><button class="prev" type="button" aria-label="이전 배너">‹</button><button class="next" type="button" aria-label="다음 배너">›</button><button class="hero-toggle" type="button" aria-label="배너 멈춤" aria-pressed="false">Ⅱ</button></div></div></div>
+  </section>
+
+  <section class="notice-popup-section" id="notice" aria-label="공지사항 및 팝업존">
+    <div class="notice-popup-grid">
+      <div class="notice-board">
+        <div class="notice-board-head">
+          <h2 class="notice-board-title">NOTICE</h2>
+          <div class="notice-tabs">
+            <button class="notice-more" type="button" aria-label="공지사항 더보기">＋</button>
+          </div>
+        </div>
+        <div class="notice-list" aria-live="polite">
+          <a class="notice-item" href="#notice"><span class="notice-date"><strong>12.08</strong><span>2026</span></span><span class="notice-item-title">AID 전환 중점 전문대학 지원사업 교육 프로그램 안내</span><span class="notice-new">N</span></a>
+          <a class="notice-item" href="#notice"><span class="notice-date"><strong>12.05</strong><span>2026</span></span><span class="notice-item-title">교직원 대상 생성형 AI 실무 활용 교육 운영 안내</span><span class="notice-new">N</span></a>
+          <a class="notice-item" href="#notice"><span class="notice-date"><strong>12.02</strong><span>2026</span></span><span class="notice-item-title">재직자 AI 융합 직무특화 단기과정 참여 안내</span><span class="notice-new">N</span></a>
+          <a class="notice-item" href="#notice"><span class="notice-date"><strong>11.28</strong><span>2026</span></span><span class="notice-item-title">지역주민 디지털·AI 활용 교육 프로그램 안내</span><span class="notice-new">N</span></a>
+          <a class="notice-item" href="#notice"><span class="notice-date"><strong>11.25</strong><span>2026</span></span><span class="notice-item-title">2026 AID 사업 주요 교육 및 프로그램 운영 소식</span><span class="notice-new">N</span></a>
+        </div>
+      </div>
+      <aside class="popup-zone" aria-label="팝업존">
+        <div class="popupzone swiper">
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide" data-popup-board-item>
+              <a class="popup-card popup-card-one" href="#programs" data-popup-link>
+                <span class="popup-kicker">WOOSONG AID PROGRAM</span>
+                <span class="popup-main">AI와 함께하는<br><strong>새로운 배움</strong></span>
+                <span class="popup-sub">대학과 지역사회를 잇는 AI 교육</span>
+                <span class="popup-orbit" aria-hidden="true"></span>
+                <span class="popup-chip">AI EDUCATION</span>
+              </a>
+            </li>
+            <li class="swiper-slide" data-popup-board-item>
+              <a class="popup-card popup-card-two" href="#programs" data-popup-link>
+                <span class="popup-kicker">AI FOR EVERYONE</span>
+                <span class="popup-main">지역과 함께하는<br><strong>AI 교육</strong></span>
+                <span class="popup-sub">누구나 쉽게 배우고 활용하는 디지털 역량</span>
+                <span class="popup-orbit" aria-hidden="true"></span>
+                <span class="popup-chip">LOCAL COMMUNITY</span>
+              </a>
+            </li>
+            <li class="swiper-slide" data-popup-board-item>
+              <a class="popup-card popup-card-three" href="#curriculum" data-popup-link>
+                <span class="popup-kicker">AI + MAJOR</span>
+                <span class="popup-main">전공과 AI의<br><strong>새로운 융합</strong></span>
+                <span class="popup-sub">전공 특성에 맞춘 실무 중심 AI 교육과정</span>
+                <span class="popup-orbit" aria-hidden="true"></span>
+                <span class="popup-chip">X + AI CURRICULUM</span>
+              </a>
+            </li>
+            <li class="swiper-slide" data-popup-board-item>
+              <a class="popup-card popup-card-four" href="#programs" data-popup-link>
+                <span class="popup-kicker">AI FOR FACULTY & STAFF</span>
+                <span class="popup-main">일하는 방식의<br><strong>AI 혁신</strong></span>
+                <span class="popup-sub">교직원 생성형 AI 실무 역량 강화 프로그램</span>
+                <span class="popup-orbit" aria-hidden="true"></span>
+                <span class="popup-chip">AI PRACTICAL CLASS</span>
+              </a>
+            </li>
+            <li class="swiper-slide" data-popup-board-item>
+              <a class="popup-card popup-card-five" href="#programs" data-popup-link>
+                <span class="popup-kicker">AI WITH COMMUNITY</span>
+                <span class="popup-main">지역과 함께<br><strong>미래를 열다</strong></span>
+                <span class="popup-sub">지역주민과 소상공인을 위한 AI·디지털 교육</span>
+                <span class="popup-orbit" aria-hidden="true"></span>
+                <span class="popup-chip">COMMUNITY AI</span>
+              </a>
+            </li>
           </ul>
         </div>
-
-        <!-- Footer Contact Info -->
-        <div class="footer-contact-col">
-          <h4>사업단 본부 정보</h4>
-          <p><i data-lucide="map-pin"></i> (34504) 대전광역시 동구 충정로 21 대전보건대학교 AIDX 사업단</p>
-          <p><i data-lucide="phone"></i> 대표 전화: 042-670-9000 | FAX: 042-670-9009</p>
-          <p><i data-lucide="mail"></i> 사업단 공식 문의: aidx@hit.ac.kr</p>
-          <p><i data-lucide="calendar"></i> 사업 기간: 2026년 5월 ~ 2028년 2월 (2년)</p>
+        <div class="title-bar">
+          <h3><strong>POP UP</strong> ZONE</h3>
+          <div class="pagination">
+            <div class="popupzone-swiper-pagination"></div>
+          </div>
         </div>
-      </div>
-
-      <div class="footer-bottom-bar">
-        <p class="copyright">© 2026 AIDX Consortium (Daejeon Health Sciences College & Woosong College). All Rights Reserved.</p>
-        <div class="footer-legal">
-          <a href="#">개인정보처리방침</a>
-          <span>·</span>
-          <a href="#">국고사업 연구보안지침</a>
-          <span>·</span>
-          <a href="#">이메일무단수집거부</a>
-        </div>
-      </div>
+      </aside>
     </div>
-  </footer>
+  </section>
 
-  <!-- Embedded Standalone Application JavaScript -->
-  <script>
-    /**
-     * AIDX 사업단 공식 웹 포털 - Main Application Logic (Single File Bundle)
-     * 대전보건대학교(주관) × 우송정보대학(참여) 연합 사업단
-     */
+  <section class="section" id="overview"><div class="wrap overview-grid">
+    <div class="overview-copy"><div class="kicker">ABOUT AID PROJECT</div><h2>AI 역량, 대학에서<br>지역사회까지</h2><p class="desc">교육부 AID 전환 중점 전문대학 지원사업은 AI·DX 교육혁신을 통해 대학 구성원의 역량을 높이고, 지역사회와 산업체로 AI 활용 기반을 확장하는 사업입니다.<br><br>우송정보대학교와 대전보건대학교가 함께 추진하는 연합형 AID 사업의 주요 내용과 교육 현장을 소개합니다.</p><a class="textbtn" href="woosong_aid_about.html">사업소개 자세히 보기　→</a></div>
+    <div class="audience-grid">
+      <a class="audience" href="#programs"><span class="tag">01 · FACULTY & STAFF</span><h3>교직원</h3><p>AI 실무특강 · 직무 활용 교육 · 자격 취득</p></a>
+      <a class="audience" href="#programs"><span class="tag">02 · STUDENTS</span><h3>재학생</h3><p>전공연계 AI 교과 · 원데이 프로그램 · 경진대회</p></a>
+      <a class="audience" href="#programs"><span class="tag">03 · COMMUNITY</span><h3>지역사회</h3><p>어르신 디지털 교육 · 소상공인 AI 활용 교육</p></a>
+      <a class="audience" href="#programs"><span class="tag">04 · INDUSTRY</span><h3>산업체</h3><p>재직자 대상 맞춤형 AI 직무교육</p></a>
+    </div>
+  </div></section>
 
-    // 1. Initial State & File Repository Data
-    const DEFAULT_PASSCODE = 'aidx2026';
-    let currentGoogleDriveUrl = 'https://drive.google.com';
-    let currentDriveFolderName = '📁 [AIDX_공동연구단] 2026~2027_사업관리_공식폴더';
+  <section class="section soft" id="programs"><div class="wrap">
+    <div class="program-intro"><div class="section-head"><div class="kicker">PROGRAMS & OUTCOMES</div><h2>실행사업 및 성과</h2><p class="desc">수요자별 특성과 현장 요구를 반영한 AI 교육을 추진합니다.</p></div><a class="textbtn" href="#programs">전체 사업 보기　→</a></div>
+    <div class="programSwiper-wrap">
+      <button class="program-arrow program-prev" type="button" aria-label="이전 실행사업">‹</button>
+      <div class="swiper programSwiper" aria-label="실행사업 및 성과 슬라이드">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><article class="program-card"><div class="program-photo"><span>FACULTY AI CLASS</span></div><div class="program-card-body"><small>교직원</small><h3>AI 실무특강 및 역량 강화</h3><p>교직원 대상 AI 교육 8회 운영 및 KT AICE 교육·자격증 취득 과정</p><span class="state done">운영 완료</span></div></article></div>
+          <div class="swiper-slide"><article class="program-card"><div class="program-photo"><span>STUDENT PROGRAM</span></div><div class="program-card-body"><small>재학생</small><h3>원데이마스터·경진대회</h3><p>AI 교육 및 견학 프로그램, 프롬프트 경진대회 참여·운영</p><span class="state done">운영 완료</span></div></article></div>
+          <div class="swiper-slide"><article class="program-card"><div class="program-photo"><span>DIGITAL COMMUNITY</span></div><div class="program-card-body"><small>지역사회</small><h3>디지털·AI 활용 교육</h3><p>경로당 키오스크 교육 및 지역주민·소상공인 대상 교육 추진</p><span class="state">운영 예정</span></div></article></div>
+          <div class="swiper-slide"><article class="program-card"><div class="program-photo"><span>AI FOR INDUSTRY</span></div><div class="program-card-body"><small>산업체</small><h3>재직자 AI 직무교육</h3><p>산업체 수요를 반영한 AI 융합 직무특화 단기과정 기획</p><span class="state plan">기획·운영 준비</span></div></article></div>
+        </div>
+      </div>
+      <button class="program-arrow program-next" type="button" aria-label="다음 실행사업">›</button>
+      <div class="program-dots" aria-label="실행사업 슬라이드 페이지"></div>
+    </div>
+  </div></section>
 
-    // Mock Protected Files matching AIDX 국고사업
-    const PROJECT_FILES = [
-      {
-        id: 'plan-01',
-        title: '[최종본] 2026학년도 에이아이디(AID) 전환 중점 전문대학 지원사업 계획서',
-        category: 'plan',
-        fileType: 'pdf',
-        size: '14.8 MB',
-        date: '2026.05.08',
-        authRole: '전체 인가자',
-        author: 'AIDX 사업단 총괄본부 (대전보건대)',
-        summary: `
-          <h4>【사업계획서 핵심 요약】</h4>
-          <div class="doc-section-block">
-            <h5>1. 사업명 및 추진 기간</h5>
-            <p>• 사업명: 2026학년도 에이아이디(AID, AI+Digital) 전환 중점 전문대학 지원사업 (충청·강원권 연합형)</p>
-            <p>• 사업기간: 2026년 5월 1일 ~ 2028년 2월 29일 (총 24개월)</p>
-            <p>• 주관대학: 대전보건대학교 / 참여대학: 우송정보대학</p>
-          </div>
-          <div class="doc-section-block">
-            <h5>2. 사업비 구성 (연차별 10억원, 총 20억원)</h5>
-            <ul>
-              <li>1차년도: AI 스마트 실습실 구축, 생성형 AI 계정 보급, 소단위 모듈형 교육과정 개발</li>
-              <li>2차년도: 전공 연계 X+AI 심화과정 운영, 재직자/지역주민 단기 직무과정, 성과 확산</li>
-            </ul>
-          </div>
-          <div class="doc-section-block">
-            <h5>3. 대학별 특화 전략</h5>
-            <p>• 대전보건대: 보건의료 바이오헬스 AI 인프라 및 메디컬 데이터 분석 역량 강화</p>
-            <p>• 우송정보대: 지능정보 소프트웨어 실무 및 지역 산업체 연계 산학협력 캡스톤 집중</p>
-          </div>
-        `
+  <section class="section" id="curriculum"><div class="wrap">
+    <div class="section-head curriculum-heading">
+      <div class="kicker">AI CURRICULUM DEVELOPMENT</div>
+      <h2>AI 교육과정 개발 및 개편</h2>
+      <p class="desc">전 전공 학생의 AI 기초부터 전공연계(X+AI), 소단위 전공과정(MD)까지 단계별 실무 교육과정을 운영합니다.</p>
+    </div>
+    <div class="curriculum-cards">
+      <article class="curriculum-card"><span class="curriculum-num">01</span><div class="curriculum-icon">AI</div><h3>AI 기초·교양</h3><p>생성형 AI 원리, 프롬프트 활용 등 전교생 기초 역량</p></article>
+      <article class="curriculum-card"><span class="curriculum-num">02</span><div class="curriculum-icon">X+</div><h3>전공연계(X+AI)</h3><p>각 전공 직무 데이터 분석·프로세스 AI 통합 교육</p></article>
+      <article class="curriculum-card"><span class="curriculum-num">03</span><div class="curriculum-icon">MD</div><h3>소단위 과정(MD)·비교과</h3><p>모듈형 집중과정, 특강·공모전·세미나 연계</p></article>
+      <article class="curriculum-card"><span class="curriculum-num">04</span><div class="curriculum-icon">✦</div><h3>학습성과 인증</h3><p>학점 누적 인정 및 디지털 배지 발급</p></article>
+    </div>
+  </div></section>
+
+  <section class="section soft"><div class="wrap notice-layout">
+    <div><div class="kicker">AID NEWS & NOTICE</div><h2>알림마당</h2><p class="desc">교육 일정과 사업 관련 주요 소식을 확인할 수 있습니다.</p><a class="textbtn" href="#notice">공지사항·자료실 보기　→</a></div>
+    <div class="notice-box"><div class="notice-row"><strong>공지사항 및 교육 일정</strong><span>게시 예정</span></div><div class="notice-row"><strong>사업 관련 자료 및 안내</strong><span>게시 예정</span></div><div class="contact"><span>문의 <b>042-629-6142, 6143</b></span><span><b>aid@wsu.ac.kr</b></span></div></div>
+  </div></section>
+</div>
+
+</main>
+
+<footer>
+  <div>
+    <div class="footbrand">WOOSONG INFORMATION COLLEGE</div>
+    <div class="footcopy">우송정보대학교 AID 전환 중점 전문대학 지원사업</div>
+  </div>
+  <div class="family-site">
+    <label class="family-site-label" for="familySite">FAMILY SITE</label>
+    <select class="family-site-select" id="familySite" aria-label="관련 기관 홈페이지 바로가기">
+      <option value="">관련 기관 바로가기</option>
+      <option value="https://www.moe.go.kr/">교육부</option>
+      <option value="https://www.nrf.re.kr/">한국연구재단</option>
+      <option value="https://www.wsi.ac.kr/">우송정보대학</option>
+    </select>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+// hero1.png~hero3.png가 같은 폴더에 있으면 해당 슬라이드 배경으로 적용
+function applyHeroImages(){
+  const slides=document.querySelectorAll('.heroSwiper .swiper-slide');
+  slides.forEach((slide,index)=>{
+    const imageName=`hero${index+1}.png`;
+    const image=new Image();
+    image.onload=()=>{
+      slide.style.backgroundImage=`linear-gradient(90deg,rgba(8,22,43,.50) 0%,rgba(8,22,43,.28) 42%,rgba(8,22,43,.06) 100%),url('${imageName}')`;
+      slide.classList.add('has-hero-image','hero-image-ready');
+      animateHeroTextIfActive(slide);
+    };
+    image.onerror=()=>{
+      slide.classList.remove('has-hero-image');
+      slide.classList.add('hero-image-ready');
+      animateHeroTextIfActive(slide);
+    };
+    image.src=imageName;
+  });
+}
+
+function animateHeroTextIfActive(slide){
+  if(!slide || !slide.classList.contains('hero-image-ready')) return;
+  if(!slide.classList.contains('swiper-slide-active')) return;
+  slide.classList.remove('is-text-animated');
+  // 이미지가 화면에 안착한 뒤 문구 애니메이션 시작
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    setTimeout(()=>slide.classList.add('is-text-animated'),350);
+  }));
+}
+
+function initSwipers(){
+  // 설정 파일을 먼저 적용한 뒤 남은 팝업 슬라이드만 초기화
+  const popupZoneElement=document.querySelector('.popupzone');
+  if(popupZoneElement && typeof Swiper!=='undefined' && !popupZoneElement.swiper){
+    new Swiper(popupZoneElement,{
+      effect:'fade',
+      fadeEffect:{crossFade:true},
+      loop:true,
+      speed:800,
+      autoplay:{delay:4500,disableOnInteraction:false},
+      pagination:{el:'.popupzone-swiper-pagination',clickable:true},
+      a11y:{enabled:true}
+    });
+  }
+  if(typeof Swiper==='undefined') return;
+  // 히어로 배너 자동 재생 및 멈춤 버튼 제어
+  const heroSwiper=new Swiper('.heroSwiper',{
+    effect:'fade',
+    fadeEffect:{crossFade:true},
+    loop:true,
+    speed:1400,
+    autoplay:{delay:7000,disableOnInteraction:false},
+    pagination:{el:'.hero .swiper-pagination',clickable:true},
+    navigation:{nextEl:'.hero .next',prevEl:'.hero .prev'},
+    keyboard:{enabled:true},
+    a11y:{enabled:true},
+    on:{
+      init:function(){animateHeroTextIfActive(this.slides[this.activeIndex]);},
+      slideChangeTransitionStart:function(){
+        this.slides.forEach(slide=>slide.classList.remove('is-text-animated'));
       },
-      {
-        id: 'plan-02',
-        title: '[연합협약서] 교육부 · 한국연구재단-대전보건대-우송정보대 사업협약서 원본',
-        category: 'plan',
-        fileType: 'pdf',
-        size: '3.2 MB',
-        date: '2026.05.18',
-        authRole: '총괄책임자 / 평가위원',
-        author: '교육부 / 한국연구재단',
-        summary: `
-          <h4>【에이아이디 전환 중점사업 협약서 요약】</h4>
-          <div class="doc-section-block">
-            <h5>협약 주요 조항</h5>
-            <p>• 제1조 (목적): 본 협약은 전문대학의 AI·DX 전환을 통한 실무형 전문기술인재 양성을 목적으로 함</p>
-            <p>• 제4조 (연합형 사업단 의무): 대전보건대학교와 우송정보대학은 공동 거버넌스를 구성하고 시설 및 교육자원을 상호 공유함</p>
-            <p>• 제7조 (연구비 정산 및 연차평가): 한국연구재단 지침에 따라 사업비 집행 및 연차 성과보고서를 성실히 제출함</p>
-          </div>
-        `
-      },
-      {
-        id: 'minutes-01',
-        title: '[회의록] 2026년 제1차 AIDX 사업단 킥오프 및 연합 운영위원회 회의록',
-        category: 'minutes',
-        fileType: 'doc',
-        size: '520 KB',
-        date: '2026.05.22',
-        authRole: '전체 인가자',
-        author: 'AIDX 연합 사무국',
-        summary: `
-          <h4>【제1차 AIDX 연합 운영위원회 회의 결과】</h4>
-          <div class="doc-section-block">
-            <h5>1. 회의 개요</h5>
-            <p>• 일시: 2026년 5월 22일(금) 14:00~16:30</p>
-            <p>• 장소: 대전보건대학교 본관 대회의실 및 화상회의 병행</p>
-            <p>• 참석자: 대전보건대 사업단장, 우송정보대 사업단장 외 실무책임자 12명</p>
-          </div>
-          <div class="doc-section-block">
-            <h5>2. 주요 심의 및 의결 사항</h5>
-            <ul>
-              <li>스마트 AI 실습실 공간 배정 및 하드웨어(GPU 서버) 구매 규격 확정</li>
-              <li>전교생 대상 생성형 AI(Claude/ChatGPT Edu) 라이선스 배정 방식 승인</li>
-              <li>1차년도 2학기 교양 AI 기초 교과목 3종 신설 안건 통과</li>
-            </ul>
-          </div>
-        `
-      },
-      {
-        id: 'minutes-02',
-        title: '[회의록] 제2차 보건의료-ICT 융합 X+AI 교육과정 개발 실무 소위원회 회의록',
-        category: 'minutes',
-        fileType: 'doc',
-        size: '640 KB',
-        date: '2026.06.12',
-        authRole: '참여연구원',
-        author: '교육과정 개발 소위원회',
-        summary: `
-          <h4>【보건의료 × ICT AI 교육과정 개발 회의록】</h4>
-          <div class="doc-section-block">
-            <h5>개발 교과목 매핑 안</h5>
-            <p>• 간호/임상병리: 전공 연계 의료데이터 AI 분석 기초 (2학점)</p>
-            <p>• 방사선/물리치료: AI 기반 영상진단 보조 실무 프로젝트 (2학점)</p>
-            <p>• IT/소프트웨어: 헬스케어 DX 시스템 설계 및 프롬프트 엔지니어링 (3학점)</p>
-          </div>
-        `
-      },
-      {
-        id: 'forms-01',
-        title: '[연구비서식] 2026년 AIDX 국고사업 연구개발비 집행 및 정산 매뉴얼 양식집',
-        category: 'forms',
-        fileType: 'xls',
-        size: '1.8 MB',
-        date: '2026.05.25',
-        authRole: '전체 인가자',
-        author: '한국연구재단 / 사업단 행정지원실',
-        summary: `
-          <h4>【국고사업 연구개발비 집행 매뉴얼 안내】</h4>
-          <div class="doc-section-block">
-            <h5>포함된 엑셀 서식 목록</h5>
-            <ul>
-              <li>[서식 1호] 연구수당 및 인건비 지급 청구서</li>
-              <li>[서식 2호] AI 실습기자재 및 소프트웨어 라이선스 구매 품의서</li>
-              <li>[서식 3호] 전문가 활용비(외부 특강, 자문) 지급 신청서</li>
-              <li>[서식 4호] 교육보조원 및 조교 장학금 지급 내역서</li>
-            </ul>
-          </div>
-        `
-      },
-      {
-        id: 'forms-02',
-        title: '[서식] 학생용 생성형 AI 라이선스 신청서 및 윤리 서약서',
-        category: 'forms',
-        fileType: 'doc',
-        size: '380 KB',
-        date: '2026.06.01',
-        authRole: '전체 인가자',
-        author: '학생지원분과',
-        summary: `
-          <h4>【생성형 AI 라이선스 및 AI 연구윤리 서약서】</h4>
-          <p>본 서식은 대전보건대 및 우송정보대 재학생의 AIDX 생성형 AI 계정 발급 및 올바른 AI 활용 윤리를 확인하기 위한 서약서 양식입니다.</p>
-        `
-      },
-      {
-        id: 'report-01',
-        title: '[진척보고] 1차년도 상반기 AI 교육 인프라 구축 및 SW 도입 실적 보고서',
-        category: 'report',
-        fileType: 'ppt',
-        size: '22.4 MB',
-        date: '2026.07.10',
-        authRole: '총괄책임자 / 평가위원',
-        author: 'AIDX 인프라구축추진팀',
-        summary: `
-          <h4>【AI 교육 인프라 구축 진척 보고서】</h4>
-          <div class="doc-section-block">
-            <h5>인프라 구축 달성 현황</h5>
-            <p>• 대전보건대 스마트 AI 실습실(본관 402호) 완공율: 95%</p>
-            <p>• 우송정보대 ICT DX 실습센터(산학관 201호) 완공율: 92%</p>
-            <p>• 고성능 GPU AI 연산 서버 노드 4기 도입 및 테스트 완료</p>
-          </div>
-        `
-      },
-      {
-        id: 'report-02',
-        title: '[조사보고] 대전·충청권 바이오/의료 산업체 AI 기술 수요조사 분석 결과보고서',
-        category: 'report',
-        fileType: 'pdf',
-        size: '5.6 MB',
-        date: '2026.07.28',
-        authRole: '참여연구원',
-        author: '산학협력추진단',
-        summary: `
-          <h4>【충청권 바이오/의료 산업체 AI 수요조사 결과】</h4>
-          <div class="doc-section-block">
-            <h5>핵심 조사 결과 (응답 기업 84개사)</h5>
-            <p>• 가장 시급한 AI 직무: 데이터 전처리 및 분석(68%), AI 프롬프트 업무 자동화(54%)</p>
-            <p>• 산업체 요구사항: 즉시 현장에 투입 가능한 실무형 전공-AI 융합 인재 필요</p>
-          </div>
-        `
-      }
-    ];
-
-    // 2. Main DOM Interactive Logic
-    document.addEventListener('DOMContentLoaded', () => {
-      // Initialize Lucide Icons
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
-
-      // Spline iframe loading state
-      const splineIframe = document.querySelector('#spline-container iframe');
-      const splineLoader = document.getElementById('spline-loader');
-      if (splineIframe && splineLoader) {
-        splineIframe.addEventListener('load', () => {
-          splineLoader.style.opacity = '0';
-          setTimeout(() => {
-            splineLoader.style.display = 'none';
-          }, 300);
-        });
-      }
-
-      // Mobile Menu Toggle
-      const mobileBtn = document.getElementById('mobile-menu-btn');
-      const mobileDrawer = document.getElementById('mobile-drawer');
-      if (mobileBtn && mobileDrawer) {
-        mobileBtn.addEventListener('click', () => {
-          mobileDrawer.classList.toggle('open');
-        });
-
-        const mobileLinks = mobileDrawer.querySelectorAll('.mobile-nav-link, .btn');
-        mobileLinks.forEach(link => {
-          link.addEventListener('click', () => {
-            mobileDrawer.classList.remove('open');
-          });
-        });
-      }
-
-      // Quick Navigation to Drive
-      const quickDriveBtn = document.getElementById('quick-drive-btn');
-      const heroDriveCta = document.getElementById('hero-drive-cta');
-      const driveSection = document.getElementById('secure-drive');
-
-      const scrollToDrive = (e) => {
-        if (driveSection) {
-          driveSection.scrollIntoView({ behavior: 'smooth' });
-        }
-      };
-      if (quickDriveBtn) quickDriveBtn.addEventListener('click', scrollToDrive);
-      if (heroDriveCta) heroDriveCta.addEventListener('click', scrollToDrive);
-
-      // 3. Security Gate & Authentication System
-      const gateCard = document.getElementById('drive-gate');
-      const driveHub = document.getElementById('drive-hub');
-      const authForm = document.getElementById('gate-auth-form');
-      const passcodeInput = document.getElementById('passcode-input');
-      const roleSelect = document.getElementById('user-role-select');
-      const authErrorMsg = document.getElementById('auth-error-msg');
-      const quickLoginBtn = document.getElementById('quick-login-btn');
-      const logoutBtn = document.getElementById('logout-btn');
-      const currentRoleBadge = document.getElementById('current-role-badge');
-      const togglePwBtn = document.getElementById('toggle-pw-btn');
-
-      // Toggle Password Visibility
-      if (togglePwBtn && passcodeInput) {
-        togglePwBtn.addEventListener('click', () => {
-          const isPassword = passcodeInput.type === 'password';
-          passcodeInput.type = isPassword ? 'text' : 'password';
-          const eyeIcon = togglePwBtn.querySelector('i');
-          if (eyeIcon) {
-            eyeIcon.setAttribute('data-lucide', isPassword ? 'eye-off' : 'eye');
-            if (window.lucide) window.lucide.createIcons();
-          }
-        });
-      }
-
-      // Perform Login Handler
-      const performLogin = (role, inputCode) => {
-        if (inputCode.trim().toLowerCase() === DEFAULT_PASSCODE || inputCode.trim() === '1234') {
-          sessionStorage.setItem('aidx_auth', 'true');
-          sessionStorage.setItem('aidx_role', role);
-          renderAuthenticatedState(role);
-          showToast(`🔐 ${role} 권한으로 보안 자료실에 성공적으로 접속하였습니다.`);
-        } else {
-          if (authErrorMsg) {
-            authErrorMsg.classList.add('visible');
-          }
-        }
-      };
-
-      const renderAuthenticatedState = (role) => {
-        if (gateCard) gateCard.classList.add('hidden');
-        if (driveHub) driveHub.classList.remove('hidden');
-        if (currentRoleBadge) currentRoleBadge.textContent = `${role} 권한 인가됨`;
-        renderFiles();
-        if (window.lucide) window.lucide.createIcons();
-      };
-
-      const performLogout = () => {
-        sessionStorage.removeItem('aidx_auth');
-        sessionStorage.removeItem('aidx_role');
-        if (driveHub) driveHub.classList.add('hidden');
-        if (gateCard) gateCard.classList.remove('hidden');
-        if (passcodeInput) passcodeInput.value = '';
-        if (authErrorMsg) authErrorMsg.classList.remove('visible');
-        showToast('보안 세션이 안전하게 종료되었습니다.');
-      };
-
-      if (authForm) {
-        authForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const role = roleSelect ? roleSelect.value : '참여연구원';
-          const code = passcodeInput ? passcodeInput.value : '';
-          performLogin(role, code);
-        });
-      }
-
-      if (quickLoginBtn) {
-        quickLoginBtn.addEventListener('click', () => {
-          const role = roleSelect ? roleSelect.value : '총괄책임자 (대전보건대)';
-          if (passcodeInput) passcodeInput.value = DEFAULT_PASSCODE;
-          performLogin(role, DEFAULT_PASSCODE);
-        });
-      }
-
-      if (logoutBtn) {
-        logoutBtn.addEventListener('click', performLogout);
-      }
-
-      // Check existing session
-      const existingAuth = sessionStorage.getItem('aidx_auth');
-      const existingRole = sessionStorage.getItem('aidx_role') || '참여연구원';
-      if (existingAuth === 'true') {
-        renderAuthenticatedState(existingRole);
-      }
-
-      // 4. Google Drive Explorer & Filter Engine
-      const fileContainer = document.getElementById('file-list-container');
-      const filterButtons = document.querySelectorAll('.filter-btn');
-      const searchInput = document.getElementById('file-search-input');
-      let currentFilter = 'all';
-      let currentSearchQuery = '';
-
-      const renderFiles = () => {
-        if (!fileContainer) return;
-
-        const filtered = PROJECT_FILES.filter(file => {
-          const matchesCategory = (currentFilter === 'all') || (file.category === currentFilter);
-          const matchesSearch = file.title.toLowerCase().includes(currentSearchQuery.toLowerCase()) ||
-                                file.author.toLowerCase().includes(currentSearchQuery.toLowerCase());
-          return matchesCategory && matchesSearch;
-        });
-
-        if (filtered.length === 0) {
-          fileContainer.innerHTML = `
-            <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: #ffffff; border-radius: 12px; border: 1px dashed #cbd5e1;">
-              <p style="color: #64748b; font-size: 0.95rem;">검색 조건에 일치하는 파일이 없습니다.</p>
-            </div>
-          `;
-          return;
-        }
-
-        fileContainer.innerHTML = filtered.map(file => {
-          const badgeClass = file.fileType;
-          const typeLabel = file.fileType.toUpperCase();
-          return `
-            <div class="file-item-card" data-id="${file.id}">
-              <div class="file-card-top">
-                <div class="file-type-badge ${badgeClass}">${typeLabel}</div>
-                <div class="file-info">
-                  <h4 class="file-name">${file.title}</h4>
-                  <div class="file-meta-row">
-                    <span class="file-category-tag">${getCategoryName(file.category)}</span>
-                    <span>용량: ${file.size}</span>
-                    <span>수정일: ${file.date}</span>
-                  </div>
-                </div>
-              </div>
-              <div class="file-card-bottom">
-                <span class="file-auth-level"><i data-lucide="shield"></i> ${file.authRole}</span>
-                <div class="file-actions-row">
-                  <button type="button" class="btn-file-action btn-preview" data-id="${file.id}">
-                    <i data-lucide="eye"></i> 미리보기
-                  </button>
-                  <a href="${currentGoogleDriveUrl}" target="_blank" rel="noopener noreferrer" class="btn-file-action">
-                    <i data-lucide="external-link"></i> Drive 열기
-                  </a>
-                  <button type="button" class="btn-file-action btn-download" data-title="${file.title}">
-                    <i data-lucide="download"></i> 다운로드
-                  </button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        if (window.lucide) window.lucide.createIcons();
-
-        // Attach File Preview Listeners
-        const previewBtns = fileContainer.querySelectorAll('.btn-preview');
-        previewBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            const fileId = btn.getAttribute('data-id');
-            openDocPreviewModal(fileId);
-          });
-        });
-
-        // Attach File Download Listeners
-        const downloadBtns = fileContainer.querySelectorAll('.btn-download');
-        downloadBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            const title = btn.getAttribute('data-title');
-            handleMockDownload(title);
-          });
-        });
-      };
-
-      const getCategoryName = (cat) => {
-        switch (cat) {
-          case 'plan': return '사업계획서/협약서';
-          case 'minutes': return '정기 회의록';
-          case 'report': return '성과/보고서';
-          case 'forms': return '연구비/공통서식';
-          default: return '공통 자료';
-        }
-      };
-
-      filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterButtons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentFilter = btn.getAttribute('data-category');
-          renderFiles();
-        });
-      });
-
-      if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-          currentSearchQuery = e.target.value;
-          renderFiles();
-        });
-      }
-
-      // 5. Document Preview Modal
-      const docModal = document.getElementById('doc-preview-modal');
-      const modalCloseBtn = document.getElementById('close-preview-modal-btn');
-      const modalTitle = document.getElementById('modal-doc-title');
-      const modalTypeBadge = document.getElementById('modal-doc-type');
-      const modalContent = document.getElementById('modal-doc-content');
-      const modalMeta = document.getElementById('modal-doc-meta');
-      const modalDriveLink = document.getElementById('modal-drive-link');
-      const modalDownloadBtn = document.getElementById('modal-download-btn');
-
-      let activeModalFile = null;
-
-      const openDocPreviewModal = (fileId) => {
-        const file = PROJECT_FILES.find(f => f.id === fileId);
-        if (!file || !docModal) return;
-
-        activeModalFile = file;
-        modalTitle.textContent = file.title;
-        modalTypeBadge.textContent = file.fileType.toUpperCase();
-        modalTypeBadge.className = `modal-badge ${file.fileType}`;
-        modalContent.innerHTML = `
-          <div class="doc-viewer-card">
-            ${file.summary}
-          </div>
-        `;
-        modalMeta.innerHTML = `
-          <span>작성/주관: ${file.author}</span> · 
-          <span>최종 수정: ${file.date}</span> · 
-          <span>용량: ${file.size}</span>
-        `;
-        if (modalDriveLink) modalDriveLink.href = currentGoogleDriveUrl;
-
-        docModal.classList.add('active');
-        if (window.lucide) window.lucide.createIcons();
-      };
-
-      if (modalCloseBtn) {
-        modalCloseBtn.addEventListener('click', () => {
-          docModal.classList.remove('active');
-        });
-      }
-
-      if (docModal) {
-        docModal.addEventListener('click', (e) => {
-          if (e.target === docModal) {
-            docModal.classList.remove('active');
-          }
-        });
-      }
-
-      if (modalDownloadBtn) {
-        modalDownloadBtn.addEventListener('click', () => {
-          if (activeModalFile) {
-            handleMockDownload(activeModalFile.title);
-          }
-        });
-      }
-
-      const handleMockDownload = (fileName) => {
-        showToast(`📥 [${fileName}] 다운로드가 시작되었습니다.`);
-        const dummyBlob = new Blob([`[AIDX 국고사업단 보안 문서]\n문서명: ${fileName}\n사업단: 대전보건대학교(주관) × 우송정보대학(참여)\n지원: 교육부 · 한국연구재단\n\n본 문서는 인가된 사용자 전용 보안 파일입니다.`], { type: 'text/plain;charset=utf-8' });
-        const tempLink = document.createElement('a');
-        tempLink.href = URL.createObjectURL(dummyBlob);
-        tempLink.download = `${fileName}.txt`;
-        document.body.appendChild(tempLink);
-        tempLink.click();
-        document.body.removeChild(tempLink);
-      };
-
-      // 6. Google Drive URL Configurator Modal
-      const configModal = document.getElementById('drive-config-modal');
-      const openConfigBtn = document.getElementById('configure-drive-url-btn');
-      const closeConfigBtn = document.getElementById('close-config-modal-btn');
-      const configForm = document.getElementById('drive-config-form');
-      const customFolderNameInput = document.getElementById('custom-folder-name');
-      const customDriveUrlInput = document.getElementById('custom-drive-url');
-      const driveFolderNameDisplay = document.getElementById('current-drive-folder-name');
-      const mainDriveLink = document.getElementById('main-google-drive-link');
-
-      if (openConfigBtn && configModal) {
-        openConfigBtn.addEventListener('click', () => {
-          configModal.classList.add('active');
-        });
-      }
-
-      if (closeConfigBtn && configModal) {
-        closeConfigBtn.addEventListener('click', () => {
-          configModal.classList.remove('active');
-        });
-      }
-
-      if (configModal) {
-        configModal.addEventListener('click', (e) => {
-          if (e.target === configModal) {
-            configModal.classList.remove('active');
-          }
-        });
-      }
-
-      if (configForm) {
-        configForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const folderName = customFolderNameInput.value.trim();
-          const driveUrl = customDriveUrlInput.value.trim();
-
-          if (folderName) {
-            currentDriveFolderName = folderName;
-            if (driveFolderNameDisplay) driveFolderNameDisplay.textContent = folderName;
-          }
-          if (driveUrl) {
-            currentGoogleDriveUrl = driveUrl;
-            if (mainDriveLink) mainDriveLink.href = driveUrl;
-          }
-
-          configModal.classList.remove('active');
-          renderFiles();
-          showToast('✅ 구글 드라이브 연동 설정이 성공적으로 저장되었습니다!');
-        });
-      }
-
-      // 7. Roadmap Tab Switcher
-      const roadmapTabBtns = document.querySelectorAll('.roadmap-tab-btn');
-      const roadmapPanels = document.querySelectorAll('.roadmap-panel');
-
-      roadmapTabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetId = btn.getAttribute('data-target');
-          roadmapTabBtns.forEach(b => b.classList.remove('active'));
-          roadmapPanels.forEach(p => p.classList.remove('active'));
-
-          btn.classList.add('active');
-          const targetPanel = document.getElementById(targetId);
-          if (targetPanel) {
-            targetPanel.classList.add('active');
-          }
-          if (window.lucide) window.lucide.createIcons();
-        });
-      });
-
-      // 8. Online Inquiry Form
-      const inquiryForm = document.getElementById('quick-inquiry-form');
-      const submitInquiryBtn = document.getElementById('submit-inquiry-btn');
-
-      if (inquiryForm) {
-        inquiryForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = document.getElementById('sender-name')?.value || '신청자';
-          const email = document.getElementById('sender-email')?.value || '';
-
-          if (submitInquiryBtn) {
-            submitInquiryBtn.disabled = true;
-            submitInquiryBtn.innerHTML = `
-              <div class="spinner" style="width:16px;height:16px;border-width:2px;"></div>
-              <span>전송 중...</span>
-            `;
-          }
-
-          setTimeout(() => {
-            if (submitInquiryBtn) {
-              submitInquiryBtn.disabled = false;
-              submitInquiryBtn.innerHTML = `
-                <i data-lucide="send"></i>
-                <span>문의 내용 발송하기</span>
-              `;
-            }
-            inquiryForm.reset();
-            showToast(`✉️ ${name}님(${email}), 문의가 정상 접수되었습니다. 사업단에서 신속히 안내드리겠습니다.`);
-            if (window.lucide) window.lucide.createIcons();
-          }, 1000);
-        });
-      }
-
-      // 9. Toast Notification System
-      function showToast(message) {
-        const container = document.getElementById('toast-container');
-        if (!container) return;
-
-        const toast = document.createElement('div');
-        toast.className = 'toast';
-        toast.innerHTML = `
-          <i data-lucide="check-circle-2"></i>
-          <span>${message}</span>
-        `;
-
-        container.appendChild(toast);
-        if (window.lucide) window.lucide.createIcons();
-
-        setTimeout(() => {
-          toast.style.opacity = '0';
-          toast.style.transform = 'translateY(10px)';
-          toast.style.transition = 'all 0.3s ease';
-          setTimeout(() => {
-            if (toast.parentElement) toast.parentElement.removeChild(toast);
-          }, 300);
-        }, 3800);
+      slideChangeTransitionEnd:function(){animateHeroTextIfActive(this.slides[this.activeIndex]);}
+    }
+  });
+  const heroToggle=document.querySelector('.hero-toggle');
+  if(heroToggle){
+    heroToggle.addEventListener('click',()=>{
+      if(heroSwiper.autoplay.running){
+        heroSwiper.autoplay.stop(); // 현재 배너에서 자동 전환 멈춤
+        heroToggle.textContent='▶';
+        heroToggle.setAttribute('aria-label','배너 재생');
+        heroToggle.setAttribute('aria-pressed','true');
+      }else{
+        heroSwiper.autoplay.start(); // 자동 전환 다시 시작
+        heroToggle.textContent='Ⅱ';
+        heroToggle.setAttribute('aria-label','배너 멈춤');
+        heroToggle.setAttribute('aria-pressed','false');
       }
     });
-  </script>
-</body>
-</html>
+  }
+  // 실행사업 카드 4개를 Swiper 슬라이더로 초기화
+  const programs=document.querySelector('.programSwiper');
+  if(programs) new Swiper(programs,{
+    slidesPerView:1.12, // 모바일에서는 다음 카드가 살짝 보이도록 설정
+    spaceBetween:12,
+    speed:650,
+    grabCursor:true,
+    watchOverflow:true,
+    navigation:{nextEl:'.program-next',prevEl:'.program-prev'},
+    pagination:{el:'.program-dots',clickable:true},
+    breakpoints:{
+      600:{slidesPerView:2,spaceBetween:15}, // 태블릿 2개
+      950:{slidesPerView:3,spaceBetween:16} // 데스크톱 3개
+    },
+    a11y:{enabled:true}
+  });
+}
+const toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('mainNav');
+const navGroups=[...nav.querySelectorAll('.nav-group')];
+const topMenuLinks=navGroups.map(group=>group.querySelector('.nav-top'));
+const megaMenu=nav.querySelector('.mega-menu');
+const megaInner=nav.querySelector('.mega-menu-inner');
+const megaColumns=[...megaInner.querySelectorAll('.mega-column')];
+function arrangeMenuColumns(){
+  const mobile=window.innerWidth<=950;
+  megaColumns.forEach((column,index)=>{
+    if(mobile){
+      navGroups[index].appendChild(column); // 각 대메뉴 바로 아래에 해당 서브메뉴 배치
+    }else{
+      megaInner.appendChild(column); // PC에서는 한 줄 메가 메뉴로 복귀
+    }
+  });
+}
+function sizeMobileMenu(){
+  if(window.innerWidth>950){
+    nav.style.removeProperty('width');
+    return;
+  }
+  const labels=[...nav.querySelectorAll('.nav-top, .mega-column li a')];
+  const probe=document.createElement('span');
+  const style=getComputedStyle(labels.find(el=>el.matches('.mega-column li a'))||labels[0]);
+  Object.assign(probe.style,{
+    position:'absolute',visibility:'hidden',whiteSpace:'nowrap',
+    font:style.font,letterSpacing:style.letterSpacing,
+    width:'max-content',left:'-9999px',top:'-9999px'
+  });
+  document.body.appendChild(probe);
+  let widest=0;
+  labels.forEach(el=>{
+    probe.textContent=el.textContent.trim();
+    widest=Math.max(widest,probe.getBoundingClientRect().width);
+  });
+  probe.remove();
+  const target=Math.min(Math.ceil(widest+48),window.innerWidth-24);
+  nav.style.width=target+'px';
+}
+function closeMenu(){
+  if(toggle&&nav){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','메뉴 열기');nav.classList.remove('is-open');}
+  topMenuLinks.forEach(link=>link.setAttribute('aria-expanded','false'));
+  megaColumns.forEach(column=>column.classList.remove('is-expanded'));
+}
+toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.setAttribute('aria-label',open?'메뉴 열기':'메뉴 닫기');nav.classList.toggle('is-open',!open);});
+// 모바일 아코디언: 누른 대메뉴 바로 아래에서 해당 하위 메뉴만 펼침
+ topMenuLinks.forEach((link,index)=>{
+   link.setAttribute('aria-expanded','false');
+   link.addEventListener('click',event=>{
+     if(window.innerWidth>950) return;
+     event.preventDefault();
+     const column=megaColumns[index];
+     const willOpen=!column.classList.contains('is-expanded');
+     megaColumns.forEach((item,i)=>{item.classList.toggle('is-expanded',i===index&&willOpen);topMenuLinks[i].setAttribute('aria-expanded',String(i===index&&willOpen));});
+   });
+ });
+nav.querySelectorAll('.mega-column a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<=950)closeMenu();}));
+arrangeMenuColumns();
+sizeMobileMenu();
+window.addEventListener('resize',()=>{arrangeMenuColumns();sizeMobileMenu();if(innerWidth>950)closeMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+window.addEventListener('resize',()=>{if(innerWidth>950)closeMenu();});
+
+// 공지사항 더보기 플러스 아이콘: 마우스를 올리면 한 바퀴 회전
+const noticeMore=document.querySelector('.notice-more');
+if(noticeMore){
+  noticeMore.addEventListener('mouseenter',()=>{
+    noticeMore.classList.remove('is-spinning');
+    void noticeMore.offsetWidth;
+    noticeMore.classList.add('is-spinning');
+  });
+  noticeMore.addEventListener('animationend',()=>noticeMore.classList.remove('is-spinning'));
+}
+
+// 홈페이지 설정 파일(config.txt)을 읽고, 파일이 없거나 읽기에 실패하면 기본값 사용
+const DEFAULT_SITE_CONFIG = {
+  notice_count: 5, // 기본 공지사항 표시 개수 (최대 5개)
+  popup_count: 5, // 기본 팝업존 표시 개수 (최대 5개)
+  notice_enabled: true,
+  popup_enabled: true
+};
+
+function parseSiteConfig(text){
+  const config = {...DEFAULT_SITE_CONFIG};
+  text.split(/\r?\n/).forEach(line=>{
+    const trimmed = line.trim();
+    if(!trimmed || trimmed.startsWith('#')) return;
+    const separator = trimmed.indexOf('=');
+    if(separator < 0) return;
+    const key = trimmed.slice(0, separator).trim();
+    const value = trimmed.slice(separator + 1).trim();
+    if(key === 'notice_count' || key === 'popup_count'){
+      const number = Number.parseInt(value, 10);
+      if(Number.isFinite(number) && number > 0) config[key] = Math.min(number, 5);
+    }else if(key === 'notice_enabled' || key === 'popup_enabled'){
+      if(value.toLowerCase() === 'true') config[key] = true;
+      else if(value.toLowerCase() === 'false') config[key] = false;
+    }
+  });
+  return config;
+}
+
+async function loadSiteConfig(){
+  let config = {...DEFAULT_SITE_CONFIG};
+  try{
+    const response = await fetch('./config.txt', {cache:'no-store'});
+    if(!response.ok) throw new Error('config.txt를 찾을 수 없습니다.');
+    config = parseSiteConfig(await response.text());
+    console.info('config.txt 적용 완료:', config);
+  }catch(error){
+    console.warn('config.txt 읽기 실패: 기본값(5, 5, true, true)을 사용합니다.', error);
+  }
+
+  const noticeBoard = document.querySelector('.notice-board');
+  const noticeItems = document.querySelectorAll('.notice-list .notice-item');
+  const popupAside = document.querySelector('.popup-zone');
+  const popupItems = document.querySelectorAll('.popupzone [data-popup-board-item]');
+
+  if(noticeBoard) noticeBoard.hidden = !config.notice_enabled;
+  if(popupAside) popupAside.hidden = !config.popup_enabled;
+  noticeItems.forEach((item,index)=>{ if(index >= config.notice_count) item.remove(); });
+  popupItems.forEach((item,index)=>{ if(index >= config.popup_count) item.remove(); });
+}
+
+applyHeroImages(); // 이미지가 없으면 기존 디자인을 그대로 사용
+loadSiteConfig().finally(()=>initSwipers());
+
+// Family Site에서 기관을 선택하면 해당 홈페이지를 새 창으로 엽니다.
+const familySite = document.getElementById('familySite');
+if(familySite){
+  familySite.addEventListener('change',()=>{
+    const url = familySite.value;
+    if(url) window.open(url,'_blank','noopener,noreferrer');
+    familySite.selectedIndex = 0; // 선택 후 기본 문구로 되돌립니다.
+  });
+}
+
+</script>
+</body></html>
