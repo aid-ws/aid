@@ -259,8 +259,20 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
   .nav-group:hover>.nav-top:after,.nav-group:focus-within>.nav-top:after{transform:scaleX(0)}
   .nav-group>.nav-top:hover:after,.nav-group>.nav-top:focus-visible:after{transform:scaleX(1)}
 }
+
+/* PNG 로고가 로드되기 전에는 기존 WOOSONG 텍스트 로고를 기본 표시 */
+.brand-logo{display:none;width:auto;height:38px;max-width:190px;object-fit:contain}
+.brand-text{display:inline-block}
+@media(max-width:950px){.brand-logo{height:32px;max-width:150px}}
 </style></head><body><header class="header">
-  <a class="brand" href="index.html" aria-label="홈으로"><b>WOOSONG<span>.</span></b><small>AID 전환 중점<br>전문대학 지원사업</small></a>
+  <a class="brand" href="index.html" aria-label="홈으로">
+    <!-- PNG 로고가 정상 로드되면 이미지로 교체하고, 실패하면 WOOSONG 텍스트를 유지 -->
+    <img class="brand-logo" src="wsi_logo.png" alt="우송정보대학 로고"
+         onload="this.style.display='block';this.nextElementSibling.style.display='none';"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';">
+    <b class="brand-text">WOOSONG</b>
+    <small>AID 전환 중<br>전문대학 지원사업</small>
+  </a>
   <nav class="nav" id="mainNav" aria-label="주요 메뉴">
     <div class="nav-group"><a class="nav-top" role="button" tabindex="0" aria-expanded="false">AID사업단</a></div>
     <div class="nav-group"><a class="nav-top" role="button" tabindex="0" aria-expanded="false">공지사항</a></div>

@@ -450,7 +450,14 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
 <body>
 <!-- 공통 헤더: 기존 AID 홈페이지의 브랜드와 반응형 메뉴 디자인을 유지합니다. -->
 <header class="header">
-  <a class="brand" href="index.html" aria-label="홈으로"><b>WOOSONG<span>.</span></b><small>AID 전환 중점<br>전문대학 지원사업</small></a>
+  <a class="brand" href="index.html" aria-label="홈으로">
+    <!-- PNG 로고가 없거나 로드되지 않으면 텍스트 로고를 표시 -->
+    <img class="brand-logo" src="wsi_logo.png" alt="우송정보대학 로고"
+         onload="this.style.display='block';this.nextElementSibling.style.display='none';"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';">
+    <b class="brand-text">WOOSONG</b>
+    <small>AID 전환 중점<br>전문대학 지원사업</small>
+  </a>
   <nav class="nav" id="mainNav" aria-label="주요 메뉴">
     <div class="nav-group"><a class="nav-top" role="button" tabindex="0" aria-expanded="false">AID사업단</a></div>
     <div class="nav-group"><a class="nav-top" role="button" tabindex="0" aria-expanded="false">공지사항</a></div>
@@ -658,6 +665,287 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
   .header .nav-group>.nav-top:after{bottom:-2px}
   .header .nav-group:hover>.nav-top:after,.header .nav-group:focus-within>.nav-top:after{transform:scaleX(0)}
   .header .nav-group>.nav-top:hover:after,.header .nav-group>.nav-top:focus-visible:after{transform:scaleX(1)}
+}
+</style>
+
+
+<style id="aid-location-menu-match-index">
+/* index.html과 동일한 기본 텍스트 로고 및 메뉴 간격 */
+.brand-logo{
+  display:none; /* PNG가 정상 로드될 때만 표시 */
+  width:auto;
+  height:38px;
+  max-width:190px;
+  object-fit:contain;
+}
+.brand-text{
+  display:inline-block; /* PNG가 없을 때 기본 표시 */
+  font-size:22px;
+  line-height:1;
+  letter-spacing:-.04em;
+  color:var(--navy);
+  font-weight:850;
+}
+@media (min-width:951px){
+  .header .nav{
+    width:min(660px,calc(100% - 360px));
+    max-width:660px;
+    flex:0 1 660px;
+    margin-left:auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+    justify-content:initial;
+    gap:0;
+  }
+  .header .nav-group{
+    width:100%;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    flex:none;
+  }
+  .header .nav-group>.nav-top{
+    position:relative;
+    display:inline-flex;
+    width:max-content;
+    max-width:100%;
+    height:auto;
+    align-self:center;
+    padding:6px 0;
+    justify-content:flex-start;
+    text-align:left;
+    white-space:nowrap;
+    color:#26364d;
+    font-size:15px;
+    font-weight:500;
+  }
+  .header .nav-group>.nav-top:after{
+    left:0;
+    right:auto;
+    bottom:-2px;
+    width:100%;
+    height:2px;
+    background:#1769d2;
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .2s;
+  }
+  .header .nav-group>.nav-top:hover:after,
+  .header .nav-group>.nav-top:focus-visible:after{
+    transform:scaleX(1);
+  }
+  .header .nav-group:hover>.nav-top:after,
+  .header .nav-group:focus-within>.nav-top:after{
+    transform:scaleX(0);
+  }
+  .header .mega-menu{
+    position:fixed;
+    top:78px;
+    left:0;
+    width:100vw;
+    padding:24px 0 30px;
+    background:rgba(25,38,72,.08)!important;
+    color:#101d35;
+    z-index:90;
+    box-shadow:0 16px 28px #101d3515;
+    backdrop-filter:blur(12px) saturate(1.2);
+    -webkit-backdrop-filter:blur(12px) saturate(1.2);
+  }
+  .header .mega-menu-inner{
+    width:min(660px,calc(100% - 360px));
+    max-width:660px;
+    margin:0 5% 0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:0;
+    row-gap:0;
+    justify-content:initial;
+  }
+  .header .mega-column{
+    width:100%;
+    min-width:0;
+    max-width:none;
+    text-align:left;
+  }
+  .header .mega-column ul{
+    width:100%;
+    justify-items:start;
+    gap:14px;
+  }
+  .header .mega-column li{width:100%;white-space:nowrap;}
+  .header .mega-column li a,
+  .header .mega-column li a:visited{
+    display:inline-block;
+    width:auto;
+    color:#101d35!important;
+    font-size:14px;
+    font-weight:400;
+    line-height:1.55;
+    letter-spacing:-.025em;
+    white-space:nowrap;
+  }
+  .header .mega-column li a:hover,
+  .header .mega-column li a:focus{
+    color:#1769d2!important;
+    transform:translateY(-1px);
+  }
+}
+@media (max-width:950px){
+  .header{height:70px;padding:0 5%;gap:14px;}
+  .brand{min-width:0;}
+  .brand-logo{height:32px;max-width:150px;}
+  .brand-text{font-size:19px;}
+  .brand small{font-size:10px;white-space:nowrap;}
+  .header .nav{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:auto!important;
+    right:5%!important;
+    transform:none;
+    width:max-content;
+    max-width:calc(100vw - 24px);
+    margin:0;
+    padding:8px 14px 16px;
+    background:#fff;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:0;
+    border:1px solid #e2eaf4;
+    border-top:0;
+    border-radius:0 0 12px 12px;
+    box-shadow:0 12px 24px #102b5018;
+    height:auto;
+    max-height:calc(100vh - 70px);
+    overflow-y:auto;
+    overflow-x:hidden;
+    box-sizing:border-box;
+  }
+  .header .nav.is-open{display:flex;}
+  .header .nav-group{
+    display:block;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    height:auto;
+    flex:0 0 auto;
+    box-sizing:border-box;
+  }
+  .header .nav-group>.nav-top{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 18px;
+    align-items:center;
+    column-gap:12px;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    justify-content:initial;
+    padding:15px 2px;
+    border-bottom:1px solid #edf1f6;
+    font-weight:500;
+    white-space:nowrap;
+    text-align:left;
+  }
+  .header .nav-group>.nav-top:after{display:none!important;}
+  .header .nav-group>.nav-top:before{
+    content:"⌃";
+    grid-column:2;
+    grid-row:1;
+    justify-self:center;
+    display:block;
+    width:18px;
+    margin:0!important;
+    text-align:center;
+    color:#718096;
+    font-size:19px;
+    font-weight:500;
+    line-height:1;
+    transform:rotate(0deg);
+    transform-origin:center;
+    transition:transform .38s cubic-bezier(.22,.7,.2,1),color .25s;
+  }
+  .header .nav-group>.nav-top[aria-expanded="true"]:before{
+    transform:rotate(180deg);
+    color:var(--blue);
+  }
+  .header .mega-menu{display:contents;position:static;width:auto;padding:0;margin:0;background:transparent;color:#26364d;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;}
+  .header .mega-menu-inner{display:contents;width:100%;padding:0;}
+  .header .mega-column{
+    display:grid;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    grid-template-rows:0fr;
+    overflow:hidden;
+    box-sizing:border-box;
+    padding:0;
+    text-align:left;
+    background:#f3f6fa;
+    border:0;
+    border-radius:0;
+    transition:grid-template-rows .38s cubic-bezier(.22,.7,.2,1);
+  }
+  .header .mega-column.is-expanded{grid-template-rows:1fr;padding:0;}
+  .header .mega-column ul{
+    display:grid;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+    box-sizing:border-box;
+    justify-items:stretch;
+    gap:0;
+    padding:0;
+    opacity:0;
+    transition:opacity .25s ease,padding .38s ease;
+  }
+  .header .mega-column.is-expanded ul{padding:5px 0 8px;opacity:1;}
+  .header .mega-column li{display:block;width:100%;white-space:nowrap;}
+  .header .mega-column li a,
+  .header .mega-column li a:visited{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:10px 14px;
+    white-space:nowrap;
+    color:#4b5565!important;
+    font-size:13px;
+    line-height:1.45;
+  }
+  .header .mega-column li a:hover,
+  .header .mega-column li a:focus{color:#1769d2!important;}
+}
+@media(max-width:600px){
+  .header{height:66px;padding:0 5%;}
+  body{padding-top:66px;}
+}
+</style>
+
+
+<style id="aid-location-compact-submenu-spacing">
+/* PC 서브 메뉴: 항목 사이 세로 간격 축소 */
+@media (min-width:951px){
+  .header .mega-column ul{gap:6px !important;}
+  .header .mega-column li a,
+  .header .mega-column li a:visited{
+    padding-top:2px !important;
+    padding-bottom:2px !important;
+    line-height:1.4 !important;
+  }
+}
+/* 모바일 서브 메뉴: 각 항목의 위아래 여백 축소 */
+@media (max-width:950px){
+  .header .mega-column.is-expanded ul{padding-top:3px !important;padding-bottom:5px !important;}
+  .header .mega-column li a,
+  .header .mega-column li a:visited{
+    padding-top:5px !important;
+    padding-bottom:5px !important;
+    line-height:1.35 !important;
+  }
 }
 </style>
 

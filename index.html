@@ -495,7 +495,7 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
 /* ===== PC 메뉴: 사업소개 페이지와 동일한 스타일 ===== */
 @media (min-width:951px){
   .brand-logo{
-    display:block;
+    display:none; /* 로고 이미지가 정상적으로 불러와질 때만 표시 */
     width:auto;
     height:38px;
     max-width:190px;
@@ -607,7 +607,7 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
 }
 @media (max-width:950px){
   .brand-logo{
-    display:block;
+    display:none; /* 이미지가 없으면 텍스트 로고 유지 */
     width:auto;
     height:32px;
     max-width:150px;
@@ -619,7 +619,7 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
 </head>
 <body>
 <header class="header">
-  <a class="brand" href="#/" aria-label="홈으로"><img class="brand-logo" src="wsi_logo.png" alt="우송정보대학 로고"><small>AID 전환 중점<br>전문대학 지원사업</small></a>
+  <a class="brand" href="#/" aria-label="홈으로"><img class="brand-logo" src="wsi_logo.png" alt="우송정보대학 로고" onload="this.style.display='block';this.nextElementSibling.style.display='none';" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';"><b class="brand-text">WOOSONG</b><small>AID 전환 중점<br>전문대학 지원사업</small></a>
   <nav class="nav" id="mainNav" aria-label="주요 메뉴">
     <div class="nav-group"><a class="nav-top" href="woosong_aid_about.html">AID사업단</a></div>
     <div class="nav-group"><a class="nav-top" href="#notice">공지사항</a></div>
