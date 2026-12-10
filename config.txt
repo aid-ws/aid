@@ -1,0 +1,7 @@
+# 홈페이지 메인 설정
+
+notice_count=3
+popup_count=3
+
+notice_enabled=true
+popup_enabled=true
