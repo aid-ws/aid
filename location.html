@@ -446,19 +446,23 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
 }
 
 </style>
-<style>.footlogo{display:block;height:34px;width:auto;max-width:220px;object-fit:contain}@media(max-width:600px){.footlogo{height:30px}}</style>
-
-<style id="aid-menu-hover-bridge">/* 상단 메뉴와 펼침 메뉴 사이 틈에서 호버가 끊겨 메뉴가 닫히는 현상 방지 */@media(min-width:951px){.header .mega-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}}</style>
 </head>
 <body>
 <canvas id="galaxyCanvas" aria-hidden="true"></canvas>
 <!-- 공통 헤더: 기존 AID 홈페이지의 브랜드와 반응형 메뉴 디자인을 유지합니다. -->
 <header class="header">
-  <a class="brand" href="index.html" aria-label="홈으로"><img class="brand-logo" src="https://raw.githubusercontent.com/aid-ws/aid/main/wsi_logo_white.png" alt="우송정보대학 로고" onload="this.style.display='block';this.nextElementSibling.style.display='none';" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';"><b class="brand-text">WOOSONG</b><small>AID 전환 중점<br>전문대학 지원사업</small></a>
+  <a class="brand" href="index.html" aria-label="홈으로">
+    <!-- PNG 로고가 없거나 로드되지 않으면 텍스트 로고를 표시 -->
+    <img class="brand-logo" src="https://raw.githubusercontent.com/aid-ws/aid/main/wsi_logo_white.png" alt="우송정보대학 로고"
+         onload="this.style.display='block';this.nextElementSibling.style.display='none';"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';">
+    <b class="brand-text">WOOSONG</b>
+    <small>AID 전환 중점<br>전문대학 지원사업</small>
+  </a>
   <nav class="nav" id="mainNav" aria-label="주요 메뉴">
-    <div class="nav-group"><a class="nav-top" href="about.html">AID사업단</a></div>
-    <div class="nav-group"><a class="nav-top" href="index.html#notice">공지사항</a></div>
-    <div class="nav-group"><a class="nav-top" href="index.html#notice">자료&홍보실</a></div>
+    <div class="nav-group"><a class="nav-top" role="button" tabindex="0" aria-expanded="false">AID사업단</a></div>
+    <div class="nav-group"><a class="nav-top" role="button" tabindex="0" aria-expanded="false">공지사항</a></div>
+    <div class="nav-group"><a class="nav-top" role="button" tabindex="0" aria-expanded="false">자료&홍보실</a></div>
     <div class="mega-menu" aria-label="전체 메뉴">
       <div class="mega-menu-inner">
         <section class="mega-column">
@@ -495,7 +499,7 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
     <nav class="breadcrumb" aria-label="현재 위치">
       <a href="index.html" aria-label="홈">⌂</a>
       <span>›</span>
-      <a href="woosong_aid_about.html">AID사업단</a>
+      <a href="about.html">AID사업단</a>
       <span>›</span>
       <span class="current">오시는 길</span>
     </nav>
@@ -555,7 +559,7 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
 <footer>
   <div>
     <div class="footbrand"><img class="footlogo" src="https://raw.githubusercontent.com/aid-ws/aid/main/wsi_logo_white.png" alt="우송정보대학 로고" onerror="this.replaceWith(document.createTextNode('WOOSONG INFORMATION COLLEGE'))"></div>
-    <div class="footcopy">우송정보대학교 AID 전환 중점 전문대학 지원사업</div>
+    <div class="footcopy">우송정보대학 AID 전환 중점 전문대학 지원사업</div>
   </div>
   <div class="family-site">
     <label class="family-site-label" for="familySite">FAMILY SITE</label>
@@ -975,7 +979,7 @@ if(familySite){familySite.addEventListener('change',()=>{const url=familySite.va
 
   // 화면 긴 변의 2배 크기로 캔버스를 한 번만 생성합니다.
   function initCanvasOnce(){
-    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    const dpr=window.innerWidth<=950?1:Math.min(window.devicePixelRatio||1,1.5);  // 모바일은 해상도를 낮춰 부담 감소
     const maxSide=Math.max(
       document.documentElement.clientWidth||window.innerWidth,
       window.innerHeight,
@@ -994,8 +998,8 @@ if(familySite){familySite.addEventListener('change',()=>{const url=familySite.va
   function createSpace(){
     const isMobile=baseW<600;
     const baseRadius=Math.min(baseW,baseH)*.42;
-    const starCount=isMobile?220:340;
-    const dustCount=isMobile?105:165;
+    const starCount=isMobile?150:340;
+    const dustCount=isMobile?70:165;
     stars=Array.from({length:starCount},()=>({
       x:Math.random()*canvasSize,y:Math.random()*canvasSize,
       size:.45+Math.random()*1.7,
@@ -1013,7 +1017,7 @@ if(familySite){familySite.addEventListener('change',()=>{const url=familySite.va
       arm:Math.floor(Math.random()*3),
       gold:Math.random()<.1
     }));
-    const bandCount=isMobile?170:280;
+    const bandCount=isMobile?110:280;
     band=Array.from({length:bandCount},()=>({
       t:Math.random(),
       off:(Math.random()+Math.random()+Math.random()-1.5)/1.5,
@@ -1166,19 +1170,44 @@ if(familySite){familySite.addEventListener('change',()=>{const url=familySite.va
     });
   }
 
-  function render(){
+  // 모바일(폭 950px 이하): 초당 30프레임으로 제한하고, 스크롤하는 동안은 잠시 멈춰 스크롤이 가볍게 느껴지게 합니다.
+  const lowPower=window.matchMedia('(max-width:950px)').matches;
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frameGap=lowPower?1000/30:0;
+  let lastFrame=0,scrolling=false,scrollTimer=0;
+  if(lowPower){
+    const scroller=document.querySelector('.scroller');
+    if(scroller) scroller.addEventListener('scroll',()=>{
+      scrolling=true;clearTimeout(scrollTimer);
+      scrollTimer=setTimeout(()=>{scrolling=false;},140);
+    },{passive:true});
+  }
+
+  function drawFrame(){
     ctx.clearRect(0,0,canvasSize,canvasSize);
     const offsetX=(canvasSize-baseW)*.5;
     const offsetY=(canvasSize-baseH)*.5;
     const time=performance.now()*.001;
     drawStars(time);
     drawGalaxy(time,baseW,baseH,offsetX,offsetY);
+  }
+
+  function render(now){
     rafId=requestAnimationFrame(render);
+    if(scrolling) return;
+    now=now||performance.now();
+    if(frameGap&&now-lastFrame<frameGap-2) return;
+    lastFrame=now;
+    drawFrame();
   }
 
   initCanvasOnce();
-  triggerInitialComet();
-  render();
+  if(reducedMotion){
+    drawFrame();   // 동작 줄이기 설정: 정지된 한 장면만 표시
+  }else{
+    triggerInitialComet();
+    render();
+  }
 
   // 화면 회전처럼 폭이 바뀔 때만 기준 화면을 다시 측정합니다.
   let lastW=baseW;
@@ -1291,27 +1320,16 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
   .location-guide-row span{font-size:13px;text-wrap:balance}
 }
 </style>
-
+<style>
+/* 큰 글자(제목) 줄바꿈: 단어가 화면보다 길면 다음 줄로 내려오게 함 */
+h1,h2,h3,.tl{overflow-wrap:anywhere;word-break:keep-all;min-width:0;max-width:100%}
+@media(max-width:600px){
+  .about-hero h1{font-size:clamp(24px,6.6vw,34px)}
+}
+/* 은하수 배경은 맨 아래 층 */
+#galaxyCanvas{z-index:0!important}
+.footlogo{display:block;height:34px;width:auto;max-width:220px;object-fit:contain}
+@media(max-width:600px){.footlogo{height:30px}}
+</style>
 </body>
 </html>
-
-<style id="aid-submenu-white">
-/* 상단 메뉴·서브메뉴 글자는 항상 흰색 (PC/모바일 공통) */
-.header .nav-group>.nav-top,
-.header .mega-menu .mega-column h3,
-.header .mega-menu .mega-column h3 a,
-.header .mega-menu .mega-column li a,
-.header .nav .mega-column li a,
-.nav .mega-column li a,
-.nav .mega-column h3 a{color:#fff!important;opacity:1!important}
-/* 마우스를 올리거나 현재 페이지일 때만 밝은 하늘색 */
-.header .nav-group>.nav-top:hover,
-.header .mega-menu .mega-column li a:hover,
-.header .mega-menu .mega-column li a:focus,
-.nav .mega-column li a:hover{color:#8bd3ff!important}
-/* 현재 페이지 항목은 흰색 유지 + 굵게 */
-.header .mega-menu .mega-column li a.current{color:#fff!important;font-weight:800}
-/* 서브메뉴 배경은 항상 어둡게 */
-.header .mega-menu{background:rgba(7,18,38,.94)!important}
-@media(max-width:950px){.header .nav,.nav{background:rgba(7,18,38,.97)!important}}
-</style>
