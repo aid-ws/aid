@@ -5,3 +5,7 @@ popup_count=3
 
 notice_enabled=true
 popup_enabled=true
+
+youtube=https://www.youtube.com/channel/UCCUE06lHzDNazJgnBPxB2BA
+shorts=https://www.youtube.com/channel/UCCUE06lHzDNazJgnBPxB2BA
+insta=https://www.instagram.com/woosong_college/
