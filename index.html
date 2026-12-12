@@ -646,6 +646,7 @@ body::before{
   -webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
   scroll-behavior:smooth;
+  scroll-snap-type:y proximity; /* 섹션 가까이에서 스크롤을 멈추면 착 붙음 */
   scroll-padding-top:90px; /* 안쪽 스크롤로 바뀌어 html의 값이 적용되지 않으므로 여기에 지정 */
   background:transparent;
 }
@@ -659,6 +660,9 @@ body::before{
   will-change:transform;
   opacity:.72;
 }
+main>section{scroll-snap-align:start}
+footer{scroll-snap-align:end}
+@media(prefers-reduced-motion:reduce){.scroller{scroll-snap-type:none}}
 /* 기존 사이트의 헤더와 실제 콘텐츠는 은하 입자보다 앞에 유지 */
 .header{z-index:100}
 @media(max-width:950px){
@@ -683,7 +687,7 @@ html,body{background:#060d1d!important;color:#f4f9ff!important}
 .header{
   background:rgba(5,16,34,.78)!important;color:#f7fbff!important;
   border-bottom:1px solid rgba(112,190,255,.22)!important;
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   box-shadow:0 8px 30px rgba(0,0,0,.18)
 }
 .brand,.brand b,.brand small,.nav-group>.nav-top{color:#f4f9ff!important}
@@ -693,7 +697,7 @@ html,body{background:#060d1d!important;color:#f4f9ff!important}
 .nav-group>.nav-top:after{background:#258fe8!important}
 .header-cta,.menu-toggle{background:rgba(37,143,232,.16)!important;color:#f7f3ff!important;border:1px solid rgba(112,190,255,.48)!important}
 .menu-toggle span{background:#e7f5ff!important}
-.mega-menu{background:rgba(7,18,38,.90)!important;border-top:1px solid rgba(112,190,255,.15);backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+.mega-menu{background:rgba(7,18,38,.90)!important;border-top:1px solid rgba(112,190,255,.15);backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
 .mega-column h3,.mega-column li a{color:#eff8ff!important}
 .mega-column li a:hover,.mega-column li a:focus{color:#8bd3ff!important}
 /* 메인 섹션은 투명하게 두어 별과 은하수가 비치도록 */
@@ -755,7 +759,7 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
 .family-site-select option{background:#102746;color:#fff}
 /* 모바일 메뉴도 동일한 다크 글래스 */
 @media(max-width:950px){
- .nav{background:rgba(7,18,38,.96)!important;border-color:rgba(120,190,245,.28)!important;box-shadow:0 15px 34px rgba(0,0,0,.35)!important;backdrop-filter:blur(18px)!important}
+ .nav{background:rgba(7,18,38,.96)!important;border-color:rgba(120,190,245,.28)!important;box-shadow:0 15px 34px rgba(0,0,0,.35)!important;backdrop-filter:blur(12px)!important}
  .nav-group>.nav-top{color:#f4f9ff!important;border-color:rgba(150,200,240,.15)!important}
  .nav-group>.nav-top:before{color:#8bd3ff!important}
  .mega-column{background:rgba(37,143,232,.10)!important}
@@ -816,21 +820,6 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
 
 </style>
 <style>.footlogo{display:block;height:34px;width:auto;max-width:220px;object-fit:contain}@media(max-width:600px){.footlogo{height:30px}}</style>
-<style id="aid-intro-section">
-/* AID 사업단 소개 + 대표 홍보영상 (신규 섹션) */
-.aid-intro .aid-intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,450px);gap:clamp(32px,6vw,84px);align-items:center}
-.aid-intro .aid-intro-copy{text-align:left}
-.aid-intro .aid-intro-copy .kicker{justify-content:flex-start}
-.aid-intro .aid-intro-copy h2{margin:14px 0 18px}
-.aid-intro .aid-intro-copy .desc{max-width:520px;margin:0}
-.aid-intro .aid-intro-video{width:100%;max-width:450px;justify-self:end;aspect-ratio:16/9;border-radius:17px;overflow:hidden;background:#000;border:1px solid rgba(112,190,255,.30);box-shadow:0 16px 40px rgba(0,0,0,.35),0 0 0 4px rgba(37,143,232,.08)}
-.aid-intro .aid-intro-video video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-.aid-intro .aid-intro-video a{color:#8bd3ff}
-@media(max-width:860px){
-  .aid-intro .aid-intro-grid{grid-template-columns:1fr;gap:28px}
-  .aid-intro .aid-intro-video{justify-self:start}
-}
-</style>
 </head>
 <body>
 <canvas id="galaxyCanvas" aria-hidden="true"></canvas>
@@ -954,22 +943,6 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
           </div>
         </div>
       </aside>
-    </div>
-  </section>
-
-  <section class="section aid-intro" id="aid-intro" aria-label="AID 사업단 소개">
-    <div class="wrap aid-intro-grid">
-      <div class="aid-intro-copy">
-        <div class="kicker">AID PROJECT INTRO</div>
-        <h2>AI 전환을 함께 이끄는<br>우송정보대학 AID 사업단</h2>
-        <p class="desc">우송정보대학교는 대전보건대학교와 함께 AI·DX 교육혁신을 추진합니다. 교직원과 재학생, 지역사회와 산업체가 AI를 실무에 활용할 수 있도록 현장 중심 교육을 운영합니다.</p>
-      </div>
-      <div class="aid-intro-video">
-        <video controls muted preload="metadata" playsinline width="1280" height="720" aria-label="AID 사업단 대표 홍보영상">
-          <source src="https://raw.githubusercontent.com/aid-ws/aid/main/aid_mp4.mp4" type="video/mp4">
-          영상을 재생할 수 없는 브라우저입니다. <a href="https://raw.githubusercontent.com/aid-ws/aid/main/aid_mp4.mp4">영상 직접 열기</a>
-        </video>
-      </div>
     </div>
   </section>
 
@@ -1242,7 +1215,7 @@ function parseSiteConfig(text){
 async function loadSiteConfig(){
   let config = {...DEFAULT_SITE_CONFIG};
   try{
-    const response = await fetch('https://raw.githubusercontent.com/aid-ws/aid/main/config.txt', {cache:'no-store'});
+    const response = await fetch('./config.txt', {cache:'no-store'});
     if(!response.ok) throw new Error('config.txt를 찾을 수 없습니다.');
     config = parseSiteConfig(await response.text());
     console.info('config.txt 적용 완료:', config);
@@ -1281,7 +1254,8 @@ if(familySite){
   if(!canvas) return;
   const ctx=canvas.getContext('2d');
 
-  let canvasSize=0,stars=[],dust=[],band=[],comets=[],rafId=0;
+  let canvasSize=0,stars=[],dust=[],band=[],comets=[],rafId=0,dpr=1,frameStep=1,lastFrame=0;
+  const spriteCache=new Map();
   let baseW=0,baseH=0;
 
   // 기준 화면 크기를 고정해 모바일 주소창 변화로 은하 위치가 흔들리지 않게 합니다.
@@ -1291,15 +1265,17 @@ if(familySite){
     canvas.style.top=Math.round(baseH/2-canvasSize/2)+'px';
   }
 
-  // 화면 긴 변의 2배 크기로 캔버스를 한 번만 생성합니다.
+  // 화면 긴 변 크기의 정사각형 캔버스를 한 번만 생성합니다. (가운데 정렬이라 가로·세로 회전에도 화면을 덮음)
   function initCanvasOnce(){
-    const dpr=Math.min(window.devicePixelRatio||1,1.5);
     const maxSide=Math.max(
       document.documentElement.clientWidth||window.innerWidth,
       window.innerHeight,
       window.screen?Math.max(window.screen.width,window.screen.height):0
     );
-    canvasSize=Math.round(maxSide*2);
+    canvasSize=Math.round(maxSide);
+    // 해상도 상한: 4K 등 큰 화면에서도 캔버스 픽셀이 2560 이하가 되도록 제한 (CSS로 늘려 표시)
+    dpr=Math.max(.5,Math.min(window.devicePixelRatio||1,1.5,2560/maxSide));
+    spriteCache.clear();
     canvas.width=Math.round(canvasSize*dpr);
     canvas.height=Math.round(canvasSize*dpr);
     canvas.style.width=canvasSize+'px';
@@ -1312,7 +1288,7 @@ if(familySite){
   function createSpace(){
     const isMobile=baseW<600;
     const baseRadius=Math.min(baseW,baseH)*.42;
-    const starCount=isMobile?220:340;
+    const starCount=isMobile?55:90; // 캔버스를 1배로 줄여 화면에 보이는 별 밀도는 기존과 비슷하게 유지
     const dustCount=isMobile?105:165;
     stars=Array.from({length:starCount},()=>({
       x:Math.random()*canvasSize,y:Math.random()*canvasSize,
@@ -1353,26 +1329,44 @@ if(familySite){
     return{x,y,halfWidth};
   }
 
-  function drawStar(x,y,size,alpha,color,points=4){
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.globalAlpha=alpha;
-    ctx.fillStyle=color;
-    ctx.shadowBlur=size*7;
-    ctx.shadowColor=color;
-    if(size<1.25){
-      ctx.beginPath();ctx.arc(0,0,size,0,Math.PI*2);ctx.fill();
+  // 별 + 글로우를 한 번만 그려 두고(shadowBlur는 비용이 큼), 이후에는 이미지로 찍기만 합니다.
+  function getStarSprite(size,color,points){
+    const bucket=Math.max(1,Math.round(size*4));
+    const key=color+'|'+bucket+'|'+points;
+    let sp=spriteCache.get(key);
+    if(sp) return sp;
+    const q=bucket/4;
+    const halfPx=Math.ceil(q*1.8*dpr+q*7)+3;
+    const c=document.createElement('canvas');
+    c.width=c.height=halfPx*2;
+    const g=c.getContext('2d');
+    g.translate(halfPx,halfPx);
+    g.fillStyle=color;
+    g.shadowBlur=q*7;
+    g.shadowColor=color;
+    g.beginPath();
+    if(q<1.25){
+      g.arc(0,0,q*dpr,0,Math.PI*2);
     }else{
-      ctx.beginPath();
       for(let i=0;i<points*2;i++){
         const angle=Math.PI*i/points-Math.PI/2;
-        const radius=i%2===0?size*1.8:size*.28;
+        const radius=(i%2===0?q*1.8:q*.28)*dpr;
         const px=Math.cos(angle)*radius,py=Math.sin(angle)*radius;
-        if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+        if(i===0)g.moveTo(px,py);else g.lineTo(px,py);
       }
-      ctx.closePath();ctx.fill();
+      g.closePath();
     }
-    ctx.restore();
+    g.fill();
+    sp={img:c,half:halfPx/dpr};
+    spriteCache.set(key,sp);
+    return sp;
+  }
+
+  function drawStar(x,y,size,alpha,color,points=4){
+    const sp=getStarSprite(size,color,points);
+    ctx.globalAlpha=alpha;
+    ctx.drawImage(sp.img,x-sp.half,y-sp.half,sp.half*2,sp.half*2);
+    ctx.globalAlpha=1;
   }
 
   function drawBand(time,viewW,viewH,offsetX,cx,cy){
@@ -1459,7 +1453,7 @@ if(familySite){
     comets.forEach(comet=>{
       const elapsed=now-comet.born;
       const progress=Math.min(1,elapsed/comet.duration);
-      comet.x+=comet.vx;comet.y+=comet.vy;
+      comet.x+=comet.vx*frameStep;comet.y+=comet.vy*frameStep;
       comet.trail.unshift({x:comet.x,y:comet.y});
       if(comet.trail.length>24)comet.trail.pop();
       const fade=Math.min(1,progress*5,(1-progress)*3.2);
@@ -1484,19 +1478,29 @@ if(familySite){
     });
   }
 
-  function render(){
+  const FRAME_MS=1000/40; // 약 40fps
+  function render(now){
+    rafId=requestAnimationFrame(render);
+    if(now-lastFrame<FRAME_MS-1) return;
+    frameStep=Math.min(3,(now-lastFrame)/16.667||1);
+    lastFrame=now;
     ctx.clearRect(0,0,canvasSize,canvasSize);
     const offsetX=(canvasSize-baseW)*.5;
     const offsetY=(canvasSize-baseH)*.5;
     const time=performance.now()*.001;
     drawStars(time);
     drawGalaxy(time,baseW,baseH,offsetX,offsetY);
-    rafId=requestAnimationFrame(render);
   }
+
+  // 탭이 숨겨지면 애니메이션을 멈추고, 돌아오면 다시 시작합니다.
+  document.addEventListener('visibilitychange',()=>{
+    cancelAnimationFrame(rafId);
+    if(!document.hidden){lastFrame=0;rafId=requestAnimationFrame(render);}
+  });
 
   initCanvasOnce();
   triggerInitialComet();
-  render();
+  rafId=requestAnimationFrame(render);
 
   // 화면 회전처럼 폭이 바뀔 때만 기준 화면을 다시 측정합니다.
   let lastW=baseW;
