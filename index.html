@@ -816,6 +816,21 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
 
 </style>
 <style>.footlogo{display:block;height:34px;width:auto;max-width:220px;object-fit:contain}@media(max-width:600px){.footlogo{height:30px}}</style>
+<style id="aid-intro-section">
+/* AID 사업단 소개 + 대표 홍보영상 (신규 섹션) */
+.aid-intro .aid-intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,450px);gap:clamp(32px,6vw,84px);align-items:center}
+.aid-intro .aid-intro-copy{text-align:left}
+.aid-intro .aid-intro-copy .kicker{justify-content:flex-start}
+.aid-intro .aid-intro-copy h2{margin:14px 0 18px}
+.aid-intro .aid-intro-copy .desc{max-width:520px;margin:0}
+.aid-intro .aid-intro-video{width:100%;max-width:450px;justify-self:end;aspect-ratio:16/9;border-radius:17px;overflow:hidden;background:#000;border:1px solid rgba(112,190,255,.30);box-shadow:0 16px 40px rgba(0,0,0,.35),0 0 0 4px rgba(37,143,232,.08)}
+.aid-intro .aid-intro-video video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.aid-intro .aid-intro-video a{color:#8bd3ff}
+@media(max-width:860px){
+  .aid-intro .aid-intro-grid{grid-template-columns:1fr;gap:28px}
+  .aid-intro .aid-intro-video{justify-self:start}
+}
+</style>
 </head>
 <body>
 <canvas id="galaxyCanvas" aria-hidden="true"></canvas>
@@ -939,6 +954,22 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
           </div>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <section class="section aid-intro" id="aid-intro" aria-label="AID 사업단 소개">
+    <div class="wrap aid-intro-grid">
+      <div class="aid-intro-copy">
+        <div class="kicker">AID PROJECT INTRO</div>
+        <h2>AI 전환을 함께 이끄는<br>우송정보대학 AID 사업단</h2>
+        <p class="desc">우송정보대학교는 대전보건대학교와 함께 AI·DX 교육혁신을 추진합니다. 교직원과 재학생, 지역사회와 산업체가 AI를 실무에 활용할 수 있도록 현장 중심 교육을 운영합니다.</p>
+      </div>
+      <div class="aid-intro-video">
+        <video controls muted preload="metadata" playsinline width="1280" height="720" aria-label="AID 사업단 대표 홍보영상">
+          <source src="https://raw.githubusercontent.com/aid-ws/aid/main/aid_mp4.mp4" type="video/mp4">
+          영상을 재생할 수 없는 브라우저입니다. <a href="https://raw.githubusercontent.com/aid-ws/aid/main/aid_mp4.mp4">영상 직접 열기</a>
+        </video>
+      </div>
     </div>
   </section>
 
