@@ -1,0 +1,3 @@
+youtube=https://www.youtube.com/channel/UCCUE06lHzDNazJgnBPxB2BA
+shorts=https://www.youtube.com/channel/UCCUE06lHzDNazJgnBPxB2BA
+insta=https://www.instagram.com/woosong_college/
