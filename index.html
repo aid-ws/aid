@@ -846,7 +846,8 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
 .hero-art{display:none!important}
 .slide:not(.has-hero-image),.slide.s2:not(.has-hero-image),.slide.s3:not(.has-hero-image){background:#0c1d38}
 </style>
-<link rel="preload" as="image" href="https://raw.githubusercontent.com/aid-ws/aid/main/hero1.png" fetchpriority="high">
+<link rel="preload" as="image" href="https://raw.githubusercontent.com/aid-ws/aid/main/hero1.jpg" media="(min-width:601px)" fetchpriority="high">
+<link rel="preload" as="image" href="https://raw.githubusercontent.com/aid-ws/aid/main/hero1_m.jpg" media="(max-width:600px)" fetchpriority="high">
 <style>
 /* 은하수 배경은 맨 아래 층: 히어로 그림·콘텐츠 뒤로 보냄 */
 #galaxyCanvas{z-index:0!important}
@@ -1066,25 +1067,38 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
 </div><!-- /.scroller -->
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-// GitHub(aid-ws/aid)의 hero1.png~hero3.png를 슬라이드 배경으로 적용 (불러오기 실패 시 기존 디자인 유지)
+// GitHub(aid-ws/aid)의 이미지를 슬라이드 배경으로 적용 (불러오기 실패 시 기존 디자인 유지)
+// PC: hero1.jpg~hero3.jpg / 모바일(600px 이하): hero1_m.jpg~hero3_m.jpg
+// 모바일 이미지가 없으면 PC 이미지를, jpg가 없으면 기존 png를 사용합니다.
+const heroMobile=window.matchMedia('(max-width:600px)');
 function applyHeroImages(){
   const slides=document.querySelectorAll('.heroSwiper .swiper-slide');
+  const mobile=heroMobile.matches;
   slides.forEach((slide,index)=>{
-    const imageName=`https://raw.githubusercontent.com/aid-ws/aid/main/hero${index+1}.png`;
-    const image=new Image();
-    image.onload=()=>{
-      slide.style.backgroundImage=`linear-gradient(90deg,rgba(8,22,43,.50) 0%,rgba(8,22,43,.28) 42%,rgba(8,22,43,.06) 100%),url('${imageName}')`;
-      slide.classList.add('has-hero-image','hero-image-ready');
-      animateHeroTextIfActive(slide);
+    const base=`https://raw.githubusercontent.com/aid-ws/aid/main/hero${index+1}`;
+    const load=(imageName,position,fallback)=>{
+      const image=new Image();
+      image.onload=()=>{
+        if(heroMobile.matches!==mobile) return;
+        slide.style.backgroundImage=`linear-gradient(90deg,rgba(8,22,43,.50) 0%,rgba(8,22,43,.28) 42%,rgba(8,22,43,.06) 100%),url('${imageName}')`;
+        slide.style.backgroundPosition=position;
+        slide.classList.add('has-hero-image','hero-image-ready');
+        animateHeroTextIfActive(slide);
+      };
+      image.onerror=fallback||(()=>{
+        slide.classList.remove('has-hero-image');
+        slide.classList.add('hero-image-ready');
+        animateHeroTextIfActive(slide);
+      });
+      image.src=imageName;
     };
-    image.onerror=()=>{
-      slide.classList.remove('has-hero-image');
-      slide.classList.add('hero-image-ready');
-      animateHeroTextIfActive(slide);
-    };
-    image.src=imageName;
+    const loadPc=()=>load(`${base}.jpg`,'',()=>load(`${base}.png`,''));
+    if(mobile) load(`${base}_m.jpg`,'center bottom',loadPc);
+    else loadPc();
   });
 }
+// 화면 폭이 PC와 모바일 사이를 넘나들면 이미지를 다시 고릅니다.
+heroMobile.addEventListener('change',applyHeroImages);
 
 function animateHeroTextIfActive(slide){
   if(!slide || !slide.classList.contains('hero-image-ready')) return;
