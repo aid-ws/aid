@@ -31,12 +31,14 @@
 
 .header-cta{border:1px solid #c8d5e7;border-radius:24px;padding:10px 17px;font-size:12px;font-weight:750;white-space:nowrap}
 .menu-toggle{display:none;width:42px;height:42px;border:1px solid #d8e2ef;border-radius:10px;background:#fff;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}.menu-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:#142746;transition:.2s}.menu-toggle[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}.menu-toggle[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.hero{background:var(--navy);position:relative}.heroSwiper{height:clamp(430px,43vw,590px);min-height:430px}.slide{position:relative;overflow:hidden;display:flex;align-items:center;padding:55px 6%;color:white;background:var(--navy);background-size:cover;background-position:right center}
+.hero{background:var(--navy);position:relative}.heroSwiper{height:clamp(430px,43vw,590px);min-height:430px}.slide{position:relative;overflow:hidden;display:flex;align-items:center;padding:55px 6%;color:white;background:radial-gradient(ellipse at 80% 48%,#327fc2 0%,transparent 34%),linear-gradient(112deg,#0c1d38,#102b50 57%,#1b5d9c);background-size:cover;background-position:center}.slide.s2{background:radial-gradient(ellipse at 80% 48%,#3679ac 0%,transparent 35%),linear-gradient(112deg,#101d35,#18345a 58%,#245b91)}.slide.s3{background:radial-gradient(ellipse at 80% 48%,#328c91 0%,transparent 35%),linear-gradient(112deg,#10252f,#153d55 58%,#1d6b83)}
 /* 이미지 파일이 확인된 슬라이드에만 배경 이미지를 적용 */
 .slide.has-hero-image{background-repeat:no-repeat;background-size:cover;background-position:right center}
+.slide.has-hero-image:after,.slide.has-hero-image .hero-art{display:none}
 .slide.has-hero-image:before{content:"";position:absolute;inset:0;z-index:1;background:transparent}
 .slide.has-hero-image .copy{z-index:2}
-.copy{position:relative;z-index:2;width:58%}.eyebrow{color:#82ccff;font-size:13px;font-weight:800;letter-spacing:.13em;margin-bottom:20px}.copy h1{font-size:clamp(38px,4.3vw,64px);line-height:1.18;letter-spacing:-.065em;margin:0 0 22px;font-weight:850}.copy h1 em{font-style:normal;color:#63baff}.copy p{color:#d7e7f8;font-size:17px;margin:0 0 30px}.buttons{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:12px;border-radius:28px;padding:13px 22px;font-size:13px;font-weight:750}.primary{background:#0878e8;color:#fff}.outline{border:1px solid #ffffffaa;color:white}
+.slide:after{content:"";position:absolute;width:700px;height:700px;border:1px solid #a4d5ff55;border-radius:50%;right:-100px;top:-270px;box-shadow:0 0 0 50px #a4d5ff09,0 0 0 110px #a4d5ff08}
+.copy{position:relative;z-index:2;width:58%}.eyebrow{color:#82ccff;font-size:13px;font-weight:800;letter-spacing:.13em;margin-bottom:20px}.copy h1{font-size:clamp(38px,4.3vw,64px);line-height:1.18;letter-spacing:-.065em;margin:0 0 22px;font-weight:850}.copy h1 em{font-style:normal;color:#63baff}.copy p{color:#d7e7f8;font-size:17px;margin:0 0 30px}.buttons{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:12px;border-radius:28px;padding:13px 22px;font-size:13px;font-weight:750}.primary{background:#0878e8;color:#fff}.outline{border:1px solid #ffffffaa;color:white}.hero-art{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:43%;height:78%;display:grid;place-items:center;z-index:1}.orbit{position:absolute;width:100%;height:40%;border:1px solid #b1e0ff;border-radius:50%;transform:rotate(-13deg);box-shadow:0 0 25px #4baeff72}.letters{font-size:clamp(110px,17vw,240px);font-weight:900;letter-spacing:-.12em;color:#fffffff0;text-shadow:0 12px 45px #0005,0 0 30px #97d5ff9c}
 /* 히어로 배경 이미지가 자리 잡은 뒤 문구를 천천히 순차 노출 */
 .copy h1.hero-title{display:flex;flex-direction:column;align-items:flex-start;gap:0}
 .hero-line{display:block;will-change:transform,opacity,filter}
@@ -159,7 +161,7 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
   .copy{width:61%}
   .slide.has-hero-image{background-position:right center}
 }
-@media(max-width:600px){body{padding-top:66px}.header{padding:0 5%;height:66px}.brand b{font-size:19px}.brand small{font-size:10px}.heroSwiper{height:590px;min-height:560px}.slide{padding:55px 7%;align-items:flex-start}.slide.has-hero-image{background-position:right center}.copy{width:100%}.copy h1{font-size:39px}.copy p{font-size:14px;max-width:300px}.controls{left:7%}.wrap{width:90%}.section{padding:58px 0}.audience-grid{gap:9px}.audience{min-height:145px;padding:16px 14px}.audience h3{font-size:16px}.audience p{font-size:11px}.program-arrow{width:32px;height:32px}.program-prev{left:-10px}.program-next{right:-10px}.program-photo{height:105px}.program-card-body{padding:14px 13px 16px}.program-card-body h3{font-size:15px}.program-card-body p{font-size:11px}.filter{gap:5px}.filter button{padding:8px 11px;font-size:11px}.archive-panel{padding:24px 18px}.archive-arrow{display:none}.curriculum-cards{gap:9px}.curriculum-card{padding:18px 15px;min-height:205px}.curriculum-card h3{font-size:15px}.curriculum-card p{font-size:11px}.curriculum-icon{width:42px;height:42px;margin-bottom:18px}.info-grid{grid-template-columns:1fr}.sub-hero{padding:48px 0}.sub-content{padding:42px 0 65px}.notice-box{padding:20px}.notice-row{font-size:12px}footer{align-items:flex-start;flex-direction:column;padding:30px 5%}.footlinks{flex-wrap:wrap}}
+@media(max-width:600px){body{padding-top:66px}.header{padding:0 5%;height:66px}.brand b{font-size:19px}.brand small{font-size:10px}.heroSwiper{height:590px;min-height:560px}.slide{padding:55px 7%;align-items:flex-start}.slide.has-hero-image{background-position:right center}.copy{width:100%}.copy h1{font-size:39px}.copy p{font-size:14px;max-width:300px}.hero-art{width:75%;right:-5%;bottom:7%;top:auto;height:40%;transform:none;opacity:.7}.letters{font-size:125px}.controls{left:7%}.wrap{width:90%}.section{padding:58px 0}.audience-grid{gap:9px}.audience{min-height:145px;padding:16px 14px}.audience h3{font-size:16px}.audience p{font-size:11px}.program-arrow{width:32px;height:32px}.program-prev{left:-10px}.program-next{right:-10px}.program-photo{height:105px}.program-card-body{padding:14px 13px 16px}.program-card-body h3{font-size:15px}.program-card-body p{font-size:11px}.filter{gap:5px}.filter button{padding:8px 11px;font-size:11px}.archive-panel{padding:24px 18px}.archive-arrow{display:none}.curriculum-cards{gap:9px}.curriculum-card{padding:18px 15px;min-height:205px}.curriculum-card h3{font-size:15px}.curriculum-card p{font-size:11px}.curriculum-icon{width:42px;height:42px;margin-bottom:18px}.info-grid{grid-template-columns:1fr}.sub-hero{padding:48px 0}.sub-content{padding:42px 0 65px}.notice-box{padding:20px}.notice-row{font-size:12px}footer{align-items:flex-start;flex-direction:column;padding:30px 5%}.footlinks{flex-wrap:wrap}}
 
 /* Footer Family Site 드롭다운 */
 .family-site{display:flex;align-items:center;gap:12px}
@@ -646,7 +648,6 @@ body::before{
   -webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
   scroll-behavior:smooth;
-  scroll-snap-type:y proximity; /* 섹션 가까이에서 스크롤을 멈추면 착 붙음 */
   scroll-padding-top:90px; /* 안쪽 스크롤로 바뀌어 html의 값이 적용되지 않으므로 여기에 지정 */
   background:transparent;
 }
@@ -660,9 +661,6 @@ body::before{
   will-change:transform;
   opacity:.72;
 }
-main>section{scroll-snap-align:start}
-footer{scroll-snap-align:end}
-@media(prefers-reduced-motion:reduce){.scroller{scroll-snap-type:none}}
 /* 기존 사이트의 헤더와 실제 콘텐츠는 은하 입자보다 앞에 유지 */
 .header{z-index:100}
 @media(max-width:950px){
@@ -687,7 +685,7 @@ html,body{background:#060d1d!important;color:#f4f9ff!important}
 .header{
   background:rgba(5,16,34,.78)!important;color:#f7fbff!important;
   border-bottom:1px solid rgba(112,190,255,.22)!important;
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   box-shadow:0 8px 30px rgba(0,0,0,.18)
 }
 .brand,.brand b,.brand small,.nav-group>.nav-top{color:#f4f9ff!important}
@@ -697,7 +695,7 @@ html,body{background:#060d1d!important;color:#f4f9ff!important}
 .nav-group>.nav-top:after{background:#258fe8!important}
 .header-cta,.menu-toggle{background:rgba(37,143,232,.16)!important;color:#f7f3ff!important;border:1px solid rgba(112,190,255,.48)!important}
 .menu-toggle span{background:#e7f5ff!important}
-.mega-menu{background:rgba(7,18,38,.90)!important;border-top:1px solid rgba(112,190,255,.15);backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+.mega-menu{background:rgba(7,18,38,.90)!important;border-top:1px solid rgba(112,190,255,.15);backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
 .mega-column h3,.mega-column li a{color:#eff8ff!important}
 .mega-column li a:hover,.mega-column li a:focus{color:#8bd3ff!important}
 /* 메인 섹션은 투명하게 두어 별과 은하수가 비치도록 */
@@ -759,7 +757,7 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
 .family-site-select option{background:#102746;color:#fff}
 /* 모바일 메뉴도 동일한 다크 글래스 */
 @media(max-width:950px){
- .nav{background:rgba(7,18,38,.96)!important;border-color:rgba(120,190,245,.28)!important;box-shadow:0 15px 34px rgba(0,0,0,.35)!important;backdrop-filter:blur(12px)!important}
+ .nav{background:rgba(7,18,38,.96)!important;border-color:rgba(120,190,245,.28)!important;box-shadow:0 15px 34px rgba(0,0,0,.35)!important;backdrop-filter:blur(18px)!important}
  .nav-group>.nav-top{color:#f4f9ff!important;border-color:rgba(150,200,240,.15)!important}
  .nav-group>.nav-top:before{color:#8bd3ff!important}
  .mega-column{background:rgba(37,143,232,.10)!important}
@@ -820,6 +818,39 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
 
 </style>
 <style>.footlogo{display:block;height:34px;width:auto;max-width:220px;object-fit:contain}@media(max-width:600px){.footlogo{height:30px}}</style>
+<style>
+/* AID 사업단 소개 섹션 (신규) */
+.aid-intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:6%;align-items:center}
+.aid-intro-copy{min-width:0}
+.aid-intro-points{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.aid-intro-points li{position:relative;padding-left:18px;color:var(--muted);font-size:15px;line-height:1.6}
+.aid-intro-points li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.aid-intro-video{margin:0;width:100%;max-width:440px;justify-self:end;min-width:0}
+.aid-intro-video video{display:block;width:100%;max-width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#000;border-radius:14px;border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.28)}
+.aid-intro-video figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+@media(max-width:950px){
+  .aid-intro-grid{grid-template-columns:1fr;gap:28px}
+  .aid-intro-video{justify-self:start;max-width:440px}
+}
+</style>
+<style>
+/* 큰 글자(히어로 제목·섹션 제목) 줄바꿈: 단어가 화면보다 길면 다음 줄로 내려오게 함 */
+.copy h1,.hero-line,.hero-line-mask,.section h2,.section h3,.notice-board-title{overflow-wrap:anywhere;word-break:keep-all;min-width:0}
+.copy h1,.hero-line,.hero-line-mask{max-width:100%}
+@media(max-width:600px){
+  .copy h1{font-size:clamp(27px,8.4vw,36px);line-height:1.22}
+}
+</style>
+<style>
+/* 히어로: 기본 그래픽 없이 GitHub 그림이 바로 보이도록 */
+.hero-art{display:none!important}
+.slide:not(.has-hero-image),.slide.s2:not(.has-hero-image),.slide.s3:not(.has-hero-image){background:#0c1d38}
+</style>
+<link rel="preload" as="image" href="https://raw.githubusercontent.com/aid-ws/aid/main/hero1.png" fetchpriority="high">
+<style>
+/* 은하수 배경은 맨 아래 층: 히어로 그림·콘텐츠 뒤로 보냄 */
+#galaxyCanvas{z-index:0!important}
+</style>
 </head>
 <body>
 <canvas id="galaxyCanvas" aria-hidden="true"></canvas>
@@ -863,9 +894,9 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
 <div class="page home-page active" id="homePage">
   <section class="hero">
     <div class="swiper heroSwiper"><div class="swiper-wrapper">
-      <article class="swiper-slide slide"><div class="copy"><div class="eyebrow">AI · DIGITAL TRANSFORMATION</div><h1 class="hero-title"><span class="hero-line hero-line-left">AI로 배우고,</span><span class="hero-line hero-line-left"><em>함께 성장하는</em></span><span class="hero-line-mask"><span class="hero-line hero-line-up">대학과 지역사회</span></span></h1><p>우송정보대학교 AID 전환 중점 전문대학 지원사업</p><div class="buttons"><a class="btn primary" href="about.html">사업 알아보기　→</a></div></div></article>
-      <article class="swiper-slide slide s2"><div class="copy"><div class="eyebrow">AI COMPETENCY · CAMPUS</div><h1 class="hero-title"><span class="hero-line hero-line-left">대학에서 지역·산업체까지,</span><span class="hero-line hero-line-left"><em>현장 중심 AI 역량</em> 강화</span></h1><p>교직원 연수 · 재학생 프로그램 · 지역사회 맞춤형 교육 운영</p><div class="buttons"><a class="btn primary" href="#programs">실행사업 보기　→</a></div></div></article>
-      <article class="swiper-slide slide s3"><div class="copy"><div class="eyebrow">AI-BASED CURRICULUM</div><h1 class="hero-title"><span class="hero-line hero-line-left">전공과 AI가 만나는</span><span class="hero-line hero-line-left"><em>실무형 교육과정</em></span></h1><p>AI 기초부터 전공연계 · 소단위 과정(MD)까지 단계별 운영</p><div class="buttons"><a class="btn primary" href="#curriculum">교육과정 보기　→</a></div></div></article>
+      <article class="swiper-slide slide"><div class="copy"><div class="eyebrow">AI · DIGITAL TRANSFORMATION</div><h1 class="hero-title"><span class="hero-line hero-line-left">AI로 배우고,</span><span class="hero-line hero-line-left"><em>함께 성장하는</em></span><span class="hero-line-mask"><span class="hero-line hero-line-up">대학과 지역사회</span></span></h1><p>우송정보대학교 AID 전환 중점 전문대학 지원사업</p><div class="buttons"><a class="btn primary" href="about.html">사업 알아보기　→</a></div></div><div class="hero-art"><div class="orbit"></div><div class="letters">AID</div></div></article>
+      <article class="swiper-slide slide s2"><div class="copy"><div class="eyebrow">AI COMPETENCY · CAMPUS</div><h1 class="hero-title"><span class="hero-line hero-line-left">대학에서 지역·산업체까지,</span><span class="hero-line hero-line-left"><em>현장 중심 AI 역량</em> 강화</span></h1><p>교직원 연수 · 재학생 프로그램 · 지역사회 맞춤형 교육 운영</p><div class="buttons"><a class="btn primary" href="#programs">실행사업 보기　→</a></div></div><div class="hero-art"><div class="orbit"></div><div class="letters">AI+</div></div></article>
+      <article class="swiper-slide slide s3"><div class="copy"><div class="eyebrow">AI-BASED CURRICULUM</div><h1 class="hero-title"><span class="hero-line hero-line-left">전공과 AI가 만나는</span><span class="hero-line hero-line-left"><em>실무형 교육과정</em></span></h1><p>AI 기초부터 전공연계 · 소단위 과정(MD)까지 단계별 운영</p><div class="buttons"><a class="btn primary" href="#curriculum">교육과정 보기　→</a></div></div><div class="hero-art"><div class="orbit"></div><div class="letters">X+AI</div></div></article>
     </div><div class="controls"><div class="swiper-pagination"></div><div class="arrows"><button class="prev" type="button" aria-label="이전 배너">‹</button><button class="next" type="button" aria-label="다음 배너">›</button><button class="hero-toggle" type="button" aria-label="배너 멈춤" aria-pressed="false">Ⅱ</button></div></div></div>
   </section>
 
@@ -946,6 +977,27 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
     </div>
   </section>
 
+  <!-- AID 사업단 소개 (신규 섹션: 왼쪽 소개 텍스트 / 오른쪽 대표 홍보영상) -->
+  <section class="section aid-intro" id="aid-intro" aria-label="AID 사업단 소개"><div class="wrap aid-intro-grid">
+    <div class="aid-intro-copy">
+      <div class="kicker">AID PROJECT TEAM</div>
+      <h2>AID 사업단 소개</h2>
+      <p class="desc">우송정보대학교와 대전보건대학교가 함께하는 연합형 사업단으로, AI·DX 교육혁신을 통해 대학과 지역사회의 AI 활용 역량을 키웁니다.</p>
+      <ul class="aid-intro-points">
+        <li>교육부 AID 전환 중점 전문대학 지원사업</li>
+        <li>교직원 · 재학생 · 지역사회 · 산업체 대상 AI 교육</li>
+        <li>전공 연계 AI 교육과정과 현장 중심 프로그램</li>
+      </ul>
+    </div>
+    <figure class="aid-intro-video">
+      <video controls preload="metadata" playsinline width="1280" height="720" aria-label="AID 사업단 대표 홍보영상">
+        <source src="https://raw.githubusercontent.com/aid-ws/aid/main/aid_mp4.mp4" type="video/mp4">
+        이 브라우저에서는 영상을 재생할 수 없습니다.
+      </video>
+      <figcaption>AID 사업단 대표 홍보영상</figcaption>
+    </figure>
+  </div></section>
+
   <section class="section" id="overview"><div class="wrap overview-grid">
     <div class="overview-copy"><div class="kicker">ABOUT AID PROJECT</div><h2>AI 역량, 대학에서<br>지역사회까지</h2><p class="desc">교육부 AID 전환 중점 전문대학 지원사업은 AI·DX 교육혁신을 통해 대학 구성원의 역량을 높이고, 지역사회와 산업체로 AI 활용 기반을 확장하는 사업입니다.<br><br>우송정보대학교와 대전보건대학교가 함께 추진하는 연합형 AID 사업의 주요 내용과 교육 현장을 소개합니다.</p><a class="textbtn" href="about.html">사업소개 자세히 보기　→</a></div>
     <div class="audience-grid">
@@ -1013,7 +1065,7 @@ footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,
 </div><!-- /.scroller -->
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-// GitHub(aid-ws/aid)의 hero1.png~hero3.png를 슬라이드 배경으로 적용 (기본 디자인 없이 GitHub 이미지만 사용)
+// GitHub(aid-ws/aid)의 hero1.png~hero3.png를 슬라이드 배경으로 적용 (불러오기 실패 시 기존 디자인 유지)
 function applyHeroImages(){
   const slides=document.querySelectorAll('.heroSwiper .swiper-slide');
   slides.forEach((slide,index)=>{
@@ -1234,7 +1286,7 @@ async function loadSiteConfig(){
   popupItems.forEach((item,index)=>{ if(index >= config.popup_count) item.remove(); });
 }
 
-applyHeroImages(); // GitHub 히어로 이미지 적용
+applyHeroImages(); // 이미지가 없으면 기존 디자인을 그대로 사용
 loadSiteConfig().finally(()=>initSwipers());
 
 // Family Site에서 기관을 선택하면 해당 홈페이지를 새 창으로 엽니다.
@@ -1254,8 +1306,7 @@ if(familySite){
   if(!canvas) return;
   const ctx=canvas.getContext('2d');
 
-  let canvasSize=0,stars=[],dust=[],band=[],comets=[],rafId=0,dpr=1,frameStep=1,lastFrame=0;
-  const spriteCache=new Map();
+  let canvasSize=0,stars=[],dust=[],band=[],comets=[],rafId=0;
   let baseW=0,baseH=0;
 
   // 기준 화면 크기를 고정해 모바일 주소창 변화로 은하 위치가 흔들리지 않게 합니다.
@@ -1265,17 +1316,15 @@ if(familySite){
     canvas.style.top=Math.round(baseH/2-canvasSize/2)+'px';
   }
 
-  // 화면 긴 변 크기의 정사각형 캔버스를 한 번만 생성합니다. (가운데 정렬이라 가로·세로 회전에도 화면을 덮음)
+  // 화면 긴 변의 2배 크기로 캔버스를 한 번만 생성합니다.
   function initCanvasOnce(){
+    const dpr=window.innerWidth<=950?1:Math.min(window.devicePixelRatio||1,1.5);  // 모바일은 해상도를 낮춰 부담 감소
     const maxSide=Math.max(
       document.documentElement.clientWidth||window.innerWidth,
       window.innerHeight,
       window.screen?Math.max(window.screen.width,window.screen.height):0
     );
-    canvasSize=Math.round(maxSide);
-    // 해상도 상한: 4K 등 큰 화면에서도 캔버스 픽셀이 2560 이하가 되도록 제한 (CSS로 늘려 표시)
-    dpr=Math.max(.5,Math.min(window.devicePixelRatio||1,1.5,2560/maxSide));
-    spriteCache.clear();
+    canvasSize=Math.round(maxSide*2);
     canvas.width=Math.round(canvasSize*dpr);
     canvas.height=Math.round(canvasSize*dpr);
     canvas.style.width=canvasSize+'px';
@@ -1288,8 +1337,8 @@ if(familySite){
   function createSpace(){
     const isMobile=baseW<600;
     const baseRadius=Math.min(baseW,baseH)*.42;
-    const starCount=isMobile?55:90; // 캔버스를 1배로 줄여 화면에 보이는 별 밀도는 기존과 비슷하게 유지
-    const dustCount=isMobile?105:165;
+    const starCount=isMobile?150:340;
+    const dustCount=isMobile?70:165;
     stars=Array.from({length:starCount},()=>({
       x:Math.random()*canvasSize,y:Math.random()*canvasSize,
       size:.45+Math.random()*1.7,
@@ -1307,7 +1356,7 @@ if(familySite){
       arm:Math.floor(Math.random()*3),
       gold:Math.random()<.1
     }));
-    const bandCount=isMobile?170:280;
+    const bandCount=isMobile?110:280;
     band=Array.from({length:bandCount},()=>({
       t:Math.random(),
       off:(Math.random()+Math.random()+Math.random()-1.5)/1.5,
@@ -1329,44 +1378,26 @@ if(familySite){
     return{x,y,halfWidth};
   }
 
-  // 별 + 글로우를 한 번만 그려 두고(shadowBlur는 비용이 큼), 이후에는 이미지로 찍기만 합니다.
-  function getStarSprite(size,color,points){
-    const bucket=Math.max(1,Math.round(size*4));
-    const key=color+'|'+bucket+'|'+points;
-    let sp=spriteCache.get(key);
-    if(sp) return sp;
-    const q=bucket/4;
-    const halfPx=Math.ceil(q*1.8*dpr+q*7)+3;
-    const c=document.createElement('canvas');
-    c.width=c.height=halfPx*2;
-    const g=c.getContext('2d');
-    g.translate(halfPx,halfPx);
-    g.fillStyle=color;
-    g.shadowBlur=q*7;
-    g.shadowColor=color;
-    g.beginPath();
-    if(q<1.25){
-      g.arc(0,0,q*dpr,0,Math.PI*2);
+  function drawStar(x,y,size,alpha,color,points=4){
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.globalAlpha=alpha;
+    ctx.fillStyle=color;
+    ctx.shadowBlur=size*7;
+    ctx.shadowColor=color;
+    if(size<1.25){
+      ctx.beginPath();ctx.arc(0,0,size,0,Math.PI*2);ctx.fill();
     }else{
+      ctx.beginPath();
       for(let i=0;i<points*2;i++){
         const angle=Math.PI*i/points-Math.PI/2;
-        const radius=(i%2===0?q*1.8:q*.28)*dpr;
+        const radius=i%2===0?size*1.8:size*.28;
         const px=Math.cos(angle)*radius,py=Math.sin(angle)*radius;
-        if(i===0)g.moveTo(px,py);else g.lineTo(px,py);
+        if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
       }
-      g.closePath();
+      ctx.closePath();ctx.fill();
     }
-    g.fill();
-    sp={img:c,half:halfPx/dpr};
-    spriteCache.set(key,sp);
-    return sp;
-  }
-
-  function drawStar(x,y,size,alpha,color,points=4){
-    const sp=getStarSprite(size,color,points);
-    ctx.globalAlpha=alpha;
-    ctx.drawImage(sp.img,x-sp.half,y-sp.half,sp.half*2,sp.half*2);
-    ctx.globalAlpha=1;
+    ctx.restore();
   }
 
   function drawBand(time,viewW,viewH,offsetX,cx,cy){
@@ -1453,7 +1484,7 @@ if(familySite){
     comets.forEach(comet=>{
       const elapsed=now-comet.born;
       const progress=Math.min(1,elapsed/comet.duration);
-      comet.x+=comet.vx*frameStep;comet.y+=comet.vy*frameStep;
+      comet.x+=comet.vx;comet.y+=comet.vy;
       comet.trail.unshift({x:comet.x,y:comet.y});
       if(comet.trail.length>24)comet.trail.pop();
       const fade=Math.min(1,progress*5,(1-progress)*3.2);
@@ -1478,12 +1509,20 @@ if(familySite){
     });
   }
 
-  const FRAME_MS=1000/40; // 약 40fps
-  function render(now){
-    rafId=requestAnimationFrame(render);
-    if(now-lastFrame<FRAME_MS-1) return;
-    frameStep=Math.min(3,(now-lastFrame)/16.667||1);
-    lastFrame=now;
+  // 모바일(폭 950px 이하): 초당 30프레임으로 제한하고, 스크롤하는 동안은 잠시 멈춰 스크롤이 가볍게 느껴지게 합니다.
+  const lowPower=window.matchMedia('(max-width:950px)').matches;
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frameGap=lowPower?1000/30:0;
+  let lastFrame=0,scrolling=false,scrollTimer=0;
+  if(lowPower){
+    const scroller=document.querySelector('.scroller');
+    if(scroller) scroller.addEventListener('scroll',()=>{
+      scrolling=true;clearTimeout(scrollTimer);
+      scrollTimer=setTimeout(()=>{scrolling=false;},140);
+    },{passive:true});
+  }
+
+  function drawFrame(){
     ctx.clearRect(0,0,canvasSize,canvasSize);
     const offsetX=(canvasSize-baseW)*.5;
     const offsetY=(canvasSize-baseH)*.5;
@@ -1492,15 +1531,22 @@ if(familySite){
     drawGalaxy(time,baseW,baseH,offsetX,offsetY);
   }
 
-  // 탭이 숨겨지면 애니메이션을 멈추고, 돌아오면 다시 시작합니다.
-  document.addEventListener('visibilitychange',()=>{
-    cancelAnimationFrame(rafId);
-    if(!document.hidden){lastFrame=0;rafId=requestAnimationFrame(render);}
-  });
+  function render(now){
+    rafId=requestAnimationFrame(render);
+    if(scrolling) return;
+    now=now||performance.now();
+    if(frameGap&&now-lastFrame<frameGap-2) return;
+    lastFrame=now;
+    drawFrame();
+  }
 
   initCanvasOnce();
-  triggerInitialComet();
-  rafId=requestAnimationFrame(render);
+  if(reducedMotion){
+    drawFrame();   // 동작 줄이기 설정: 정지된 한 장면만 표시
+  }else{
+    triggerInitialComet();
+    render();
+  }
 
   // 화면 회전처럼 폭이 바뀔 때만 기준 화면을 다시 측정합니다.
   let lastW=baseW;
