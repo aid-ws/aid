@@ -8,7 +8,7 @@
 # 접속 팝업 사용 여부 (true: 표시 / false: 숨김)
 popup_enabled=true
 
-# 접속 팝업 이미지 개수
+# 접속 팝업 이미지 개수 (최대 3개, 1~3 중에서 선택)
 popup_count=1
 
 # 게시판 연결 여부 (true: 연결 / false: 연결 안 함)
@@ -50,7 +50,7 @@ notice_link_enabled=false
 # 메인 POPUP ZONE 표시 여부 (true: 표시 / false: 숨김)
 popupzone_enabled=true
 
-# POPUP ZONE 이미지 개수
+# POPUP ZONE 이미지 개수 (최대 3개, 1~3 중에서 선택)
 popupzone_count=3
 
 # 게시판 연결 여부 (true: 연결 / false: 연결 안 함)
