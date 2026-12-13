@@ -6,7 +6,7 @@
 # ----- 1. POPUP : 홈페이지 접속 공지 팝업 -----
 
 # 접속 팝업 사용 여부 (true: 표시 / false: 숨김)
-popup_enabled=true
+popup_enabled=false
 
 # 접속 팝업 이미지 개수 (최대 3개, 1~3 중에서 선택)
 popup_count=2
