@@ -1351,17 +1351,14 @@ if(noticeMore){
 // 변수 이름은 config.txt와 동일합니다. (popup_ / notice_ / popupzone_ ...)
 const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/aid-ws/aid/main/';
 const DEFAULT_SITE_CONFIG = {
-  popup_enabled: true,      popup_count: 1,      popup_link_enabled: false,
-  notice_enabled: true,     notice_count: 3,     notice_link_enabled: false,
-  popupzone_enabled: true,  popupzone_count: 3,  popupzone_link_enabled: false,
+  popup_enabled: true,      popup_count: 1,
+  notice_enabled: true,     notice_count: 3,
+  popupzone_enabled: true,  popupzone_count: 3,
   popup_image1: 'main_notice1.jpg', popup_image2: 'main_notice2.jpg', popup_image3: 'main_notice3.jpg',
   popupzone_image1: 'popupzone1.jpg', popupzone_image2: 'popupzone2.jpg', popupzone_image3: 'popupzone3.jpg'
 };
 // 개수 상한: 접속 팝업 3개, 팝업존 3개, 공지 5개
 const MAX_COUNT = { popup_count: 3, popupzone_count: 3, notice_count: 5 };
-// 게시글 상세 페이지 주소 (게시판 연결을 사용할 때만 채웁니다. 예: 'https://.../view.jsp?no=')
-const BOARD_VIEW_URL = '';
-
 function parseYesNo(value){
   const v = String(value).trim().toLowerCase();
   if(['y','yes','true','1','on'].includes(v)) return true;
@@ -1384,7 +1381,7 @@ function parseSiteConfig(text){
     }else if(typeof DEFAULT_SITE_CONFIG[key] === 'boolean'){
       const flag = parseYesNo(value);
       if(flag !== null) config[key] = flag;
-    }else if(/^(popup|popupzone)_(image|board)[1-3]$/.test(key)){
+    }else if(/^(popup|popupzone)_image[1-3]$/.test(key)){
       config[key] = value.split('/').pop(); // 이미지는 파일명만 사용
     }
   });
@@ -1457,12 +1454,7 @@ function loadFirstImage(urls){
   });
 }
 const loadConfigImage = name => name ? loadFirstImage([GITHUB_RAW_BASE + encodeURIComponent(name), encodeURIComponent(name)]) : Promise.resolve(null);
-// 게시글 번호 -> 상세 페이지 주소 (연결 안 함이면 빈 값)
-function boardHref(enabled, number){
-  return (enabled && BOARD_VIEW_URL && /^\d+$/.test(String(number||'').trim())) ? BOARD_VIEW_URL + String(number).trim() : '';
-}
-
-// ===== 메인 팝업존 이미지 (config: popupzone_image1~3, popupzone_board1~3) =====
+// ===== 메인 팝업존 이미지 (config: popupzone_image1~3) =====
 async function applyPopupImages(config){
   config = config || DEFAULT_SITE_CONFIG;
   const items = Array.from(document.querySelectorAll('.popupzone [data-popup-board-item]'));
@@ -1477,15 +1469,15 @@ async function applyPopupImages(config){
     const link = item.querySelector('[data-popup-link]');
     if(!img || !link) return; // 이미지가 없으면 기존 글자 카드 유지
     const label = (link.querySelector('.popup-main')?.textContent || 'AID 사업단 팝업').replace(/\s+/g,' ').trim();
-    const href = boardHref(config.popupzone_link_enabled, config['popupzone_board' + (index+1)]);
+    // 글자 카드를 설정 이미지로 교체. 이미지 카드는 링크 없이 이미지만 보입니다. (게시판 연결은 홈피팀 작업)
     img.alt = label;
     link.className = 'popup-image-link';
-    if(href) link.setAttribute('href', href); else link.removeAttribute('href'); // 연결 안 함이면 링크 해제
+    link.removeAttribute('href'); // 데모: 눌러도 이동하지 않음
     link.replaceChildren(img);
   });
 }
 
-// ===== 접속 팝업 (config: popup_enabled, popup_count, popup_image1~3, popup_board1~3) =====
+// ===== 접속 팝업 (config: popup_enabled, popup_count, popup_image1~3) =====
 const ENTRY_POPUP_KEY = 'aidEntryPopupHideDate';
 const todayKey = ()=>{ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); };
 function entryPopupHiddenToday(){
@@ -1529,10 +1521,8 @@ async function showEntryPopup(config){
     x.addEventListener('click', ()=>{ win.remove(); if(!row.children.length) closeAll(); }); // 개별 닫기
     bar.append(title, x);
     img.alt = '공지 팝업 ' + no;
-    const href = boardHref(config.popup_link_enabled, config['popup_board' + no]);
-    const body = document.createElement(href ? 'a' : 'div');
+    const body = document.createElement('div'); // 데모: 링크 없이 이미지만 표시 (게시판 연결은 홈피팀 작업)
     body.className = 'ep-img';
-    if(href) body.setAttribute('href', href); // 게시글 상세 페이지로 이동
     body.appendChild(img);
     win.append(bar, body);
     row.appendChild(win);
