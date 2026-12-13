@@ -36,7 +36,7 @@ popup_board3=게시글번호
 # ----- 2. NOTICE : 메인 공지사항 -----
 
 # 메인 공지사항 표시 여부 (true: 표시 / false: 숨김)
-notice_enabled=true
+notice_enabled=false
 
 # 메인 공지사항 표시 개수
 notice_count=3
