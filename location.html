@@ -846,6 +846,32 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 
 /* 푸터 */
 footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,245,.20)}
+/* 푸터 관리자 링크: 원형 버튼 테두리와 배경 제거 */
+footer .footer-admin-link{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:inline!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0 0 0 4px!important;
+  padding:4px 0!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#a9c2de!important;
+  font:700 11px/1.4 inherit!important;
+  letter-spacing:.04em!important;
+  cursor:pointer!important;
+}
+footer .footer-admin-link::before,
+footer .footer-admin-link::after{content:none!important;display:none!important}
+footer .footer-admin-link:hover,
+footer .footer-admin-link:focus,
+footer .footer-admin-link:focus-visible{border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;color:#fff!important;background:transparent!important}
 .footbrand{color:#f4f9ff!important}
 .footcopy{color:#bcd0e6!important}
 .family-site{display:flex;align-items:center;gap:12px}
@@ -1046,6 +1072,7 @@ html body .header .nav .mega-column li a:hover{color:#8bd3ff!important}
       <option value="https://www.nrf.re.kr/">한국연구재단</option>
       <option value="https://www.wsi.ac.kr/">우송정보대학</option>
     </select>
+    <button type="button" class="footer-admin-link" data-admin-open aria-label="관리자 설정">admin</button>
   </div>
 </footer>
 </div><!-- /.scroller -->
@@ -1421,5 +1448,6 @@ if(familySite){familySite.addEventListener('change',()=>{const url=familySite.va
   update();
 })();
 </script>
+<script src="admin.js"></script>
 </body>
 </html>
