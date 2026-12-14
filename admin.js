@@ -1,7 +1,7 @@
 /* =====================================================
    admin.js  ·  우송정보대학 홈페이지 설정 관리
    - 푸터의 [admin] 텍스트 버튼(data-admin-open)을 누르면 로그인 팝업 → 설정 패널
-   - config.txt를 읽고 수정한 뒤, 저장하기 또는 다운로드로 반영
+   - config.txt를 읽고 수정한 뒤, 저장하기로 반영
    - 사용법: 각 페이지 푸터에 버튼 1개 + </body> 앞에 <script src="admin.js"></script>
    - 아이디: aid / 비밀번호: aid2026  (바꾸려면 아래 PW_HASH를 새 비밀번호의 SHA-256 값으로)
    ===================================================== */
@@ -64,7 +64,7 @@ function sha256hex(str) {
 function imageRows(prefix) {
   var rows = [];
   for (var i = 1; i <= 3; i++) {
-    rows.push({ key: prefix + '_image' + i, type: 'file', label: i + '번 이미지 파일명', group: prefix, idx: i });
+    rows.push({ key: prefix + '_image' + i, type: 'file',  label: i + '번 이미지 파일명',     group: prefix, idx: i });
     rows.push({ key: prefix + '_board' + i, type: 'board', label: i + '번 연결 게시글 번호', group: prefix, idx: i });
   }
   return rows;
@@ -72,24 +72,24 @@ function imageRows(prefix) {
 
 var SECTIONS = [
   { title: '1. POPUP · 홈페이지 접속 공지 팝업', rows: [
-      { key: 'popup_enabled', type: 'bool', label: '접속 팝업 표시' },
-      { key: 'popup_count', type: 'int', label: '팝업 이미지 개수 (1~3)', min: 1, max: 3, countOf: 'popup' },
+      { key: 'popup_enabled',      type: 'bool', label: '접속 팝업 표시' },
+      { key: 'popup_count',        type: 'int',  label: '팝업 이미지 개수 (1~3)', min: 1, max: 3, countOf: 'popup' },
       { key: 'popup_link_enabled', type: 'bool', label: '게시판 연결' }
     ].concat(imageRows('popup')) },
   { title: '2. NOTICE · 메인 공지사항', rows: [
-      { key: 'notice_enabled', type: 'bool', label: '공지사항 표시' },
-      { key: 'notice_count', type: 'int', label: '표시 개수 (1~10)', min: 1, max: 10 },
+      { key: 'notice_enabled',      type: 'bool', label: '공지사항 표시' },
+      { key: 'notice_count',        type: 'int',  label: '표시 개수 (1~10)', min: 1, max: 10 },
       { key: 'notice_link_enabled', type: 'bool', label: '게시판 연결' }
     ] },
   { title: '3. POPUPZONE · 메인 홍보 배너', rows: [
-      { key: 'popupzone_enabled', type: 'bool', label: '홍보 배너 표시' },
-      { key: 'popupzone_count', type: 'int', label: '배너 이미지 개수 (1~3)', min: 1, max: 3, countOf: 'popupzone' },
+      { key: 'popupzone_enabled',      type: 'bool', label: '홍보 배너 표시' },
+      { key: 'popupzone_count',        type: 'int',  label: '배너 이미지 개수 (1~3)', min: 1, max: 3, countOf: 'popupzone' },
       { key: 'popupzone_link_enabled', type: 'bool', label: '게시판 연결' }
     ].concat(imageRows('popupzone')) },
   { title: '4. SNS 및 홍보영상 링크', rows: [
       { key: 'youtube', type: 'url', label: '유튜브 채널 주소' },
-      { key: 'shorts', type: 'url', label: '유튜브 쇼츠 주소' },
-      { key: 'insta', type: 'url', label: '인스타그램 주소' }
+      { key: 'shorts',  type: 'url', label: '유튜브 쇼츠 주소' },
+      { key: 'insta',   type: 'url', label: '인스타그램 주소' }
     ] }
 ];
 
@@ -107,12 +107,12 @@ function parseConfig(text) {
 
 function validateValue(row, raw) {
   switch (row.type) {
-    case 'bool': return (raw === 'true' || raw === 'false') ? raw : false;
+    case 'bool':  return (raw === 'true' || raw === 'false') ? raw : false;
     case 'int':
       if (!/^\d+$/.test(raw)) return false;
       var n = parseInt(raw, 10);
       return (n >= row.min && n <= row.max) ? String(n) : false;
-    case 'file': return (/^[A-Za-z0-9가-힣_\-.]{1,100}$/u.test(raw) && raw.indexOf('..') === -1) ? raw : false;
+    case 'file':  return (/^[A-Za-z0-9가-힣_\-.]{1,100}$/u.test(raw) && raw.indexOf('..') === -1) ? raw : false;
     case 'board': return /^(\d{1,10}|게시글번호)$/u.test(raw) ? raw : false;
     case 'url':
       if (!/^https?:\/\/[^\s]+$/i.test(raw) || raw.length > 300) return false;
@@ -227,10 +227,10 @@ button.admin-open:focus-visible{
 .adm-st{flex:1;min-width:0;font-size:13px;color:#66758b}
 .adm-st.ok{color:#1d7a46}.adm-st.err{color:#c0392b}.adm-st.info{color:#1f5fbf}
 .adm-dirty{flex:none;font-size:12px;font-weight:700;color:#d9822b}
-.adm-dl{flex:none;height:46px;padding:0 24px;border:0;border-radius:13px;color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#2a86ec,#1769d2);box-shadow:0 6px 18px rgba(23,105,210,.35);transition:.15s}
-.adm-dl:hover:not(:disabled){filter:brightness(1.08)}
+.adm-action{flex:none;height:46px;padding:0 24px;border:0;border-radius:13px;color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#2a86ec,#1769d2);box-shadow:0 6px 18px rgba(23,105,210,.35);transition:.15s}
+.adm-action:hover:not(:disabled){filter:brightness(1.08)}
 .adm-save{background:linear-gradient(135deg,#168568,#087653);box-shadow:0 6px 18px rgba(8,118,83,.25)}
-.adm-dl:disabled{background:#b6c6dc;box-shadow:none;cursor:not-allowed}
+.adm-action:disabled{background:#b6c6dc;box-shadow:none;cursor:not-allowed}
 #admSave{background:linear-gradient(135deg,#168568,#087653);box-shadow:0 6px 18px rgba(8,118,83,.25)}
 #admSave:hover:not(:disabled){filter:brightness(1.08)}
 
@@ -273,7 +273,7 @@ button.admin-open:focus-visible{
   .adm-body{padding:4px 16px 18px}
   .adm-bar{padding:12px 16px;flex-wrap:wrap}
   .adm-st{flex:1 0 100%}
-  .adm-dl{flex:1}
+  .adm-action{flex:1}
   .item-g{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.adm-ov *{animation:none!important;transition:none!important}}
@@ -281,10 +281,10 @@ button.admin-open:focus-visible{
 
 /* ---------- 화면 구성 ---------- */
 var NAV = [
-  { n: '접속 팝업', d: '홈페이지에 처음 접속할 때 뜨는 공지 팝업을 설정합니다.' },
+  { n: '접속 팝업',   d: '홈페이지에 처음 접속할 때 뜨는 공지 팝업을 설정합니다.' },
   { n: '메인 공지사항', d: '메인 화면의 공지사항 영역을 설정합니다.' },
-  { n: '홍보 배너', d: '메인 POPUP ZONE(홍보 배너)을 설정합니다.' },
-  { n: 'SNS 링크', d: '유튜브·쇼츠·인스타그램 주소를 설정합니다.' }
+  { n: '홍보 배너',   d: '메인 POPUP ZONE(홍보 배너)을 설정합니다.' },
+  { n: 'SNS 링크',    d: '유튜브·쇼츠·인스타그램 주소를 설정합니다.' }
 ];
 var ROWS = {};
 SECTIONS.forEach(function (s) { s.rows.forEach(function (r) { ROWS[r.key] = r; }); });
@@ -314,7 +314,7 @@ var PANEL_HTML =
       '<div class="adm-head"><div><h3 id="admTitle"></h3><p id="admDesc"></p></div><button type="button" class="adm-x2" data-adm-close aria-label="닫기">×</button></div>' +
       '<div class="adm-body" id="admBody"><div class="adm-load">설정을 불러오는 중…</div></div>' +
       '<div class="adm-bar"><span class="adm-st" id="admStatus"></span><span class="adm-dirty" id="admDirty" hidden>● 저장 전 변경사항</span>' +
-      '<button type="button" class="adm-dl" id="admDownload" disabled>config.txt 다운로드</button><button type="button" class="adm-dl" id="admSave" disabled>저장하기</button></div>' +
+      '<button type="button" class="adm-action" id="admSave" disabled>저장하기</button></div>' +
     '</section>' +
   '</div>';
 
@@ -324,64 +324,36 @@ var ui = null, dirty = false, curTab = 0;
 var configFileHandle = null;
 
 function $(s, r) { return (r || document).querySelector(s); }
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, function (c) {
-    return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
-  });
-}
-function ssGet() {
-  try { return sessionStorage.getItem('cfgAdmin') === '1'; }
-  catch (e) { return false; }
-}
-function ssSet(on) {
-  try {
-    if (on) sessionStorage.setItem('cfgAdmin', '1');
-    else sessionStorage.removeItem('cfgAdmin');
-  } catch (e) {}
-}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+function ssGet() { try { return sessionStorage.getItem('cfgAdmin') === '1'; } catch (e) { return false; } }
+function ssSet(on) { try { if (on) sessionStorage.setItem('cfgAdmin', '1'); else sessionStorage.removeItem('cfgAdmin'); } catch (e) {} }
 function lock(on) { document.documentElement.style.overflow = on ? 'hidden' : ''; }
 
 function setStatus(text, kind) {
-  var el = $('#admStatus');
-  el.className = 'adm-st ' + (kind || '');
-  el.textContent = text || '';
+  var el = $('#admStatus'); el.className = 'adm-st ' + (kind || ''); el.textContent = text || '';
 }
-function setDirty(v) {
-  dirty = v;
-  $('#admDirty').hidden = !v;
-}
+function setDirty(v) { dirty = v; $('#admDirty').hidden = !v; }
 
 /* ---------- 폼 렌더링 ---------- */
-function val(row) {
-  var v = state.vals[row.key];
-  return v === undefined ? '' : v;
-}
+function val(row) { var v = state.vals[row.key]; return v === undefined ? '' : v; }
 
 function fieldHtml(row) {
   var v = val(row), k = esc(row.key), l = esc(row.label);
-
   if (row.type === 'bool') {
     return '<div class="f"><div class="f-l">' + l + '</div><label class="sw"><input type="checkbox" data-key="' + k + '"' + (v === 'true' ? ' checked' : '') + '><i></i></label></div>';
   }
-
   if (row.type === 'int') {
-    var n = parseInt(v, 10);
-    if (isNaN(n) || n < row.min || n > row.max) n = row.min;
-
+    var n = parseInt(v, 10); if (isNaN(n) || n < row.min || n > row.max) n = row.min;
     var ctl, i;
     if (row.max - row.min <= 2) {
       ctl = '<div class="seg">';
-      for (i = row.min; i <= row.max; i++) {
-        ctl += '<button type="button" data-seg="' + i + '" class="' + (i === n ? 'on' : '') + '">' + i + '</button>';
-      }
+      for (i = row.min; i <= row.max; i++) ctl += '<button type="button" data-seg="' + i + '" class="' + (i === n ? 'on' : '') + '">' + i + '</button>';
       ctl += '</div>';
     } else {
       ctl = '<div class="step"><button type="button" data-step="-1" aria-label="줄이기">−</button><output>' + n + '</output><button type="button" data-step="1" aria-label="늘리기">+</button></div>';
     }
-
     return '<div class="f" data-int data-min="' + row.min + '" data-max="' + row.max + '"><div class="f-l">' + l + '</div>' + ctl + '<input type="hidden" data-key="' + k + '" value="' + n + '"></div>';
   }
-
   return '<div class="f f-col"><label class="f-l" for="adm_' + k + '">' + l + '</label><input class="in" id="adm_' + k + '" type="text" data-key="' + k + '" value="' + esc(v) + '" spellcheck="false"></div>';
 }
 
@@ -396,10 +368,8 @@ function itemHtml(fr, br) {
 
 function renderPanes() {
   var html = '';
-
   SECTIONS.forEach(function (sec, si) {
     html += '<div class="pane" data-pane="' + si + '"' + (si === curTab ? '' : ' hidden') + '>';
-
     sec.rows.forEach(function (row) {
       if (row.group) {
         if (row.type === 'file') {
@@ -410,24 +380,17 @@ function renderPanes() {
       }
       html += fieldHtml(row);
     });
-
     html += '</div>';
   });
-
   $('#admBody').innerHTML = html;
   applyCounts();
   $('#admSave').disabled = !state.loaded;
-  $('#admDownload').disabled = !state.loaded;
 }
 
 function applyCounts() {
   Object.keys(ROWS).forEach(function (k) {
-    var row = ROWS[k];
-    if (!row.countOf) return;
-
-    var el = $('input[data-key="' + k + '"]', ui.panel);
-    if (!el) return;
-
+    var row = ROWS[k]; if (!row.countOf) return;
+    var el = $('input[data-key="' + k + '"]', ui.panel); if (!el) return;
     var n = parseInt(el.value, 10);
     ui.panel.querySelectorAll('.item[data-group="' + row.countOf + '"]').forEach(function (it) {
       it.hidden = parseInt(it.getAttribute('data-idx'), 10) > n;
@@ -437,69 +400,42 @@ function applyCounts() {
 
 function setTab(i) {
   curTab = i;
-
-  ui.panel.querySelectorAll('.adm-nav').forEach(function (b) {
-    b.classList.toggle('on', +b.getAttribute('data-tab') === i);
-  });
-
-  ui.panel.querySelectorAll('.pane').forEach(function (p) {
-    p.hidden = +p.getAttribute('data-pane') !== i;
-  });
-
+  ui.panel.querySelectorAll('.adm-nav').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-tab') === i); });
+  ui.panel.querySelectorAll('.pane').forEach(function (p) { p.hidden = +p.getAttribute('data-pane') !== i; });
   $('#admTitle').textContent = NAV[i].n;
   $('#admDesc').textContent = NAV[i].d;
-
-  var b = $('#admBody');
-  if (b) b.scrollTop = 0;
+  var b = $('#admBody'); if (b) b.scrollTop = 0;
 }
 
 /* ---------- 불러오기 / 저장 ---------- */
 function loadText(text, label) {
   var p = parseConfig(text);
-
-  state.lines = p.lines;
-  state.vals = p.vals;
-  state.loaded = true;
-
-  renderPanes();
-  setTab(curTab);
-  setDirty(false);
+  state.lines = p.lines; state.vals = p.vals; state.loaded = true;
+  renderPanes(); setTab(curTab); setDirty(false);
   setStatus(label + ' 내용을 불러왔습니다.', 'info');
 }
 
 function loadFromServer() {
   fetch(CONFIG_FETCH_URL, { cache: 'no-store' })
-    .then(function (r) {
-      if (!r.ok) throw new Error('http ' + r.status);
-      return r.text();
-    })
-    .then(function (t) {
-      loadText(t, 'config.txt');
-    })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+    .then(function (t) { loadText(t, 'config.txt'); })
     .catch(function (err) {
-      state.loaded = false;
-      renderPanes();
-      setTab(curTab);
-
+      state.loaded = false; renderPanes(); setTab(curTab);
       var reason = (location.protocol === 'file:')
         ? '로컬 파일(file://)로 열면 브라우저 보안 정책상 config.txt 자동 읽기가 차단됩니다. 로컬 서버(Live Server)로 실행하거나 파일 열기를 이용해 주세요.'
         : 'config.txt 자동 읽기에 실패했습니다. 경로·파일명·웹서버 접근 권한을 확인하거나 왼쪽 [다른 config.txt 열기]를 이용해 주세요.';
-
       setStatus(reason + (err && err.message ? ' (' + err.message + ')' : ''), 'err');
     });
 }
 
 function collectConfigText() {
   var nv = {}, bad = [], first = null;
-
   SECTIONS.forEach(function (sec, si) {
     sec.rows.forEach(function (row) {
       var el = $('[data-key="' + row.key + '"]', ui.panel);
       var raw = row.type === 'bool' ? (el.checked ? 'true' : 'false') : el.value.trim();
       var v = validateValue(row, raw);
-
       el.classList.remove('bad');
-
       if (v === false) {
         bad.push(NAV[si].n + ' · ' + row.label);
         el.classList.add('bad');
@@ -515,7 +451,6 @@ function collectConfigText() {
     setStatus('값을 확인해 주세요: ' + bad.join(', '), 'err');
     return null;
   }
-
   return buildConfig(state.lines, nv);
 }
 
@@ -528,14 +463,10 @@ async function saveToFile() {
     // 이전에 파일을 직접 열었다면 같은 파일에 저장
     if (configFileHandle) {
       var permission = await configFileHandle.queryPermission({ mode: 'readwrite' });
-
       if (permission !== 'granted') {
         permission = await configFileHandle.requestPermission({ mode: 'readwrite' });
       }
-
-      if (permission !== 'granted') {
-        throw new Error('파일 쓰기 권한이 허용되지 않았습니다.');
-      }
+      if (permission !== 'granted') throw new Error('파일 쓰기 권한이 허용되지 않았습니다.');
     } else if (window.showSaveFilePicker) {
       // 자동 불러오기한 경우 저장할 위치와 파일명을 직접 선택
       configFileHandle = await window.showSaveFilePicker({
@@ -543,183 +474,83 @@ async function saveToFile() {
         types: [{ description: '텍스트 파일', accept: { 'text/plain': ['.txt'] } }]
       });
     } else {
-      throw new Error('이 브라우저는 직접 저장을 지원하지 않습니다. 다운로드 버튼을 이용해 주세요.');
+      throw new Error('이 브라우저는 파일 직접 저장을 지원하지 않습니다.');
     }
 
     var writable = await configFileHandle.createWritable();
-
-    await writable.write(new Blob([content], {
-      type: 'text/plain;charset=utf-8'
-    }));
-
+    await writable.write(new Blob([content], { type: 'text/plain;charset=utf-8' }));
     await writable.close();
-
     setDirty(false);
     setStatus('config.txt 파일에 저장했습니다.', 'ok');
-
   } catch (err) {
     if (err && err.name === 'AbortError') {
       setStatus('저장을 취소했습니다.', 'info');
       return;
     }
-
-    setStatus((err && err.message) || '파일 저장에 실패했습니다. 다운로드를 이용해 주세요.', 'err');
+    setStatus((err && err.message) || '파일 저장에 실패했습니다.', 'err');
   }
 }
 
-// 기존 다운로드 기능은 별도 버튼으로 유지
-function downloadConfig() {
-  var content = collectConfigText();
-  if (content === null) return;
-
-  var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-  var a = document.createElement('a');
-
-  a.href = URL.createObjectURL(blob);
-  a.download = 'config.txt';
-
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(function () {
-    URL.revokeObjectURL(a.href);
-  }, 1000);
-
-  setDirty(false);
-  setStatus('config.txt를 다운로드했습니다. GitHub에 반영하려면 저장소의 기존 파일과 교체해 주세요.', 'ok');
-}
 
 /* ---------- 열기 / 닫기 ---------- */
 function openLogin() {
-  ui.login.classList.add('open');
-  lock(true);
-
-  $('#admErr').textContent = '';
-  $('#admPw').value = '';
-
-  setTimeout(function () {
-    $('#admUid').focus();
-  }, 30);
+  ui.login.classList.add('open'); lock(true);
+  $('#admErr').textContent = ''; $('#admPw').value = '';
+  setTimeout(function () { $('#admUid').focus(); }, 30);
 }
-
 function openPanel() {
   ui.login.classList.remove('open');
-  ui.panel.classList.add('open');
-  lock(true);
-
+  ui.panel.classList.add('open'); lock(true);
   setTab(curTab);
-
   if (!dirty) loadFromServer();
 }
-
 function closeAll(force) {
   if (!force && ui.panel.classList.contains('open') && dirty &&
-      !confirm('다운로드하지 않은 변경사항이 있습니다.\n그래도 닫을까요?')) return;
-
-  ui.login.classList.remove('open');
-  ui.panel.classList.remove('open');
-  lock(false);
+      !confirm('저장하지 않은 변경사항이 있습니다.\n그래도 닫을까요?')) return;
+  ui.login.classList.remove('open'); ui.panel.classList.remove('open'); lock(false);
   setDirty(false);
 }
 
 function wire() {
   var form = $('#admLoginForm');
-
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-
-    if ($('#admUid').value.trim() === ADMIN_ID &&
-        sha256hex($('#admPw').value) === PW_HASH) {
-      ssSet(true);
-      openPanel();
+    if ($('#admUid').value.trim() === ADMIN_ID && sha256hex($('#admPw').value) === PW_HASH) {
+      ssSet(true); openPanel();
     } else {
       $('#admErr').textContent = '아이디 또는 비밀번호가 올바르지 않습니다.';
-      $('#admPw').value = '';
-      $('#admPw').focus();
-
-      form.classList.remove('shake');
-      void form.offsetWidth;
-      form.classList.add('shake');
+      $('#admPw').value = ''; $('#admPw').focus();
+      form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
     }
   });
 
-  ui.login.addEventListener('mousedown', function (e) {
-    if (e.target === ui.login) closeAll(true);
-  });
-
-  ui.panel.addEventListener('mousedown', function (e) {
-    if (e.target === ui.panel) closeAll(false);
-  });
-
+  ui.login.addEventListener('mousedown', function (e) { if (e.target === ui.login) closeAll(true); });
+  ui.panel.addEventListener('mousedown', function (e) { if (e.target === ui.panel) closeAll(false); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' &&
-        (ui.login.classList.contains('open') || ui.panel.classList.contains('open'))) {
-      closeAll(false);
-    }
+    if (e.key === 'Escape' && (ui.login.classList.contains('open') || ui.panel.classList.contains('open'))) closeAll(false);
   });
-
   ui.root.addEventListener('click', function (e) {
     var t = e.target;
-
-    if (t.closest('[data-adm-close]')) {
-      closeAll(false);
-      return;
-    }
-
-    var nav = t.closest('.adm-nav');
-    if (nav) {
-      setTab(+nav.getAttribute('data-tab'));
-      return;
-    }
-
+    if (t.closest('[data-adm-close]')) { closeAll(false); return; }
+    var nav = t.closest('.adm-nav'); if (nav) { setTab(+nav.getAttribute('data-tab')); return; }
     var wrap = t.closest('.f[data-int]');
-
     if (wrap && (t.closest('[data-seg]') || t.closest('[data-step]'))) {
-      var hid = $('input[data-key]', wrap);
-      var min = +wrap.getAttribute('data-min');
-      var max = +wrap.getAttribute('data-max');
-      var n = +hid.value;
-
-      var sb = t.closest('[data-seg]');
-      var pb = t.closest('[data-step]');
-
-      if (sb) {
-        n = +sb.getAttribute('data-seg');
-      } else {
-        n = Math.max(min, Math.min(max, n + +pb.getAttribute('data-step')));
-      }
-
+      var hid = $('input[data-key]', wrap), min = +wrap.getAttribute('data-min'), max = +wrap.getAttribute('data-max'), n = +hid.value;
+      var sb = t.closest('[data-seg]'), pb = t.closest('[data-step]');
+      if (sb) n = +sb.getAttribute('data-seg'); else n = Math.max(min, Math.min(max, n + +pb.getAttribute('data-step')));
       hid.value = n;
-
-      wrap.querySelectorAll('[data-seg]').forEach(function (b) {
-        b.classList.toggle('on', +b.getAttribute('data-seg') === n);
-      });
-
-      var out = $('output', wrap);
-      if (out) out.textContent = n;
-
-      applyCounts();
-      setDirty(true);
+      wrap.querySelectorAll('[data-seg]').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-seg') === n); });
+      var out = $('output', wrap); if (out) out.textContent = n;
+      applyCounts(); setDirty(true);
     }
   });
-
   ui.panel.addEventListener('input', function (e) {
-    if (e.target.matches('[data-key]')) {
-      e.target.classList.remove('bad');
-      setDirty(true);
-    }
+    if (e.target.matches('[data-key]')) { e.target.classList.remove('bad'); setDirty(true); }
   });
-
   ui.panel.addEventListener('change', function (e) {
-    if (e.target.matches('input[type=checkbox][data-key]')) {
-      setDirty(true);
-    }
+    if (e.target.matches('input[type=checkbox][data-key]')) setDirty(true);
   });
-
   $('#admSave').addEventListener('click', saveToFile);
-  $('#admDownload').addEventListener('click', downloadConfig);
-
   $('#admOpenConfig').addEventListener('click', async function () {
     // 지원 브라우저에서는 파일 핸들을 확보해 저장 버튼으로 같은 파일을 갱신
     if (window.showOpenFilePicker) {
@@ -728,88 +559,45 @@ function wire() {
           multiple: false,
           types: [{ description: '텍스트 파일', accept: { 'text/plain': ['.txt'] } }]
         });
-
         if (!handles || !handles[0]) return;
-
         configFileHandle = handles[0];
-
         var pickedFile = await configFileHandle.getFile();
         loadText(await pickedFile.text(), pickedFile.name);
         return;
-
       } catch (err) {
         if (err && err.name === 'AbortError') return;
-
         setStatus((err && err.message) || '파일을 열지 못했습니다.', 'err');
         return;
       }
     }
-
     // 미지원 브라우저에서는 기존 파일 선택 방식 사용
     $('#admFile').click();
   });
-
-  $('#admLogout').addEventListener('click', function () {
-    ssSet(false);
-    closeAll(false);
-  });
-
+  $('#admLogout').addEventListener('click', function () { ssSet(false); closeAll(false); });
   $('#admFile').addEventListener('change', function (e) {
-    var f = e.target.files[0];
-    if (!f) return;
-
+    var f = e.target.files[0]; if (!f) return;
     configFileHandle = null;
-
     var r = new FileReader();
-
-    r.onload = function () {
-      loadText(String(r.result), f.name);
-    };
-
+    r.onload = function () { loadText(String(r.result), f.name); };
     r.readAsText(f, 'UTF-8');
     e.target.value = '';
   });
 }
 
 function init() {
-  var st = document.createElement('style');
-  st.textContent = CSS;
-  document.head.appendChild(st);
-
+  var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   var root = document.createElement('div');
-
-  root.innerHTML =
-    '<div class="adm-ov" id="admLogin">' + LOGIN_HTML + '</div>' +
-    '<div class="adm-ov" id="admPanel">' + PANEL_HTML + '</div>';
-
+  root.innerHTML = '<div class="adm-ov" id="admLogin">' + LOGIN_HTML + '</div><div class="adm-ov" id="admPanel">' + PANEL_HTML + '</div>';
   document.body.appendChild(root);
-
-  ui = {
-    root: root,
-    login: $('#admLogin'),
-    panel: $('#admPanel')
-  };
-
+  ui = { root: root, login: $('#admLogin'), panel: $('#admPanel') };
   wire();
 
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-admin-open]');
-    if (!b) return;
-
+    var b = e.target.closest('[data-admin-open]'); if (!b) return;
     e.preventDefault();
-
-    if (ssGet()) {
-      openPanel();
-    } else {
-      openLogin();
-    }
+    if (ssGet()) openPanel(); else openLogin();
   });
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
-}
-
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
