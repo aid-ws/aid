@@ -905,6 +905,18 @@ html body .header .nav .mega-column li a:hover{color:#8bd3ff!important}
 }
 @media(max-width:600px){html body .header .brand small{font-size:10px;line-height:14px}}
 </style>
+<style id="aid-menu-subgroup">
+/* 알림마당 > 공지사항 하위 그룹 (기존 메뉴 스타일 상속, 들여쓰기만 추가) */
+.mega-column .sub-label{font-weight:500}
+.mega-column ul.sub-list{list-style:none;margin:8px 0 0;padding:0 0 0 10px;display:grid;justify-items:center;gap:8px;min-height:0;overflow:visible}
+.mega-column ul.sub-list li a{font-size:13px;opacity:.82}
+.mega-column ul.sub-list li a:hover,.mega-column ul.sub-list li a:focus{opacity:1}
+@media(max-width:950px){
+  .mega-column ul.sub-list{justify-items:stretch;margin:0;padding:0 0 4px 14px!important;gap:0;opacity:1!important;overflow:visible}
+  .mega-column ul.sub-list li a{font-size:13px;opacity:.9}
+  .mega-column li.has-sub>.sub-label{display:block}
+}
+</style>
 </head>
 <body>
 <canvas id="galaxyCanvas" aria-hidden="true"></canvas>
@@ -932,19 +944,25 @@ html body .header .nav .mega-column li a:hover{color:#8bd3ff!important}
           </ul>
         </section>
         <section class="mega-column">
-          <h3><a href="index.html#notice">공지사항</a></h3>
+          <h3><a href="#notice">알림마당</a></h3>
           <ul>
-            <li><a href="https://www.wsi.ac.kr/board/index.jsp?code=square1201" target="_blank" rel="noopener">AID 공지사항</a></li>
-            <li><a href="https://www.wsi.ac.kr/board/index.jsp?code=square0101" target="_blank" rel="noopener">우송정보대학 공지사항</a></li>
+            <li class="has-sub">
+              <a class="sub-label" href="#notice">공지사항</a>
+              <ul class="sub-list">
+                <li><a href="https://www.wsi.ac.kr/board/index.jsp?code=square1201" target="_blank" rel="noopener">AID 공지사항</a></li>
+                <li><a href="https://www.wsi.ac.kr/board/index.jsp?code=square0101" target="_blank" rel="noopener">우송정보대학 공지사항</a></li>
+              </ul>
+            </li>
+            <li><a href="https://www.wsi.ac.kr/board/index.jsp?code=square1201" target="_blank" rel="noopener">자료실</a></li>
           </ul>
         </section>
         <section class="mega-column">
-          <h3><a href="index.html#notice">자료&홍보실</a></h3>
+          <h3><a href="promo.html">홍보실</a></h3>
           <ul>
-            <li><a href="https://www.wsi.ac.kr/board/index.jsp?code=square1201" target="_blank" rel="noopener">자료실</a></li>
             <li><a href="promo.html">홍보</a></li>
           </ul>
         </section>
+
       </div>
     </div>
   </nav>

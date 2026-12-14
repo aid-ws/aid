@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>설정 관리</title>
+<style>
+  :root { --bg:#f4f6f8; --card:#fff; --text:#1d2733; --muted:#6b7785; --line:#dde3ea; --accent:#1f5fbf; --ok:#1d7a46; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 16px 90px; }
+  header.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  h1 { font-size:20px; margin:0; }
+  .linkbtn { background:none; border:0; color:var(--muted); font-size:14px; cursor:pointer; text-decoration:underline; padding:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+  .card h2 { font-size:15px; margin:0 0 12px; color:var(--accent); }
+  .row { display:flex; align-items:center; gap:12px; padding:7px 0; border-top:1px solid #eef1f4; }
+  .row.first { border-top:0; }
+  .row label.lbl { flex:0 0 200px; font-size:14px; }
+  .row input[type=text], .row select { flex:1; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font-size:14px; min-width:0; }
+  .row input[type=checkbox] { width:18px; height:18px; }
+  .row.hidden { display:none; }
+  .msg { padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14px; }
+  .msg.ok { background:#e6f4ec; color:var(--ok); }
+  .msg.err { background:#fdeceb; color:var(--bad); }
+  .msg.info { background:#eaf1fb; color:var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:11px 22px; font-size:15px; cursor:pointer; }
+  button.primary:disabled { background:#9db6dc; cursor:not-allowed; }
+  .save { position:sticky; bottom:0; background:linear-gradient(transparent, var(--bg) 30%); padding:20px 0 8px; display:flex; gap:12px; align-items:center; }
+  .save .hint { font-size:13px; color:var(--muted); }
+  .login { max-width:340px; margin:12vh auto 0; }
+  .login input { width:100%; padding:10px; margin:6px 0 14px; border:1px solid var(--line); border-radius:6px; font-size:15px; }
+  .login button { width:100%; }
+  .filebox { display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:14px; }
+  [hidden] { display:none !important; }
+  @media (max-width:560px) { .row { flex-wrap:wrap; } .row label.lbl { flex:1 0 100%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 로그인 -->
+  <div id="loginView" class="card login">
+    <h1 style="margin-bottom:14px">설정 관리 로그인</h1>
+    <div id="loginErr" class="msg err" hidden></div>
+    <form id="loginForm" autocomplete="off">
+      <label>아이디<input type="text" id="uid" required autofocus></label>
+      <label>비밀번호<input type="password" id="upw" required></label>
+      <button class="primary" type="submit">로그인</button>
+    </form>
+  </div>
+
+  <!-- 관리 화면 -->
+  <div id="mainView" hidden>
+    <header class="top">
+      <h1>홈페이지 설정 관리</h1>
+      <button class="linkbtn" id="logoutBtn" type="button">로그아웃</button>
+    </header>
+
+    <div id="status" class="msg info" hidden></div>
+
+    <div class="card">
+      <div class="filebox">
+        <span>다른 config.txt를 수정하려면 파일을 선택하세요:</span>
+        <input type="file" id="filePick" accept=".txt,text/plain">
+      </div>
+    </div>
+
+    <form id="cfgForm"></form>
+
+    <div class="save">
+      <button class="primary" id="saveBtn" type="button" disabled>수정한 config.txt 다운로드</button>
+      <span class="hint">다운로드한 파일을 서버(또는 GitHub)의 config.txt와 교체하세요.</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ===== 로그인 정보 (샘플용: id=aid / 비번=aid2026) =====
+   주의: 일반 HTML이라 이 정보가 페이지 소스에 그대로 보입니다.
+   실제 운영에서는 서버 쪽(PHP 등) 인증이나 접근 제한을 쓰세요.
+   비밀번호를 바꾸려면 새 비밀번호의 SHA-256 값을 아래 PW_HASH에 넣으세요. */
+var ADMIN_ID = 'aid';
+var PW_HASH  = '9b96839d419f03add8ff56ef20c2f8dfa0d8a44f014a957713817de1f1ae2c70';
+
+/* ===== CORE-START ===== */
+function sha256hex(str) {
+  var K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var bytes = Array.prototype.slice.call(new TextEncoder().encode(str));
+  var bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  var hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+             (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  for (var off = 0; off < bytes.length; off += 64) {
+    var w = new Array(64);
+    for (var i = 0; i < 16; i++) {
+      w[i] = (bytes[off+i*4] << 24) | (bytes[off+i*4+1] << 16) | (bytes[off+i*4+2] << 8) | bytes[off+i*4+3];
+    }
+    for (i = 16; i < 64; i++) {
+      var s0 = rotr(w[i-15], 7) ^ rotr(w[i-15], 18) ^ (w[i-15] >>> 3);
+      var s1 = rotr(w[i-2], 17) ^ rotr(w[i-2], 19) ^ (w[i-2] >>> 10);
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
+    }
+    var a=H[0], b=H[1], c=H[2], d=H[3], e=H[4], f=H[5], g=H[6], h=H[7];
+    for (i = 0; i < 64; i++) {
+      var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      var ch = (e & f) ^ (~e & g);
+      var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+      var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      var maj = (a & b) ^ (a & c) ^ (b & c);
+      var t2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+  }
+  return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+}
+
+function imageRows(prefix) {
+  var rows = [];
+  for (var i = 1; i <= 3; i++) {
+    rows.push({ key: prefix + '_image' + i, type: 'file',  label: i + '번 이미지 파일명',     group: prefix, idx: i });
+    rows.push({ key: prefix + '_board' + i, type: 'board', label: i + '번 연결 게시글 번호', group: prefix, idx: i });
+  }
+  return rows;
+}
+
+var SECTIONS = [
+  { title: '1. POPUP · 홈페이지 접속 공지 팝업', rows: [
+      { key: 'popup_enabled',      type: 'bool', label: '접속 팝업 표시' },
+      { key: 'popup_count',        type: 'int',  label: '팝업 이미지 개수 (1~3)', min: 1, max: 3, countOf: 'popup' },
+      { key: 'popup_link_enabled', type: 'bool', label: '게시판 연결' }
+    ].concat(imageRows('popup')) },
+  { title: '2. NOTICE · 메인 공지사항', rows: [
+      { key: 'notice_enabled',      type: 'bool', label: '공지사항 표시' },
+      { key: 'notice_count',        type: 'int',  label: '표시 개수 (1~10)', min: 1, max: 10 },
+      { key: 'notice_link_enabled', type: 'bool', label: '게시판 연결' }
+    ] },
+  { title: '3. POPUPZONE · 메인 홍보 배너', rows: [
+      { key: 'popupzone_enabled',      type: 'bool', label: '홍보 배너 표시' },
+      { key: 'popupzone_count',        type: 'int',  label: '배너 이미지 개수 (1~3)', min: 1, max: 3, countOf: 'popupzone' },
+      { key: 'popupzone_link_enabled', type: 'bool', label: '게시판 연결' }
+    ].concat(imageRows('popupzone')) },
+  { title: '4. SNS 및 홍보영상 링크', rows: [
+      { key: 'youtube', type: 'url', label: '유튜브 채널 주소' },
+      { key: 'shorts',  type: 'url', label: '유튜브 쇼츠 주소' },
+      { key: 'insta',   type: 'url', label: '인스타그램 주소' }
+    ] }
+];
+
+function parseConfig(text) {
+  var lines = text.replace(/\r\n/g, '\n').split('\n');
+  if (lines.length && lines[lines.length - 1] === '') lines.pop();
+  var vals = {};
+  lines.forEach(function (l) {
+    if (/^\s*#/.test(l)) return;
+    var m = l.match(/^\s*([A-Za-z0-9_]+)\s*=(.*)$/);
+    if (m) vals[m[1]] = m[2].trim();
+  });
+  return { lines: lines, vals: vals };
+}
+
+function validateValue(row, raw) {
+  switch (row.type) {
+    case 'bool':  return (raw === 'true' || raw === 'false') ? raw : false;
+    case 'int':
+      if (!/^\d+$/.test(raw)) return false;
+      var n = parseInt(raw, 10);
+      return (n >= row.min && n <= row.max) ? String(n) : false;
+    case 'file':  return (/^[A-Za-z0-9가-힣_\-.]{1,100}$/u.test(raw) && raw.indexOf('..') === -1) ? raw : false;
+    case 'board': return /^(\d{1,10}|게시글번호)$/u.test(raw) ? raw : false;
+    case 'url':
+      if (!/^https?:\/\/[^\s]+$/i.test(raw) || raw.length > 300) return false;
+      try { new URL(raw); return raw; } catch (e) { return false; }
+  }
+  return false;
+}
+
+function buildConfig(lines, newVals) {
+  var pending = Object.assign({}, newVals), out = [];
+  lines.forEach(function (l) {
+    var m = l.match(/^\s*([A-Za-z0-9_]+)\s*=/);
+    if (m && !/^\s*#/.test(l) && Object.prototype.hasOwnProperty.call(pending, m[1])) {
+      out.push(m[1] + '=' + pending[m[1]]);
+      delete pending[m[1]];
+    } else {
+      out.push(l);
+    }
+  });
+  Object.keys(pending).forEach(function (k) { out.push(k + '=' + pending[k]); });
+  return out.join('\n') + '\n';
+}
+/* ===== CORE-END ===== */
+
+/* ---------- 화면 ---------- */
+var state = { lines: [], vals: {}, loaded: false };
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+
+function showStatus(text, kind) {
+  var el = $('status');
+  el.className = 'msg ' + (kind || 'info');
+  el.textContent = text;
+  el.hidden = !text;
+}
+
+function render() {
+  var html = '';
+  SECTIONS.forEach(function (sec) {
+    html += '<div class="card"><h2>' + esc(sec.title) + '</h2>';
+    sec.rows.forEach(function (row, idx) {
+      var v = state.vals[row.key] || '';
+      var attrs = row.group ? ' data-group="' + row.group + '" data-idx="' + row.idx + '"' : '';
+      html += '<div class="row' + (idx === 0 ? ' first' : '') + '"' + attrs + '>';
+      html += '<label class="lbl" for="f_' + row.key + '">' + esc(row.label) + '</label>';
+      if (row.type === 'bool') {
+        html += '<input type="checkbox" id="f_' + row.key + '" data-key="' + row.key + '"' + (v === 'true' ? ' checked' : '') + '>';
+      } else if (row.type === 'int') {
+        html += '<select id="f_' + row.key + '" data-key="' + row.key + '"' + (row.countOf ? ' data-count-of="' + row.countOf + '"' : '') + '>';
+        for (var n = row.min; n <= row.max; n++) {
+          html += '<option value="' + n + '"' + (String(n) === v ? ' selected' : '') + '>' + n + '</option>';
+        }
+        html += '</select>';
+      } else {
+        html += '<input type="text" id="f_' + row.key + '" data-key="' + row.key + '" value="' + esc(v) + '">';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+  $('cfgForm').innerHTML = html;
+
+  document.querySelectorAll('select[data-count-of]').forEach(function (sel) {
+    function apply() {
+      var g = sel.getAttribute('data-count-of'), n = parseInt(sel.value, 10);
+      document.querySelectorAll('.row[data-group="' + g + '"]').forEach(function (r) {
+        r.classList.toggle('hidden', parseInt(r.getAttribute('data-idx'), 10) > n);
+      });
+    }
+    sel.addEventListener('change', apply);
+    apply();
+  });
+  $('saveBtn').disabled = !state.loaded;
+}
+
+function loadText(text, sourceLabel) {
+  var p = parseConfig(text);
+  state.lines = p.lines; state.vals = p.vals; state.loaded = true;
+  render();
+  showStatus(sourceLabel + ' 내용을 불러왔습니다. 수정 후 아래 버튼으로 다운로드하세요.', 'info');
+}
+
+function loadFromServer() {
+  fetch('config.txt', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+    .then(function (t) { loadText(t, '같은 폴더의 config.txt'); })
+    .catch(function () {
+      state.loaded = false; render();
+      showStatus('config.txt를 자동으로 불러오지 못했습니다. (파일을 직접 열었거나 같은 폴더에 없을 때 생깁니다.) 위에서 config.txt 파일을 선택해 주세요.', 'err');
+    });
+}
+
+function save() {
+  var newVals = {}, bad = [];
+  SECTIONS.forEach(function (sec) {
+    sec.rows.forEach(function (row) {
+      var el = $('f_' + row.key);
+      var raw = row.type === 'bool' ? (el.checked ? 'true' : 'false') : el.value.trim();
+      var v = validateValue(row, raw);
+      if (v === false) bad.push(row.label + ' (' + row.key + ')'); else newVals[row.key] = v;
+    });
+  });
+  if (bad.length) { showStatus('값을 확인해 주세요: ' + bad.join(', '), 'err'); return; }
+
+  var text = buildConfig(state.lines, newVals);
+  var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'config.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  showStatus('config.txt를 다운로드했습니다. 서버(또는 GitHub)의 기존 파일과 교체해 주세요.', 'ok');
+}
+
+function enter() {
+  sessionStorage.setItem('cfgAdmin', '1');
+  $('loginView').hidden = true;
+  $('mainView').hidden = false;
+  loadFromServer();
+}
+
+$('loginForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var ok = $('uid').value === ADMIN_ID && sha256hex($('upw').value) === PW_HASH;
+  if (ok) { $('loginErr').hidden = true; enter(); }
+  else { $('loginErr').textContent = '아이디 또는 비밀번호가 올바르지 않습니다.'; $('loginErr').hidden = false; }
+});
+$('logoutBtn').addEventListener('click', function () { sessionStorage.removeItem('cfgAdmin'); location.reload(); });
+$('saveBtn').addEventListener('click', save);
+$('filePick').addEventListener('change', function (e) {
+  var f = e.target.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function () { loadText(String(r.result), f.name); };
+  r.readAsText(f, 'UTF-8');
+});
+
+try { if (sessionStorage.getItem('cfgAdmin') === '1') enter(); } catch (e) {}
+</script>
+</body>
+</html>
