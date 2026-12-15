@@ -1,8 +1,10 @@
 # ==========================================
-# 홈페이지 메인 설정
+# 홈페이지 설정
 # ==========================================
 
-
+# ------------------------------------------
+# [1] 로딩 후, 팝업
+# ------------------------------------------
 # ----- 1. POPUP : 홈페이지 접속 공지 팝업 -----
 
 # 접속 팝업 사용 여부 (true: 표시 / false: 숨김)
@@ -11,9 +13,11 @@ popup_enabled=true
 # 접속 팝업 이미지 개수 (최대 3개, 1~3 중에서 선택)
 popup_count=2
 
+# ------------------------------------------
 # 게시판 연결 여부 (true: 연결 / false: 연결 안 함)
+# 홈페이지팀 작업 필요한 부분
 popup_link_enabled=false
-
+# ------------------------------------------
 # 팝업 1번 이미지 파일명
 popup_image1=main_notice1.jpg
 
@@ -32,30 +36,39 @@ popup_image3=main_notice3.jpg
 # 팝업 3번 연결 게시글 번호
 popup_board3=게시글번호
 
+# ------------------------------------------
+# [2] index 파일
+#
+# [2-1] index 파일 히어로 섹션 아래 부분1
+# ------------------------------------------
 
-# ----- 2. NOTICE : 메인 공지사항 -----
+# ----- 2-1. NOTICE : 메인 공지사항 -----
 
 # 메인 공지사항 표시 여부 (true: 표시 / false: 숨김)
-notice_enabled=false
+notice_enabled=true
 
 # 메인 공지사항 표시 개수
-notice_count=3
+notice_count=4
 
 # 게시판 연결 여부 (true: 연결 / false: 연결 안 함)
+# 홈페이지팀 작업 필요한 부분
 notice_link_enabled=false
 
-
-# ----- 3. POPUPZONE : 메인 홍보 배너 -----
+# ------------------------------------------
+# [2-2] index 파일 히어로 섹션 아래 부분2
+# ------------------------------------------
+# ----- 2-2. POPUPZONE : 메인 홍보 배너 -----
 
 # 메인 POPUP ZONE 표시 여부 (true: 표시 / false: 숨김)
-popupzone_enabled=false
+popupzone_enabled=true
 
 # POPUP ZONE 이미지 개수 (최대 3개, 1~3 중에서 선택)
 popupzone_count=3
 
 # 게시판 연결 여부 (true: 연결 / false: 연결 안 함)
+# 홈페이지팀 작업 필요한 부분
 popupzone_link_enabled=false
-
+ 
 # 배너 1번 이미지 파일명
 popupzone_image1=popupzone1.jpg
 
@@ -74,8 +87,10 @@ popupzone_image3=popupzone3.jpg
 # 배너 3번 연결 게시글 번호
 popupzone_board3=게시글번호
 
-
-# ----- 4. SNS 및 홍보영상 링크 -----
+# ------------------------------------------
+# [3] promo(홍보) 파일
+# ------------------------------------------
+# ----- 3. SNS 및 홍보영상 링크 -----
 
 # 유튜브 채널 주소
 youtube=https://www.youtube.com/channel/UCCUE06lHzDNazJgnBPxB2BA
