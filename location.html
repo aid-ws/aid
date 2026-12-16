@@ -781,11 +781,10 @@ footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-con
   --btn-purple-line:rgba(190,170,255,.55);
 }
 
-/* 문서 대신 안쪽 영역이 스크롤 → 모바일 주소창이 접히지 않아 은하수가 흔들리지 않음 */
+/* 화면 배경은 고정 이미지로 표시하고, 본문만 내부에서 스크롤 */
 html,body{height:100%;overflow:hidden;background:#060d1d!important;color:#f4f9ff!important}
 body{padding:0!important;position:relative;isolation:isolate}
-body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 78% 48%,rgba(35,80,175,.16),transparent 46%),linear-gradient(135deg,#080f27 0%,#101a3b 48%,#08172d 100%)}
-#galaxyCanvas{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:8;pointer-events:none;opacity:.72;will-change:transform}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:#080f27 url("images/aid-galaxy-bg.webp") center center / cover no-repeat}
 .scroller{position:fixed;inset:0;z-index:1;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:smooth;background:transparent;display:flex;flex-direction:column;padding-top:78px}
 .scroller>main{flex:1 0 auto;background:transparent}
 .scroller>footer{flex:0 0 auto}
@@ -903,8 +902,6 @@ h1,h2,h3,.tl{overflow-wrap:anywhere;word-break:keep-all;min-width:0;max-width:10
 @media(max-width:600px){
   .about-hero h1{font-size:clamp(24px,6.6vw,34px)}
 }
-/* 은하수 배경은 맨 아래 층 */
-#galaxyCanvas{z-index:0!important}
 .footlogo{display:block;height:34px;width:auto;max-width:220px;object-fit:contain}
 @media(max-width:600px){.footlogo{height:30px}}
 </style>
@@ -943,9 +940,15 @@ html body .header .nav .mega-column li a:hover{color:#8bd3ff!important}
   .mega-column li.has-sub>.sub-label{display:block}
 }
 </style>
+
+<style id="aid-location-fixed-bg-scrollbar-fix">
+.header{right:var(--aid-scrollbar-width,0px)!important;width:auto!important}
+@media (min-width:951px){
+  .header .mega-menu{width:calc(100vw - var(--aid-scrollbar-width,0px))!important}
+}
+</style>
 </head>
 <body>
-<canvas id="galaxyCanvas" aria-hidden="true"></canvas>
 <!-- 공통 헤더: 기존 AID 홈페이지의 브랜드와 반응형 메뉴 디자인을 유지합니다. -->
 <header class="header">
   <a class="brand" href="index.html" aria-label="홈으로">
@@ -1138,266 +1141,19 @@ html body .header .nav .mega-column li a:hover{color:#8bd3ff!important}
 const familySite=document.getElementById('familySite');
 if(familySite){familySite.addEventListener('change',()=>{const url=familySite.value;if(url)window.open(url,'_blank','noopener,noreferrer');familySite.selectedIndex=0;});}
 </script>
-<script>
-// ===== Galaxy background: fixed 2X canvas + stable inner scrolling =====
-(()=>{
-  const canvas=document.getElementById('galaxyCanvas');
-  if(!canvas) return;
-  const ctx=canvas.getContext('2d');
-
-  let canvasSize=0,stars=[],dust=[],band=[],comets=[],rafId=0;
-  let baseW=0,baseH=0;
-
-  // 기준 화면 크기를 고정해 모바일 주소창 변화로 은하 위치가 흔들리지 않게 합니다.
-  function measureView(){
-    baseW=document.documentElement.clientWidth||window.innerWidth;
-    baseH=window.innerHeight;
-    canvas.style.top=Math.round(baseH/2-canvasSize/2)+'px';
+<script id="aid-header-scrollbar-alignment">
+(function(){
+  const scroller=document.querySelector('.scroller');
+  const header=document.querySelector('.header');
+  if(!scroller||!header) return;
+  function alignHeader(){
+    const scrollbarWidth=Math.max(0,scroller.offsetWidth-scroller.clientWidth);
+    header.style.setProperty('--aid-scrollbar-width',scrollbarWidth+'px');
   }
-
-  // 화면 긴 변의 2배 크기로 캔버스를 한 번만 생성합니다.
-  function initCanvasOnce(){
-    const dpr=window.innerWidth<=950?1:Math.min(window.devicePixelRatio||1,1.5);  // 모바일은 해상도를 낮춰 부담 감소
-    const maxSide=Math.max(
-      document.documentElement.clientWidth||window.innerWidth,
-      window.innerHeight,
-      window.screen?Math.max(window.screen.width,window.screen.height):0
-    );
-    canvasSize=Math.round(maxSide*2);
-    canvas.width=Math.round(canvasSize*dpr);
-    canvas.height=Math.round(canvasSize*dpr);
-    canvas.style.width=canvasSize+'px';
-    canvas.style.height=canvasSize+'px';
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    measureView();
-    createSpace();
-  }
-
-  function createSpace(){
-    const isMobile=baseW<600;
-    const baseRadius=Math.min(baseW,baseH)*.42;
-    const starCount=isMobile?150:340;
-    const dustCount=isMobile?70:165;
-    stars=Array.from({length:starCount},()=>({
-      x:Math.random()*canvasSize,y:Math.random()*canvasSize,
-      size:.45+Math.random()*1.7,
-      phase:Math.random()*Math.PI*2,
-      twinkle:.5+Math.random()*1.5,
-      tint:Math.random(),flash:Math.random()*Math.PI*2,
-      flashRate:.7+Math.random()*1.8,
-      flashPower:.25+Math.random()*.75
-    }));
-    dust=Array.from({length:dustCount},()=>({
-      angle:Math.random()*Math.PI*2,
-      radius:25+Math.random()*baseRadius,
-      size:.5+Math.random()*2.1,
-      phase:Math.random()*Math.PI*2,
-      arm:Math.floor(Math.random()*3),
-      gold:Math.random()<.1
-    }));
-    const bandCount=isMobile?110:280;
-    band=Array.from({length:bandCount},()=>({
-      t:Math.random(),
-      off:(Math.random()+Math.random()+Math.random()-1.5)/1.5,
-      size:.4+Math.random()*1.5,
-      speed:.004+Math.random()*.007,
-      phase:Math.random()*Math.PI*2,
-      tint:Math.random()
-    }));
-  }
-
-  // 은하수 띠의 곡선 좌표를 계산합니다.
-  function bandPoint(t,viewW,viewH,offsetX,cx,cy){
-    const xR=offsetX+viewW+40;
-    const xL=offsetX-40;
-    const x=xR+(xL-xR)*t;
-    const y=cy+(x-cx)*.16-Math.sin(t*Math.PI)*viewH*.035;
-    const halfWidth=viewH*.055*(1-.3*t)+
-      Math.max(0,1-Math.abs(x-cx)/(viewW*.25))*viewH*.03;
-    return{x,y,halfWidth};
-  }
-
-  function drawStar(x,y,size,alpha,color,points=4){
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.globalAlpha=alpha;
-    ctx.fillStyle=color;
-    ctx.shadowBlur=size*7;
-    ctx.shadowColor=color;
-    if(size<1.25){
-      ctx.beginPath();ctx.arc(0,0,size,0,Math.PI*2);ctx.fill();
-    }else{
-      ctx.beginPath();
-      for(let i=0;i<points*2;i++){
-        const angle=Math.PI*i/points-Math.PI/2;
-        const radius=i%2===0?size*1.8:size*.28;
-        const px=Math.cos(angle)*radius,py=Math.sin(angle)*radius;
-        if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
-      }
-      ctx.closePath();ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function drawBand(time,viewW,viewH,offsetX,cx,cy){
-    // 은하수 주변에 푸른빛과 보랏빛 성운을 은은하게 더합니다.
-    for(let i=0;i<=12;i++){
-      const p=bandPoint(i/12,viewW,viewH,offsetX,cx,cy);
-      const r=p.halfWidth*2.4;
-      const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
-      g.addColorStop(0,i%2?'rgba(110,95,230,.07)':'rgba(40,170,230,.06)');
-      g.addColorStop(1,'rgba(10,20,55,0)');
-      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();
-    }
-    band.forEach(star=>{
-      const t=(star.t+time*star.speed)%1;
-      const p=bandPoint(t,viewW,viewH,offsetX,cx,cy);
-      const y=p.y+star.off*p.halfWidth+Math.sin(time*.6+star.phase)*2;
-      const alpha=.3+.55*(.5+.5*Math.sin(time*1.6+star.phase));
-      const color=star.tint<.1?'#ffd58a':star.tint<.45?'#a9a2ff':'#9ff0ff';
-      drawStar(p.x,y,star.size,alpha,color,4);
-    });
-  }
-
-  function drawNebula(cx,cy,viewMin,time){
-    const pulse=1+Math.sin(time*.55)*.045;
-    const radius=viewMin*.34*pulse;
-    const layers=[
-      {r:1,color:'rgba(35,105,220,.055)'},
-      {r:.72,color:'rgba(90,75,210,.075)'},
-      {r:.43,color:'rgba(0,190,225,.075)'},
-      {r:.19,color:'rgba(170,135,255,.10)'}
-    ];
-    layers.forEach(layer=>{
-      const g=ctx.createRadialGradient(cx,cy,0,cx,cy,radius*layer.r);
-      g.addColorStop(0,layer.color);g.addColorStop(1,'rgba(10,20,55,0)');
-      ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,radius*layer.r,0,Math.PI*2);ctx.fill();
-    });
-  }
-
-  function drawGalaxy(time,viewW,viewH,offsetX,offsetY){
-    // 화면 오른쪽 중하단에 은하 중심을 두고 세 갈래 나선팔을 회전시킵니다.
-    const cx=offsetX+viewW*.79,cy=offsetY+viewH*.53;
-    const rotation=time*.12;
-    drawBand(time,viewW,viewH,offsetX,cx,cy);
-    drawNebula(cx,cy,Math.min(viewW,viewH),time);
-    dust.forEach(p=>{
-      const spiral=p.angle+rotation+p.arm*(Math.PI*2/3)+p.radius*.004;
-      const wobble=Math.sin(time*.7+p.phase)*5;
-      const x=cx+Math.cos(spiral)*(p.radius+wobble);
-      const y=cy+Math.sin(spiral)*(p.radius*.57+wobble);
-      const alpha=.28+.45*(.5+.5*Math.sin(time*1.4+p.phase));
-      const color=p.gold?'#ffd58a':p.arm===1?'#a9a2ff':'#82eaff';
-      drawStar(x,y,p.size,alpha,color,4);
-    });
-    const core=ctx.createRadialGradient(cx,cy,0,cx,cy,36);
-    core.addColorStop(0,'rgba(215,238,255,.32)');
-    core.addColorStop(.25,'rgba(107,177,255,.14)');
-    core.addColorStop(1,'rgba(80,120,255,0)');
-    ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,cy,36,0,Math.PI*2);ctx.fill();
-  }
-
-  // 첫 화면 진입 때 은하수 위로 혜성이 한 번 지나갑니다.
-  function triggerInitialComet(){
-    const offsetX=(canvasSize-baseW)*.5;
-    const offsetY=(canvasSize-baseH)*.5;
-    comets=[{
-      x:offsetX+baseW*.84,y:offsetY+baseH*.25,
-      vx:-3.4-Math.random()*1.2,vy:3+Math.random()*.8,
-      born:performance.now(),duration:1250,trail:[],
-      phase:Math.random()*Math.PI*2
-    }];
-  }
-
-  function drawStars(time){
-    stars.forEach(star=>{
-      const base=.35+.65*(.5+.5*Math.sin(time*star.twinkle+star.phase));
-      const flashWave=Math.max(0,Math.sin(time*star.flashRate+star.flash));
-      const twinkle=Math.min(1,base+flashWave*star.flashPower);
-      const x=(star.x+Math.sin(time*.18+star.phase)*9+canvasSize)%canvasSize;
-      const color=star.tint<.12?'#ffd99a':star.tint<.48?'#a9c4ff':'#e4f8ff';
-      drawStar(x,star.y,star.size+flashWave*star.flashPower*1.8,twinkle*.9,color,4);
-    });
-    const now=performance.now();
-    comets=comets.filter(comet=>now-comet.born<comet.duration);
-    comets.forEach(comet=>{
-      const elapsed=now-comet.born;
-      const progress=Math.min(1,elapsed/comet.duration);
-      comet.x+=comet.vx;comet.y+=comet.vy;
-      comet.trail.unshift({x:comet.x,y:comet.y});
-      if(comet.trail.length>24)comet.trail.pop();
-      const fade=Math.min(1,progress*5,(1-progress)*3.2);
-      for(let i=1;i<comet.trail.length;i++){
-        const point=comet.trail[i],previous=comet.trail[i-1];
-        ctx.save();
-        ctx.globalAlpha=(1-i/comet.trail.length)*fade*.78;
-        ctx.strokeStyle=i%3===0?'#c8baff':'#a8efff';
-        ctx.lineWidth=Math.max(.35,2.4*(1-i/comet.trail.length));
-        ctx.shadowBlur=5;ctx.shadowColor='#8edfff';
-        ctx.beginPath();ctx.moveTo(previous.x,previous.y);ctx.lineTo(point.x,point.y);ctx.stroke();
-        ctx.restore();
-      }
-      drawStar(comet.x,comet.y,2.8+Math.sin(elapsed*.025)*.5,fade,'#fff',4);
-      for(let i=0;i<3;i++){
-        const point=comet.trail[Math.min(comet.trail.length-1,4+i*5)];
-        if(!point)continue;
-        const twinkle=.35+.65*Math.abs(Math.sin(elapsed*.018+i*2.1+comet.phase));
-        drawStar(point.x+Math.sin(elapsed*.006+i)*3,point.y+Math.cos(elapsed*.007+i)*3,
-          .8+twinkle*.8,fade*twinkle,i%2?'#c9bdff':'#baf5ff',4);
-      }
-    });
-  }
-
-  // 모바일(폭 950px 이하): 초당 30프레임으로 제한하고, 스크롤하는 동안은 잠시 멈춰 스크롤이 가볍게 느껴지게 합니다.
-  const lowPower=window.matchMedia('(max-width:950px)').matches;
-  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const frameGap=lowPower?1000/30:0;
-  let lastFrame=0,scrolling=false,scrollTimer=0;
-  if(lowPower){
-    const scroller=document.querySelector('.scroller');
-    if(scroller) scroller.addEventListener('scroll',()=>{
-      scrolling=true;clearTimeout(scrollTimer);
-      scrollTimer=setTimeout(()=>{scrolling=false;},140);
-    },{passive:true});
-  }
-
-  function drawFrame(){
-    ctx.clearRect(0,0,canvasSize,canvasSize);
-    const offsetX=(canvasSize-baseW)*.5;
-    const offsetY=(canvasSize-baseH)*.5;
-    const time=performance.now()*.001;
-    drawStars(time);
-    drawGalaxy(time,baseW,baseH,offsetX,offsetY);
-  }
-
-  function render(now){
-    rafId=requestAnimationFrame(render);
-    if(scrolling) return;
-    now=now||performance.now();
-    if(frameGap&&now-lastFrame<frameGap-2) return;
-    lastFrame=now;
-    drawFrame();
-  }
-
-  initCanvasOnce();
-  if(reducedMotion){
-    drawFrame();   // 동작 줄이기 설정: 정지된 한 장면만 표시
-  }else{
-    triggerInitialComet();
-    render();
-  }
-
-  // 화면 회전처럼 폭이 바뀔 때만 기준 화면을 다시 측정합니다.
-  let lastW=baseW;
-  window.addEventListener('resize',()=>{
-    const width=document.documentElement.clientWidth||window.innerWidth;
-    if(Math.abs(width-lastW)>1){lastW=width;measureView();}
-  });
-  // 문서가 완전히 로드된 뒤 기준 화면 크기를 한 번 더 정확히 측정합니다(로딩 중 값이 어긋나는 경우 대비).
-  window.addEventListener('load',()=>{measureView();createSpace();lastW=baseW;});
-  window.addEventListener('pagehide',()=>cancelAnimationFrame(rafId));
+  alignHeader();
+  window.addEventListener('resize',alignHeader,{passive:true});
+  if(window.ResizeObserver) new ResizeObserver(alignHeader).observe(scroller);
 })();
-
 </script>
 <script id="aid-mobile-top-menu">
 /* 모바일(950px 이하): 대메뉴는 이동 링크 없이 하위 메뉴만 여닫습니다. PC에서는 링크를 되돌립니다. */
