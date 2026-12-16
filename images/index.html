@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="우송정보대학 AID 전환 중점 전문대학 지원사업">
+<title>우송정보대학 AID 전환 중점 전문대학 지원사업</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<style>
+:root{--navy:#101d35;--blue:#1769d2;--sky:#75b8ff;--pale:#edf4ff;--ink:#142746;--muted:#66758b;--line:#dce7f5;--bg:#f7f9fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;padding-top:78px;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);letter-spacing:-.035em}a{color:inherit;text-decoration:none}button{font:inherit}
+.header{height:78px;padding:0 4.5%;display:flex;position:fixed;align-items:center;justify-content:space-between;gap:28px;background:#fff;border-bottom:1px solid #e8edf4;top:0;left:0;right:0;width:100%;z-index:100}
+.brand{display:flex;align-items:center;gap:14px;font-weight:850;color:var(--navy);flex:0 0 auto;min-width:max-content}.brand b{font-size:22px;letter-spacing:-.04em}.brand b span{color:#1687d9}.brand small{border-left:1px solid #dce3ec;padding-left:14px;font-size:12px;line-height:1.4}
+.nav{position:relative;left:auto;top:auto;transform:none;width:auto;max-width:900px;flex:1;height:100%;margin-left:clamp(28px,5vw,82px);display:flex;align-items:center;justify-content:space-between;gap:clamp(22px,3vw,48px);font-size:15px;font-weight:500;letter-spacing:-.035em}
+.nav a{position:relative}
+.nav a:hover,.nav a.active{color:var(--blue)}
+.nav-group{height:100%;display:flex;align-items:center;justify-content:center;flex:1;min-width:0}
+.nav-group>.nav-top{display:flex;align-items:center;justify-content:center;height:100%;padding:0 12px;white-space:nowrap;font-weight:500;color:#26364d}
+.nav-group>.nav-top:after{content:"";position:absolute;left:12px;right:12px;bottom:20px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:center;transition:transform .2s}
+.nav-group:hover>.nav-top:after,.nav-group:focus-within>.nav-top:after{transform:scaleX(1)}
+.mega-menu{display:none;position:absolute;top:100%;left:0;width:100%;padding:24px 0 30px;background:rgba(25,38,72,.30);color:#fff;z-index:90;box-shadow:0 16px 28px #101d3515;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.mega-menu-inner{width:max-content;max-width:92%;margin:0 auto;display:grid;grid-template-columns:repeat(3,max-content);column-gap:clamp(54px,7vw,112px);row-gap:0;justify-content:center}
+.mega-column{min-width:0;width:max-content;max-width:100%;padding:0;text-align:center;border:0}
+.mega-column h3{display:none}
+.mega-column ul{list-style:none;padding:0;margin:0;display:grid;justify-items:center;gap:14px}
+.mega-column li{width:100%;white-space:nowrap;}
+.mega-column li a{display:inline-block;max-width:100%;color:#f2eef7;font-size:14px;font-weight:400;line-height:1.55;letter-spacing:-.025em;white-space:normal;word-break:keep-all;transition:color .18s,transform .18s}
+.mega-column li a:hover,.mega-column li a:focus{color:#a9d8ff;transform:translateY(-1px)}
+.nav:hover .mega-menu,.nav:focus-within .mega-menu{display:block}
+.header{isolation:isolate}
+
+.header-cta{border:1px solid #c8d5e7;border-radius:24px;padding:10px 17px;font-size:12px;font-weight:750;white-space:nowrap}
+.menu-toggle{display:none;width:42px;height:42px;border:1px solid #d8e2ef;border-radius:10px;background:#fff;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}.menu-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:#142746;transition:.2s}.menu-toggle[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}.menu-toggle[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.hero{background:var(--navy);position:relative} 
+.heroSwiper{height: clamp(550px, 35vw, 850px);;min-height:550px}
+  
+.slide{position:relative;overflow:hidden;display:flex;align-items:center;padding:55px 6%;color:white;background:radial-gradient(ellipse at 80% 48%,#327fc2 0%,transparent 34%),linear-gradient(112deg,#0c1d38,#102b50 57%,#1b5d9c);background-size:cover;background-position:center}.slide.s2{background:radial-gradient(ellipse at 80% 48%,#3679ac 0%,transparent 35%),linear-gradient(112deg,#101d35,#18345a 58%,#245b91)}.slide.s3{background:radial-gradient(ellipse at 80% 48%,#328c91 0%,transparent 35%),linear-gradient(112deg,#10252f,#153d55 58%,#1d6b83)}
+/* 이미지 파일이 확인된 슬라이드에만 배경 이미지를 적용 */
+.slide.has-hero-image{background-repeat:no-repeat;background-size:cover;background-position:right center;}
+.slide.has-hero-image:after,.slide.has-hero-image .hero-art{display:none}
+.slide.has-hero-image:before{content:"";position:absolute;inset:0;z-index:1;background:transparent}
+.slide.has-hero-image .copy{z-index:2}
+.slide:after{content:"";position:absolute;width:700px;height:700px;border:1px solid #a4d5ff55;border-radius:50%;right:-100px;top:-270px;box-shadow:0 0 0 50px #a4d5ff09,0 0 0 110px #a4d5ff08}
+.copy{position:relative;z-index:2;width:58%}.eyebrow{color:#82ccff;font-size:13px;font-weight:800;letter-spacing:.13em;margin-bottom:20px}.copy h1{font-size:clamp(38px,4.3vw,64px);line-height:1.18;letter-spacing:-.065em;margin:0 0 22px;font-weight:850}.copy h1 em{font-style:normal;color:#63baff}.copy p{color:#d7e7f8;font-size:17px;margin:0 0 30px}.buttons{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:12px;border-radius:28px;padding:13px 22px;font-size:13px;font-weight:750}.primary{background:#0878e8;color:#fff}.outline{border:1px solid #ffffffaa;color:white}.hero-art{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:43%;height:78%;display:grid;place-items:center;z-index:1}.orbit{position:absolute;width:100%;height:40%;border:1px solid #b1e0ff;border-radius:50%;transform:rotate(-13deg);box-shadow:0 0 25px #4baeff72}.letters{font-size:clamp(110px,17vw,240px);font-weight:900;letter-spacing:-.12em;color:#fffffff0;text-shadow:0 12px 45px #0005,0 0 30px #97d5ff9c}
+/* 히어로 배경 이미지가 자리 잡은 뒤 문구를 천천히 순차 노출 */
+.copy h1.hero-title{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.hero-line{display:block;will-change:transform,opacity,filter}
+.hero-line-left{opacity:0;transform:translateX(64px);filter:blur(3px)}
+.hero-line-mask{display:block;overflow:hidden;line-height:1.18}
+.hero-line-up{opacity:0;transform:translateY(115%);filter:blur(2px)}
+.slide.is-text-animated .hero-line-left{animation:heroFromRight 1.25s cubic-bezier(.2,.72,.2,1) forwards}
+.slide.is-text-animated .hero-line-left:nth-of-type(1){animation-delay:0s}
+.slide.is-text-animated .hero-line-left:nth-of-type(2){animation-delay:.55s}
+.slide.is-text-animated .hero-line-up{animation:heroFromBelow 1.35s cubic-bezier(.2,.72,.2,1) 1.1s forwards}
+@keyframes heroFromRight{to{opacity:1;transform:translateX(0);filter:blur(0)}}
+@keyframes heroFromBelow{to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){
+ .hero-line-left,.hero-line-up{opacity:1;transform:none;filter:none}
+ .slide.is-text-animated .hero-line-left,.slide.is-text-animated .hero-line-up{animation:none}
+}
+
+.controls{position:absolute;z-index:4;bottom:25px;left:6%;display:flex;align-items:center;gap:12px}.swiper-pagination{position:static!important;width:auto!important}.swiper-pagination-bullet{width:22px;height:5px;border-radius:8px;background:#ffffff70;opacity:1}.swiper-pagination-bullet-active{width:34px;background:white}.arrows{display:flex;gap:6px}.arrows button{width:30px;height:30px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid #ffffff70;border-radius:50%;background:#ffffff12;color:#fff;cursor:pointer;line-height:1;text-align:center;box-sizing:border-box}.arrows .hero-toggle{font-size:12px;font-weight:800;letter-spacing:0;padding:0;line-height:1;display:flex;align-items:center;justify-content:center}.arrows button:hover{background:#ffffff30}
+
+/* 히어로 바로 아래: 공지사항 + 팝업존 */
+.notice-popup-section{padding:54px 0 62px;background:#fff}
+.notice-popup-grid{width:min(1240px,88%);margin:auto;display:grid;grid-template-columns:minmax(0,2.25fr) minmax(260px,.9fr);gap:40px;align-items:stretch}
+.notice-board{min-width:0}
+.notice-board-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+.notice-board-title{font-size:clamp(28px,3vw,40px);font-weight:850;letter-spacing:-.055em;color:#101d35;margin:0}
+.notice-tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.notice-tab{border:1px solid #d9e0e9;background:#fff;border-radius:28px;padding:10px 18px;color:#24364f;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.notice-tab.is-active{background:#1769d2;border-color:#1769d2;color:#fff}
+.notice-more{border:0;background:transparent;color:#7c8ba0;font-size:27px;line-height:1;cursor:pointer;padding:4px 8px;transform-origin:center}
+.notice-more.is-spinning{animation:noticePlusSpin .65s ease-in-out}
+@keyframes noticePlusSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.notice-list{border-top:1px solid #d8e0ea}
+.notice-item{min-height:78px;display:grid;grid-template-columns:66px minmax(0,1fr) 22px;align-items:center;gap:18px;border-bottom:1px solid #d8e0ea}
+.notice-date{width:62px;height:66px;border-radius:0 16px 16px 0;background:#f2f5f9;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1769d2}
+.notice-date strong{font-size:22px;line-height:1;font-weight:850;letter-spacing:-.04em}
+.notice-date span{font-size:11px;color:#718096;margin-top:6px;font-weight:650}
+.notice-item-title{font-size:15px;line-height:1.5;color:#172a45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notice-new{width:19px;height:19px;border-radius:5px;background:#ff3f91;color:#fff;font-size:11px;font-weight:850;display:grid;place-items:center}
+.notice-empty{padding:28px 0;color:#8290a3;font-size:14px}
+.popup-zone{min-width:0;align-self:start;padding:12px;background:#edf0ff;border-radius:18px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px}
+.popupzone{width:100%;overflow:hidden;border-radius:13px;aspect-ratio:4/5;background:#e5e7eb}
+.popupzone .swiper-wrapper{padding:0;margin:0;list-style:none}
+.popupzone .swiper-slide{width:100%;height:100%}
+.popupzone .swiper-slide a,.popupzone .swiper-slide img{display:block;width:100%;height:100%}
+.popupzone .swiper-slide img{object-fit:contain;object-position:center;background:#e5e7eb}
+.popup-zone .title-bar{display:flex;align-items:center;justify-content:space-between;color:#1769d2}
+.popup-zone .title-bar h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-.04em}
+.popup-zone .title-bar h3 strong{font-weight:850}
+.popup-zone .pagination{display:flex;align-items:center}
+.popupzone-swiper-pagination{display:flex;align-items:center;gap:7px}
+.popupzone-swiper-pagination .swiper-pagination-bullet{width:10px;height:10px;margin:0!important;border:1px solid #1769d2;background:transparent;opacity:1;cursor:pointer}
+.popupzone-swiper-pagination .swiper-pagination-bullet-active{background:#1769d2}
+
+/* Popup zone visual cards: self-contained, no external image files required */
+.popupzone .swiper-slide a.popup-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  width:100%;height:100%;box-sizing:border-box;padding:26px 23px;
+  color:#173456;text-decoration:none;border-radius:13px;
+  background:linear-gradient(135deg,#f5faff 0%,#dcecff 55%,#c7ddf8 100%);
+}
+.popupzone .popup-card-two{background:linear-gradient(135deg,#f4fbf8 0%,#d9f2e9 55%,#bfe6d9 100%)!important}
+.popupzone .popup-card-three{background:linear-gradient(135deg,#fff9f1 0%,#ffebd4 55%,#f7d8b5 100%)!important}
+.popupzone .popup-card-four{background:linear-gradient(135deg,#f7fbff 0%,#e9e0ff 55%,#d7c8fa 100%)!important}
+.popupzone .popup-card-five{background:linear-gradient(135deg,#fff8f1 0%,#ffe8d6 55%,#ffd4b4 100%)!important}
+.popup-kicker{position:relative;z-index:2;font-size:9px;font-weight:850;letter-spacing:.15em;color:#3477bd;margin-bottom:17px}
+.popup-main{position:relative;z-index:2;font-size:clamp(21px,2vw,29px);font-weight:500;line-height:1.35;letter-spacing:-.065em}
+.popup-main strong{font-weight:900;color:#1769d2}
+.popup-card-two .popup-main strong{color:#168568}
+.popup-card-three .popup-main strong{color:#c87928}
+.popup-card-four .popup-main strong{color:#287ac4}
+.popup-card-five .popup-main strong{color:#d16b35}
+.popup-sub{position:relative;z-index:2;margin-top:13px;font-size:11px;line-height:1.55;color:#536b84;word-break:keep-all}
+.popup-chip{position:relative;z-index:2;margin-top:21px;padding:6px 10px;border:1px solid #6c9bca80;border-radius:30px;font-size:8px;font-weight:850;letter-spacing:.1em;color:#356d9e}
+.popup-orbit{position:absolute;z-index:1;width:155px;height:155px;border:1px solid #ffffffb8;border-radius:50%;right:-40px;bottom:-48px;background:radial-gradient(circle at 35% 30%,#ffffffb8,#ffffff05 68%);box-shadow:0 0 0 17px #ffffff30,0 0 0 34px #ffffff1c}
+.popup-card-two .popup-orbit{background:radial-gradient(circle at 35% 30%,#ffffffc9,#ffffff05 68%)}
+.popup-card-three .popup-orbit{background:radial-gradient(circle at 35% 30%,#ffffffc9,#ffffff05 68%)}
+.popup-card-four .popup-orbit,.popup-card-five .popup-orbit{background:radial-gradient(circle at 35% 30%,#ffffffc9,#ffffff05 68%)}
+
+@media(max-width:850px){
+ .notice-popup-grid{grid-template-columns:1fr;gap:24px}
+ .popup-zone{max-width:420px;width:100%;justify-self:center;margin-inline:auto}
+ .popupzone{aspect-ratio:4/5}
+}
+@media(max-width:600px){
+ .notice-popup-section{padding:38px 0 44px}
+ .notice-popup-grid{width:90%;gap:20px}
+ .notice-board-head{align-items:flex-start;flex-direction:column;gap:13px}
+ .notice-tabs{width:100%;gap:6px}
+ .notice-tab{padding:8px 12px;font-size:12px}
+ .notice-item{grid-template-columns:54px minmax(0,1fr) 18px;gap:10px;min-height:70px}
+ .notice-date{width:50px;height:58px}
+ .notice-date strong{font-size:19px}
+ .notice-item-title{font-size:13px}
+ .popup-zone{max-width:420px;width:100%;justify-self:center;margin-inline:auto}
+}
+
+.wrap{width:min(1240px,88%);margin:auto}.section{padding:78px 0}.section.soft{background:#f7f9fc}.section-head{max-width:700px;margin-bottom:34px}.kicker{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:13px;font-weight:800}.kicker:before{content:"";width:25px;height:4px;background:var(--blue)}h2{font-size:clamp(29px,3vw,42px);line-height:1.22;letter-spacing:-.06em;color:var(--navy);margin:14px 0 18px}.desc{color:var(--muted);font-size:15px;line-height:1.8}.textbtn{display:inline-block;border:1px solid #aebed3;border-radius:28px;padding:12px 21px;margin-top:22px;font-size:13px;font-weight:750}
+.overview-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:6%;align-items:center}.overview-copy{padding-right:5%}.overview-copy .desc{max-width:450px}.audience-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.audience{min-height:155px;padding:22px;border:1px solid #d8e6fa;border-radius:17px;background:linear-gradient(135deg,#f8fbff,#edf4ff);transition:.25s}.audience:hover{transform:translateY(-3px);box-shadow:0 14px 35px #183d7014}.audience .tag{font-size:11px;color:var(--blue);font-weight:850;letter-spacing:.08em}.audience h3{margin:10px 0 7px;font-size:19px;color:var(--navy)}.audience p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.program-intro{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}.program-intro .section-head{margin:0}.filter{display:flex;gap:7px;flex-wrap:wrap}.filter button{border:1px solid #d7e2f0;border-radius:24px;padding:9px 15px;background:white;color:#586a82;font-size:12px;font-weight:750;cursor:pointer}.filter button.active,.filter button:hover{background:var(--blue);border-color:var(--blue);color:white}
+.programSwiper-wrap{position:relative;min-width:0;padding:0 2px 30px}
+.programSwiper{height:auto;overflow:hidden;padding:6px 4px 14px;margin:-6px -4px -14px}
+.programSwiper .swiper-slide{height:auto;min-width:0;display:flex}
+.programSwiper .program-card{width:100%;height:100%;display:flex;flex-direction:column}
+.programSwiper .program-card-body{flex:1}
+.program-arrow{position:absolute;top:42%;z-index:3;width:36px;height:36px;border:1px solid #b8c9df;border-radius:50%;background:#fff;color:#142746;font-size:23px;line-height:1;cursor:pointer;box-shadow:0 4px 14px #183d7018}
+.program-prev{left:-14px}.program-next{right:-14px}
+.program-dots{display:flex;justify-content:center;gap:7px;margin-top:18px}
+.program-dots .swiper-pagination-bullet{width:8px;height:8px;border-radius:20px;background:#b7c8dc;opacity:1;margin:0!important}
+.program-dots .swiper-pagination-bullet-active{width:23px;background:#1769d2}.program-card{background:white;border:1px solid #dce7f5;border-radius:17px;overflow:hidden;transition:.25s}.program-card:hover{transform:translateY(-4px);box-shadow:0 15px 36px #183d7015}.program-photo{height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#d9e7f5,#b8cde4);color:#718ba9;font-size:12px;font-weight:850;letter-spacing:.1em;position:relative}.program-photo:after{content:"";position:absolute;width:76px;height:76px;border:1px solid #fff9;border-radius:22px;transform:rotate(25deg);background:#ffffff22}.program-photo span{z-index:1}.program-card-body{padding:19px 20px 21px}.program-card-body small{color:var(--blue);font-weight:800;font-size:11px}.program-card-body h3{font-size:18px;margin:8px 0}.program-card-body p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}.state{display:inline-block;margin-top:13px;border-radius:20px;padding:5px 10px;font-size:10px;font-weight:800;background:#e8f2ff;color:#1769d2}.state.done{background:#e1f5eb;color:#16845c}.state.plan{background:#fff0d9;color:#bd7416}
+.archive-panel{border:1px solid #d9e7fb;border-radius:20px;background:linear-gradient(120deg,#f2f7ff,#e8f1ff);padding:34px;display:grid;grid-template-columns:.7fr 1.8fr;gap:35px;align-items:center}.archive-panel h2{font-size:30px}.archive-view{position:relative;min-width:0;padding:0 2px 28px}.archiveSwiper{height:auto;min-height:0;overflow:hidden;padding:6px 4px 14px;margin:-6px -4px -14px}.archiveSwiper .swiper-slide{height:auto}.archive-card{height:100%;background:#fff;border:1px solid #dce7f5;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(31,55,79,.08)}.archive-photo{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,#cfdef1,#b4c9e2);color:#7894b7;font-size:12px;font-weight:800}.archive-card-body{padding:15px 17px 18px}.archive-card-body small{font-size:12px;color:#1769d2;font-weight:800}.archive-card-body h3{font-size:16px;line-height:1.4;margin:5px 0 7px}.archive-card-body p{font-size:12px;line-height:1.5;color:#66758b;margin:0}.archive-arrow{position:absolute;top:36%;z-index:2;width:32px;height:32px;border:1px solid #b8c9df;border-radius:50%;background:#fff;color:#142746;font-size:21px;cursor:pointer}.archive-prev{left:-12px}.archive-next{right:-12px}.archive-dots{display:flex;justify-content:center;gap:6px;margin-top:16px}.archive-dots .swiper-pagination-bullet{width:8px;height:8px;border-radius:20px;background:#b7c8dc;opacity:1;margin:0!important}.archive-dots .swiper-pagination-bullet-active{width:23px;background:#1769d2}
+.curriculum-heading{max-width:760px;margin-bottom:34px}.curriculum-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.curriculum-card{position:relative;min-height:230px;padding:25px 22px;border:1px solid #dce7f5;border-radius:17px;background:linear-gradient(145deg,#fff,#f5f8fd);transition:.25s}.curriculum-card:hover{transform:translateY(-4px);box-shadow:0 15px 36px #183d7015}.curriculum-num{position:absolute;top:20px;right:21px;color:#a8bad0;font-size:12px;font-weight:900;letter-spacing:.08em}.curriculum-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#eaf2ff;color:#1769d2;font-size:16px;font-weight:900;margin-bottom:23px}.curriculum-card h3{font-size:17px;line-height:1.4;color:var(--navy);margin:0 0 10px}.curriculum-card p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.notice-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:6%;align-items:center}.notice-box{padding:28px 30px;border:1px solid #dce7f5;border-radius:16px;background:#fff}.notice-row{display:flex;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #edf1f6;font-size:14px}.notice-row:last-child{border:0}.notice-row span{color:var(--muted);font-size:12px;white-space:nowrap}.contact{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:#526b8b;font-size:13px}.contact b{color:var(--navy)}
+footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px}.footbrand{font-size:18px;font-weight:900;color:white}.footcopy,.footlinks{font-size:11px;color:#aabbd0}.footlinks{display:flex;gap:20px}
+@media(max-width:950px){body{padding-top:70px}.menu-toggle{display:flex;flex:0 0 42px}.header{height:70px;padding:0 5%;gap:14px}.brand{min-width:0}.brand small{white-space:nowrap}.nav{display:none;position:absolute;top:100%;left:auto;right:5%;transform:none;width:max-content;max-width:calc(100vw - 24px);margin:0;background:#fff;padding:8px 16px 18px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;border:1px solid #e2eaf4;border-top:0;border-radius:0 0 12px 12px;box-shadow:0 12px 24px #102b5018;height:auto;max-height:calc(100vh - 70px);overflow-y:auto}.nav.is-open{display:flex}.nav-group{display:block;width:max-content;max-width:100%;height:auto;flex:none}.nav-group>.nav-top{display:flex;width:100%;min-width:max-content;justify-content:space-between;align-items:center;gap:28px;padding:15px 2px;border-bottom:1px solid #edf1f6;font-weight:500;white-space:nowrap}.nav-group>.nav-top:after{display:none}.nav-group>.nav-top:before{content:"⌃";order:2;display:inline-block;color:#718096;font-size:19px;font-weight:500;line-height:1;transform:rotate(0deg);transform-origin:center;transition:transform .38s cubic-bezier(.22,.7,.2,1),color .25s}.nav-group>.nav-top[aria-expanded="true"]:before{transform:rotate(180deg);color:var(--blue)}.mega-menu{display:contents;position:static;top:auto;left:auto;width:auto;padding:0;margin:0;background:transparent;color:#26364d;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}.mega-menu-inner{display:contents;width:100%;padding:0}.mega-column{display:grid;width:max-content;max-width:100%;grid-template-rows:0fr;overflow:hidden;padding:0 10px;text-align:left;border:0;background:#f5f7fb;transition:grid-template-rows .38s cubic-bezier(.22,.7,.2,1),padding .38s ease}.mega-column.is-expanded{grid-template-rows:1fr;padding:0 10px 4px}.mega-column h3{display:none}.mega-column ul{display:grid;min-height:0;overflow:hidden;justify-items:stretch;gap:0;padding:0 0 0 10px;opacity:0;transition:opacity .25s ease,padding .38s ease}.mega-column.is-expanded ul{padding:4px 0 10px 10px;opacity:1}.mega-column li{width:100%;white-space:nowrap}.mega-column li a{display:block;padding:9px 4px;color:#526176;font-size:13px;font-weight:400;line-height:1.45;white-space:nowrap}.mega-column li a:hover,.mega-column li a:focus{color:var(--blue);transform:none}.header-cta{display:none}.overview-grid,.notice-layout{grid-template-columns:1fr}.curriculum-cards{grid-template-columns:repeat(2,1fr)}.overview-copy{padding:0;margin-bottom:25px}.program-intro{align-items:flex-start;flex-direction:column}.archive-panel{grid-template-columns:1fr}.archive-panel .section-head{margin:0}}
+/* 작은 노트북·가로형 태블릿: 세로 높이를 줄이고 이미지 오른쪽을 우선 보존 */
+@media (min-width:601px) and (max-width:1200px){
+  .heroSwiper{height:clamp(410px,44vw,530px);min-height:410px}
+  .slide{padding-left:5%;padding-right:5%}
+  .copy{width:61%}
+  .slide.has-hero-image{background-position:right center}
+}
+@media(max-width:600px){body{padding-top:66px}.header{padding:0 5%;height:66px}.brand b{font-size:19px}.brand small{font-size:10px}.heroSwiper{height:590px;min-height:560px}.slide{padding:55px 7%;align-items:flex-start}.slide.has-hero-image{background-position:right center}.copy{width:100%}.copy h1{font-size:39px}.copy p{font-size:14px;max-width:300px}.hero-art{width:75%;right:-5%;bottom:7%;top:auto;height:40%;transform:none;opacity:.7}.letters{font-size:125px}.controls{left:7%}.wrap{width:90%}.section{padding:58px 0}.audience-grid{gap:9px}.audience{min-height:145px;padding:16px 14px}.audience h3{font-size:16px}.audience p{font-size:11px}.program-arrow{width:32px;height:32px}.program-prev{left:-10px}.program-next{right:-10px}.program-photo{height:105px}.program-card-body{padding:14px 13px 16px}.program-card-body h3{font-size:15px}.program-card-body p{font-size:11px}.filter{gap:5px}.filter button{padding:8px 11px;font-size:11px}.archive-panel{padding:24px 18px}.archive-arrow{display:none}.curriculum-cards{gap:9px}.curriculum-card{padding:18px 15px;min-height:205px}.curriculum-card h3{font-size:15px}.curriculum-card p{font-size:11px}.curriculum-icon{width:42px;height:42px;margin-bottom:18px}.info-grid{grid-template-columns:1fr}.sub-hero{padding:48px 0}.sub-content{padding:42px 0 65px}.notice-box{padding:20px}.notice-row{font-size:12px}footer{align-items:flex-start;flex-direction:column;padding:30px 5%}.footlinks{flex-wrap:wrap}}
+
+/* Footer Family Site 드롭다운 */
+.family-site{display:flex;align-items:center;gap:12px}
+.family-site-label{font-size:11px;font-weight:800;color:#dce8f7;letter-spacing:.08em;white-space:nowrap}
+.family-site-select{width:220px;max-width:100%;height:42px;padding:0 38px 0 14px;border:1px solid #ffffff55;border-radius:6px;background:#fff;color:#26364d;font:600 12px Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;cursor:pointer;outline:none}
+.family-site-select:focus{border-color:#75b8ff;box-shadow:0 0 0 3px #75b8ff30}
+@media(max-width:950px){
+  .family-site{width:100%;justify-content:flex-start;flex-wrap:wrap}
+  .family-site-select{width:min(100%,320px)}
+}
+
+
+/* ===== Navigation alignment refinement ===== */
+/* Desktop: three compact, equally spaced columns. Main and submenu labels share
+   the same column start positions; the menu block is anchored to the header's right edge. */
+@media (min-width:951px){
+  .nav{
+    width:min(760px, calc(100% - 300px));
+    max-width:760px;
+    flex:0 1 760px;
+    margin-left:auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+    justify-content:initial;
+    gap:0;
+  }
+  .nav-group{
+    width:auto;
+    min-width:0;
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+  }
+  .nav-group>.nav-top{
+    width:100%;
+    justify-content:flex-start;
+    padding:0;
+    text-align:left;
+  }
+  .nav-group>.nav-top:after{
+    left:0;
+    right:auto;
+    width:calc(100% - 22px);
+  }
+  .mega-menu{
+    position:fixed;
+    top:78px;
+    left:0;
+    width:100vw;
+    padding:24px 0 30px;
+  }
+  .mega-menu-inner{
+    width:min(760px, calc(100% - 300px));
+    max-width:760px;
+    margin:0 4.5% 0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:0;
+    justify-content:initial;
+  }
+  .mega-column{
+    width:auto;
+    min-width:0;
+    max-width:none;
+    text-align:left;
+  }
+  .mega-column ul{
+    justify-items:start;
+  }
+  .mega-column li{
+    width:100%;
+    white-space:nowrap;
+  }
+  .mega-column li a{
+    white-space:nowrap;
+  }
+}
+
+/* Mobile: the dropdown hugs its content. Each accordion group takes the width
+   of its longest submenu label, and its arrow stays at the far right. */
+@media (max-width:950px){
+  .nav{
+    left:auto;
+    right:5%;
+    width:max-content;
+    max-width:calc(100vw - 24px);
+    padding:8px 14px 16px;
+    align-items:stretch;
+    overflow-x:hidden;
+  }
+  .nav-group{
+    display:block;
+    width:max-content;
+    max-width:100%;
+    min-width:0;
+    flex:0 0 auto;
+  }
+  .nav-group>.nav-top{
+    display:flex;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+    padding:15px 2px;
+    white-space:nowrap;
+  }
+  .nav-group>.nav-top:before{
+    flex:0 0 auto;
+    margin-left:16px;
+  }
+  .mega-column{
+    display:grid;
+    width:max-content;
+    max-width:100%;
+    min-width:0;
+    grid-template-rows:0fr;
+    overflow:hidden;
+    box-sizing:border-box;
+    padding:0 10px;
+    text-align:left;
+    background:#f5f7fb;
+    transition:grid-template-rows .38s cubic-bezier(.22,.7,.2,1),padding .38s ease;
+  }
+  .mega-column.is-expanded{
+    grid-template-rows:1fr;
+    padding:0 10px 4px;
+  }
+  .mega-column ul{
+    display:grid;
+    width:max-content;
+    max-width:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+    justify-items:stretch;
+    gap:0;
+    padding:0;
+    opacity:0;
+    transition:opacity .25s ease,padding .38s ease;
+  }
+  .mega-column.is-expanded ul{
+    padding:4px 0 10px;
+    opacity:1;
+  }
+  .mega-column li{
+    width:100%;
+    white-space:nowrap;
+  }
+  .mega-column li a{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:9px 4px;
+    white-space:nowrap;
+    color:#526176;
+    font-size:13px;
+    line-height:1.45;
+  }
+}
+
+
+/* ===== FINAL NAV FIX: shared column starts, compact underline, full mobile submenu ===== */
+@media (min-width:951px){
+  /* Header navigation is a centered compact group, not three items spread edge-to-edge. */
+  .nav{
+    width:min(660px, calc(100% - 360px));
+    max-width:660px;
+    flex:0 1 660px;
+    margin-left:auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:0;
+    justify-content:initial;
+  }
+  .nav-group{
+    width:100%;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+  }
+  .nav-group>.nav-top{
+    position:relative;
+    display:inline-flex;
+    width:max-content;
+    max-width:100%;
+    height:100%;
+    padding:0;
+    justify-content:flex-start;
+    white-space:nowrap;
+  }
+  .nav-group>.nav-top:after{
+    left:0;
+    right:auto;
+    width:100%;
+    bottom:20px;
+    height:2px;
+  }
+  .mega-menu{
+    position:fixed;
+    top:78px;
+    left:0;
+    width:100vw;
+    padding:24px 0 30px;
+  }
+  .mega-menu-inner{
+    width:min(660px, calc(100% - 360px));
+    max-width:660px;
+    margin:0 5% 0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:0;
+    justify-content:initial;
+  }
+  .mega-column{
+    width:100%;
+    min-width:0;
+    max-width:none;
+    text-align:left;
+  }
+  .mega-column ul{
+    width:100%;
+    justify-items:start;
+  }
+  .mega-column li{
+    width:100%;
+    white-space:nowrap;
+  }
+  .mega-column li a{
+    display:inline-block;
+    width:auto;
+    white-space:nowrap;
+  }
+}
+
+@media (max-width:950px){
+  .nav{
+    left:auto;
+    right:5%;
+    width:max-content;
+    max-width:calc(100vw - 24px);
+    padding:8px 14px 16px;
+    align-items:stretch;
+    overflow-x:hidden;
+    box-sizing:border-box;
+  }
+  .nav-group{
+    display:block;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    flex:0 0 auto;
+    box-sizing:border-box;
+  }
+  .nav-group>.nav-top{
+    display:flex;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:15px 2px;
+    white-space:nowrap;
+  }
+  .nav-group>.nav-top:before{
+    flex:0 0 14px;
+    width:14px;
+    margin:0 2px 0 12px;
+    text-align:center;
+  }
+  /* The submenu background fills the entire accordion width, not just its text. */
+  .mega-column{
+    display:grid;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    grid-template-rows:0fr;
+    overflow:hidden;
+    box-sizing:border-box;
+    padding:0;
+    text-align:left;
+    background:#f3f6fa;
+    border-radius:0;
+    transition:grid-template-rows .38s cubic-bezier(.22,.7,.2,1);
+  }
+  .mega-column.is-expanded{
+    grid-template-rows:1fr;
+    padding:0;
+  }
+  .mega-column ul{
+    display:grid;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+    box-sizing:border-box;
+    justify-items:stretch;
+    gap:0;
+    padding:0;
+    opacity:0;
+    transition:opacity .25s ease,padding .38s ease;
+  }
+  .mega-column.is-expanded ul{
+    padding:5px 0 8px;
+    opacity:1;
+  }
+  .mega-column li{
+    display:block;
+    width:100%;
+    white-space:nowrap;
+  }
+  .mega-column li a{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:10px 4px;
+    white-space:nowrap;
+    color:#526176;
+    font-size:13px;
+    line-height:1.45;
+  }
+}
+
+
+/* ===== PC 메뉴: 사업소개 페이지와 동일한 스타일 ===== */
+@media (min-width:951px){
+  .brand-logo{
+    display:none; /* 로고 이미지가 정상적으로 불러와질 때만 표시 */
+    width:auto;
+    height:38px;
+    max-width:190px;
+    object-fit:contain;
+  }
+  .nav{
+    width:min(660px, calc(100% - 360px));
+    max-width:660px;
+    flex:0 1 660px;
+    margin-left:auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+    justify-content:initial;
+    gap:0;
+  }
+  .nav-group{
+    width:100%;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+  }
+  .nav-group>.nav-top{
+    position:relative;
+    display:inline-flex;
+    width:max-content;
+    max-width:100%;
+    height:auto;
+    align-self:center;
+    padding:6px 0;
+    justify-content:flex-start;
+    text-align:left;
+    white-space:nowrap;
+    color:#26364d;
+    font-size:15px;
+    font-weight:500;
+  }
+  .nav-group>.nav-top:after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:auto;
+    bottom:-2px;
+    width:100%;
+    height:2px;
+    background:#1769d2;
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .2s;
+  }
+  .nav-group>.nav-top:hover:after,
+  .nav-group>.nav-top:focus-visible:after{
+    transform:scaleX(1);
+  }
+  .mega-menu{
+    position:fixed;
+    top:78px;
+    left:0;
+    width:100vw;
+    padding:24px 0 30px;
+    background:rgba(25,38,72,.08);
+    color:#101d35;
+    z-index:90;
+    box-shadow:0 16px 28px #101d3515;
+    backdrop-filter:blur(12px) saturate(1.2);
+    -webkit-backdrop-filter:blur(12px) saturate(1.2);
+  }
+  .mega-menu-inner{
+    width:min(660px, calc(100% - 360px));
+    max-width:660px;
+    margin:0 5% 0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:0;
+    row-gap:0;
+    justify-content:initial;
+  }
+  .mega-column{
+    width:100%;
+    min-width:0;
+    max-width:none;
+    text-align:left;
+  }
+  .mega-column ul{
+    width:100%;
+    justify-items:start;
+    gap:14px;
+  }
+  .mega-column li{
+    width:100%;
+    white-space:nowrap;
+  }
+  .mega-column li a{
+    display:inline-block;
+    width:auto;
+    color:#101d35;
+    font-size:14px;
+    font-weight:400;
+    line-height:1.55;
+    letter-spacing:-.025em;
+    white-space:nowrap;
+  }
+  .mega-column li a:hover,
+  .mega-column li a:focus{
+    color:#1769d2;
+    transform:translateY(-1px);
+  }
+}
+@media (max-width:950px){
+  .brand-logo{
+    display:none; /* 이미지가 없으면 텍스트 로고 유지 */
+    width:auto;
+    height:32px;
+    max-width:150px;
+    object-fit:contain;
+  }
+}
+
+
+/* ===== 고정형 은하수 배경 : 정적 이미지 사용 ===== */
+/* 내부 스크롤 구조는 유지하고, Canvas 애니메이션 대신 최적화된 배경 이미지를 사용 */
+html, body{
+  height:100%;
+  overflow:hidden;
+}
+body{
+  padding-top:0;
+  position:relative;
+  isolation:isolate;
+  background:#080f27;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url("images/aid-galaxy-bg.webp");
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-size:cover;
+}
+.scroller{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  overflow-x:hidden;
+  overflow-y:auto;
+  padding-top:78px;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+  background:transparent;
+}
+/* 헤더는 배경보다 앞에 유지 */
+.header{z-index:100}
+@media(max-width:950px){
+  .scroller{padding-top:70px;scroll-padding-top:82px}
+}
+@media(max-width:600px){
+  .scroller{padding-top:66px;scroll-padding-top:78px}
+}
+@media(prefers-reduced-motion:reduce){
+  .scroller{scroll-behavior:auto}
+}
+
+
+
+/* ===== GALAXY BLUE THEME : 딥블루·스카이블루·화이트 톤 통일 ===== */
+:root{
+  --navy:#080b1c;--blue:#258fe8;--sky:#8bd3ff;--pale:#0b1b36;
+  --ink:#f4f9ff;--muted:#b6cbe3;--line:rgba(112,190,255,.22);--bg:#080b1c;
+}
+html,body{background:#060d1d!important;color:#f4f9ff!important}
+.scroller,main{background:transparent!important}
+.header{
+  background:rgba(5,16,34,.78)!important;color:#f7fbff!important;
+  border-bottom:1px solid rgba(112,190,255,.22)!important;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 8px 30px rgba(0,0,0,.18)
+}
+.brand,.brand b,.brand small,.nav-group>.nav-top{color:#f4f9ff!important}
+.brand b span{color:#8bd3ff!important}
+.brand small{border-color:rgba(175,220,255,.28)!important}
+.nav a:hover,.nav a.active,.nav-group>.nav-top:hover{color:#8bd3ff!important}
+.nav-group>.nav-top:after{background:#258fe8!important}
+.header-cta,.menu-toggle{background:rgba(37,143,232,.16)!important;color:#f7f3ff!important;border:1px solid rgba(112,190,255,.48)!important}
+.menu-toggle span{background:#e7f5ff!important}
+.mega-menu{background:rgba(7,18,38,.90)!important;border-top:1px solid rgba(112,190,255,.15);backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+.mega-column h3,.mega-column li a{color:#eff8ff!important}
+.mega-column li a:hover,.mega-column li a:focus{color:#8bd3ff!important}
+/* 메인 섹션은 투명하게 두어 별과 은하수가 비치도록 */
+.notice-popup-section,.section,.section.soft{background:rgba(5,16,34,.30)!important}
+.section{border-top:1px solid rgba(196,181,253,.08)}
+.section-head h2,h2,.notice-board-title,.curriculum-card h3,.audience h3{color:#f4f9ff!important}
+.desc,.audience p,.program-card-body p,.archive-card-body p,.curriculum-card p,.notice-row,.contact{color:#c4d7ec!important}
+.kicker,.eyebrow,.program-card-body small,.archive-card-body small{color:#8bd3ff!important}
+.kicker:before{background:#258fe8!important}
+/* 반투명 블루 글래스 카드 */
+.audience,.program-card,.archive-panel,.archive-card,.curriculum-card,.notice-box{
+  background:linear-gradient(145deg,rgba(18,48,82,.76),rgba(8,24,47,.78))!important;
+  border:1px solid rgba(112,190,255,.24)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.18)!important;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
+}
+.audience .tag,.curriculum-icon{color:#b8e5ff!important}
+.curriculum-icon{background:rgba(37,143,232,.18)!important}
+.notice-row{border-color:rgba(160,210,255,.16)!important}
+.notice-row span,.contact b{color:#d9efff!important}
+.notice-date{background:rgba(37,143,232,.16)!important;color:#b8e5ff!important}
+.notice-date span{color:#b9d2e9!important}
+.notice-item-title{color:#f1f8ff!important}
+.notice-tab,.filter button{
+  color:#eaf5ff!important;background:rgba(37,143,232,.10)!important;
+  border:1px solid rgba(112,190,255,.32)!important
+}
+.notice-tab.is-active,.filter button.active,.filter button:hover{
+  color:#fff!important;background:rgba(20,117,210,.48)!important;
+  border-color:rgba(139,211,255,.72)!important
+}
+.notice-more{color:#b8e5ff!important}
+.textbtn,.btn,.header-cta{
+  color:#f8fcff!important;background:rgba(20,117,210,.22)!important;
+  border:1px solid rgba(145,205,250,.65)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 20px rgba(6,4,22,.18);
+  transition:background .22s ease,border-color .22s ease,transform .22s ease
+}
+.textbtn:hover,.btn:hover,.header-cta:hover{background:rgba(37,143,232,.34)!important;border-color:#b8e5ff!important;transform:translateY(-2px)}
+.primary{background:rgba(20,117,210,.38)!important;border-color:rgba(145,205,250,.80)!important}
+.outline{background:rgba(255,255,255,.055)!important;border-color:rgba(190,225,250,.58)!important}
+.program-arrow,.archive-arrow,.arrows button{
+  color:#f4f9ff!important;background:rgba(20,117,210,.22)!important;
+  border:1px solid rgba(112,190,255,.48)!important;box-shadow:0 5px 18px rgba(0,0,0,.22)
+}
+.program-dots .swiper-pagination-bullet,.archive-dots .swiper-pagination-bullet{background:#4f8fc9!important}
+.program-dots .swiper-pagination-bullet-active,.archive-dots .swiper-pagination-bullet-active{background:#8bd3ff!important}
+.state{background:rgba(37,143,232,.20)!important;color:#d6efff!important}
+.state.done,.state.plan{background:rgba(37,143,232,.16)!important;color:#d6efff!important}
+/* 팝업존의 카드도 우주 톤에 맞춰 채도와 밝기 조정 */
+.popup-zone{background:rgba(12,32,59,.76)!important;border:1px solid rgba(120,190,245,.22)}
+.popup-zone .title-bar{color:#d6efff!important}
+.popupzone{background:rgba(9,26,49,.82)!important}
+.popupzone .swiper-slide img{background:transparent!important}
+.popupzone .popup-card,.popupzone [class*="popup-card-"]{filter:saturate(.72) brightness(.88)}
+footer{background:rgba(4,12,27,.92)!important;border-top:1px solid rgba(120,190,245,.20)}
+.family-site-label,.footbrand{color:#f4f9ff!important}
+.family-site-select{color:#f4f9ff!important;background:rgba(20,117,210,.18)!important;border:1px solid rgba(120,190,245,.55)!important}
+.family-site-select option{background:#102746;color:#fff}
+/* 모바일 메뉴도 동일한 다크 글래스 */
+@media(max-width:950px){
+ .nav{background:rgba(7,18,38,.96)!important;border-color:rgba(120,190,245,.28)!important;box-shadow:0 15px 34px rgba(0,0,0,.35)!important;backdrop-filter:blur(18px)!important}
+ .nav-group>.nav-top{color:#f4f9ff!important;border-color:rgba(150,200,240,.15)!important}
+ .nav-group>.nav-top:before{color:#8bd3ff!important}
+ .mega-column{background:rgba(37,143,232,.10)!important}
+ .mega-column li a{color:#c9e4fb!important}
+}
+
+/* ===== 샘플 스타일 적용: 보라빛 반투명 버튼 + 섹션 제목 가운데 정렬 ===== */
+:root{
+  --btn-purple:linear-gradient(115deg,rgba(23,105,210,.42),rgba(98,86,220,.52) 62%,rgba(128,83,201,.55));
+  --btn-purple-hover:linear-gradient(115deg,rgba(40,130,235,.58),rgba(118,104,238,.68) 62%,rgba(148,100,220,.70));
+  --btn-purple-line:rgba(190,170,255,.55);
+}
+.textbtn,.btn,.header-cta,.primary,.outline,
+.program-arrow,.archive-arrow,.arrows button,
+.notice-tab.is-active,.filter button.active{
+  color:#fff!important;
+  background:var(--btn-purple)!important;
+  border:1px solid var(--btn-purple-line)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px rgba(30,20,90,.28),0 0 18px rgba(110,90,230,.14)!important;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  letter-spacing:.04em
+}
+.textbtn:hover,.btn:hover,.header-cta:hover,.primary:hover,.outline:hover,
+.program-arrow:hover,.archive-arrow:hover,.arrows button:hover,
+.notice-tab:hover,.filter button:hover{
+  background:var(--btn-purple-hover)!important;
+  border-color:rgba(215,200,255,.85)!important
+}
+.notice-tab,.filter button{
+  background:rgba(98,86,220,.12)!important;
+  border-color:rgba(170,150,255,.38)!important
+}
+.menu-toggle{
+  background:var(--btn-purple)!important;
+  border:1px solid var(--btn-purple-line)!important
+}
+
+/* 섹션 제목(키커·제목·설명·버튼)을 가운데 정렬 */
+.section-head,.curriculum-heading,.overview-copy,.notice-layout>div:first-child{
+  text-align:center;
+  max-width:760px;
+  margin-left:auto!important;margin-right:auto!important
+}
+.section-head .kicker,.overview-copy .kicker,.notice-layout .kicker{justify-content:center}
+.kicker:before{display:none!important}
+.overview-copy{padding:0!important;margin-bottom:34px!important}
+.overview-copy .desc,.section-head .desc,.notice-layout .desc{margin-left:auto;margin-right:auto;max-width:640px}
+/* 좌우 2단이던 구성은 제목을 위로 올리고 내용은 아래에 배치 */
+.overview-grid,.notice-layout{grid-template-columns:1fr!important;gap:0!important}
+.overview-grid{align-items:start}
+.audience-grid{grid-template-columns:repeat(4,1fr)!important}
+.notice-box{width:100%;max-width:880px;margin:34px auto 0}
+.program-intro{flex-direction:column!important;align-items:center!important;text-align:center;gap:6px!important}
+.program-intro .section-head{margin-bottom:0!important}
+@media(max-width:950px){
+  .audience-grid{grid-template-columns:repeat(2,1fr)!important}
+}
+
+</style>
+<style>.footlogo{display:block;height:34px;width:auto;max-width:220px;object-fit:contain}@media(max-width:600px){.footlogo{height:30px}}</style>
+<style>
+/* AID 사업단 소개 섹션 (신규) */
+.aid-intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:6%;align-items:end}
+.aid-intro-copy{min-width:0}
+.aid-intro-points{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.aid-intro-points li{position:relative;padding-left:18px;color:var(--muted);font-size:15px;line-height:1.6}
+.aid-intro-points li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.aid-intro-video{margin:0;width:100%;max-width:440px;justify-self:end;min-width:0;position:relative}
+.aid-intro-video video{display:block;width:100%;max-width:100%;aspect-ratio:854/460;height:auto;object-fit:cover;object-position:center;background:#000;border-radius:14px;border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.28)}
+.aid-intro-video figcaption{position:absolute;left:0;right:0;top:100%;margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+/* 전체화면 버튼 숨김 (Chrome·Edge·Safari) */
+.aid-intro-video video::-webkit-media-controls-fullscreen-button{display:none!important}
+@media(max-width:950px){
+  .aid-intro-grid{grid-template-columns:1fr;gap:28px}
+  .aid-intro-video{justify-self:start;max-width:440px}
+  .aid-intro-video figcaption{position:static}
+}
+</style>
+<style>
+/* 큰 글자(히어로 제목·섹션 제목) 줄바꿈: 단어가 화면보다 길면 다음 줄로 내려오게 함 */
+.copy h1,.hero-line,.hero-line-mask,.section h2,.section h3,.notice-board-title{overflow-wrap:anywhere;word-break:keep-all;min-width:0}
+.copy h1,.hero-line,.hero-line-mask{max-width:100%}
+@media(max-width:600px){
+  .copy h1{font-size:clamp(27px,8.4vw,36px);line-height:1.22}
+}
+</style>
+<style>
+/* 히어로: 기본 그래픽 없이 GitHub 그림이 바로 보이도록 */
+.hero-art{display:none!important}
+.slide:not(.has-hero-image),.slide.s2:not(.has-hero-image),.slide.s3:not(.has-hero-image){background:#0c1d38}
+</style>
+<link rel="preload" as="image" href="https://raw.githubusercontent.com/aid-ws/aid/main/images/hero1.jpg" media="(min-width:601px)" fetchpriority="high">
+<link rel="preload" as="image" href="https://raw.githubusercontent.com/aid-ws/aid/main/images/hero1_m.jpg" media="(max-width:600px)" fetchpriority="high">
+<style>.curriculum-heading p{word-break:keep-all}.m-br{display:none}@media(max-width:600px){.m-br{display:inline}}</style>
+<style>
+/* ===== AI GENERATED 배지 · 푸터 안내 ===== */
+.ai-badge{position:absolute;right:max(16px,2.5vw);bottom:22px;z-index:5;display:inline-flex;align-items:center;gap:6px;padding:clamp(5px,.5vw + 3px,7px) clamp(10px,1vw + 6px,15px);border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.95);color:#16356b;font-size:clamp(10px,.35vw + 8.5px,12px);font-weight:700;letter-spacing:.14em;line-height:1;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.18);animation:aiBadgeIn .6s ease both}
+.ai-badge-star{color:#2a73d6;letter-spacing:0}
+@keyframes aiBadgeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ai-badge{animation:none;opacity:1}}
+
+footer{flex-wrap:wrap}
+.ai-generated-notice{width:100%;flex:0 0 auto;box-sizing:border-box;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding:12px 18px;border:1px solid rgba(120,190,245,.26);border-radius:12px;background:rgba(255,255,255,.04)}
+.ai-generated-notice h4{margin:0;font-size:11px;font-weight:800;letter-spacing:.16em;color:#82ccff;white-space:nowrap}
+.ai-generated-notice p{margin:0;font-size:12.5px;line-height:1.7;color:#cfdcec;letter-spacing:-.02em;word-break:keep-all}
+.foot-meta{width:100%;flex:0 0 auto;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding-top:14px;border-top:1px solid rgba(120,190,245,.16)}
+.foot-legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;font-size:12px;color:#aabbd0;text-decoration:none;cursor:pointer;transition:color .2s}
+.foot-link:hover,.foot-link:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.foot-link-strong{font-weight:700;color:#e8f1fc}
+.foot-copy{margin:0;font-size:11px;letter-spacing:.04em;color:#8da2bd}
+.foot-dialog{width:min(92vw,460px);padding:0;border:1px solid rgba(120,190,245,.4);border-radius:16px;background:#0d1c34;color:#e6effa;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.foot-dialog::backdrop{background:rgba(2,8,20,.62);backdrop-filter:blur(3px)}
+.foot-dialog-inner{padding:26px 26px 22px}
+.foot-dialog-title{margin:0 0 12px;font-size:17px;font-weight:800;color:#fff}
+.foot-dialog-body{margin:0;font-size:14px;line-height:1.8;color:#cfdcec;word-break:keep-all}
+.foot-dialog-close{display:block;width:100%;height:42px;margin-top:20px;border:0;border-radius:10px;background:linear-gradient(135deg,#1d4f9c,#4b3f99);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+
+/* ===== 공지사항·팝업존 표시 설정 (config.txt) ===== */
+.notice-popup-section.is-config-pending{visibility:hidden}
+.notice-popup-section[hidden],.notice-board[hidden],.popup-zone[hidden]{display:none!important}
+.notice-popup-grid.is-notice-only{grid-template-columns:1fr}
+.notice-popup-grid.is-popup-only{grid-template-columns:minmax(0,420px);justify-content:center}
+.popupzone .swiper-slide a.popup-image-link{display:block;width:100%;height:100%;padding:0;background:none;border-radius:13px;overflow:hidden}
+.popupzone .swiper-slide a.popup-image-link img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ===== 접속 팝업 (공지별 독립 창, 한 줄 중앙 정렬) ===== */
+.ep-layer{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(6,16,34,.58);animation:epIn .3s ease both}
+@keyframes epIn{from{opacity:0}to{opacity:1}}
+.ep-wrap{max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ep-row{--gap:14px;display:flex;gap:var(--gap);max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.ep-row>.ep-win:first-child{margin-left:auto}.ep-row>.ep-win:last-child{margin-right:auto} /* 들어가면 가운데, 넘치면 스크롤 */
+.ep-win{flex:0 0 auto;width:min(380px,calc((100vw - 32px - (var(--n) - 1)*var(--gap))/var(--n)));scroll-snap-align:center;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.38)}
+.ep-bar{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 6px 0 14px;background:#0f2748;color:#d9e8fb;font-size:13px;font-weight:700;letter-spacing:.04em}
+.ep-x{width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.ep-x:hover{background:#ffffff26}
+.ep-img{display:block;background:#0b1d38}
+.ep-img img{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);object-fit:contain}
+.ep-foot{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ep-foot button{padding:10px 18px;border:1px solid #ffffff55;border-radius:30px;background:rgba(15,39,72,.92);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.ep-foot button:hover{background:#1769d2}
+@media(max-width:600px){.ep-win{width:min(340px,calc(100vw - 72px))}.ep-row[style*="--n: 1"] .ep-win{width:min(340px,calc(100vw - 32px))}.ep-foot button{padding:9px 14px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ep-layer{animation:none}}
+
+/* ===== 실행사업 및 성과 카드 이미지 ===== */
+.program-photo.has-image{background-size:cover;background-position:center;background-repeat:no-repeat}
+.program-photo.has-image:after{display:none}
+.program-photo.has-image span{position:absolute;left:10px;bottom:9px;z-index:1;padding:4px 9px;border-radius:20px;background:rgba(6,18,38,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-size:9px;letter-spacing:.12em;color:#e7f3ff}
+
+@media(max-width:600px){
+  .ai-badge{top:14px;bottom:auto;right:14px;max-width:calc(100% - 28px)}
+  .ai-generated-notice{padding:12px 14px}
+  .foot-meta{flex-direction:column;align-items:flex-start}
+}
+</style>
+<style id="aid-menu-subgroup">
+/* 알림마당 > 공지사항 하위 그룹 (기존 메뉴 스타일 상속, 들여쓰기만 추가) */
+.mega-column .sub-label{font-weight:500}
+.mega-column ul.sub-list{list-style:none;margin:8px 0 0;padding:0 0 0 10px;display:grid;justify-items:center;gap:8px;min-height:0;overflow:visible}
+.mega-column ul.sub-list li a{font-size:13px;opacity:.82}
+.mega-column ul.sub-list li a:hover,.mega-column ul.sub-list li a:focus{opacity:1}
+@media(max-width:950px){
+  .mega-column ul.sub-list{justify-items:stretch;margin:0;padding:0 0 4px 14px!important;gap:0;opacity:1!important;overflow:visible}
+  .mega-column ul.sub-list li a{font-size:13px;opacity:.9}
+  .mega-column li.has-sub>.sub-label{display:block}
+}
+</style>
+<style id="aid-performance-css">
+/* 성능 최적화: 디자인은 유지하고 넓은 영역의 블러 합성만 줄임 */
+.header{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.mega-menu{backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+.audience,.program-card,.archive-panel,.archive-card,.curriculum-card,.notice-box{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+.ai-badge{backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important}
+.to-top{backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+@media(max-width:950px){
+  .header,.mega-menu,.nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-group>.nav-top:after,.menu-toggle span,.mega-column,.mega-column ul{transition:none!important}
+}
+</style>
+
+<style id="aid-nav-alignment-final">
+/* PC 메뉴: 대메뉴와 메가메뉴가 동일한 기준선·동일한 3열 너비를 사용 */
+@media (min-width:951px){
+  .header{position:fixed}
+  .nav{
+    width:660px !important;
+    max-width:calc(100vw - 360px) !important;
+    flex:0 1 660px !important;
+    min-width:0 !important;
+    margin-left:auto !important;
+    margin-right:0 !important;
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:0 !important;
+    justify-content:initial !important;
+  }
+  .nav-group{
+    width:100% !important;
+    min-width:0 !important;
+    display:flex !important;
+    justify-content:flex-start !important;
+  }
+  .nav-group>.nav-top{
+    display:inline-flex !important;
+    width:max-content !important;
+    max-width:100% !important;
+    padding:0 !important;
+    justify-content:flex-start !important;
+    white-space:nowrap !important;
+  }
+  .nav-group>.nav-top:after{
+    left:0 !important;
+    right:auto !important;
+    width:100% !important;
+  }
+  .mega-menu{
+    position:fixed !important;
+    top:78px !important;
+    left:0 !important;
+    width:100vw !important;
+  }
+  .mega-menu-inner{
+    width:660px !important;
+    max-width:calc(100vw - 360px) !important;
+    margin:0 4.5% 0 auto !important;
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    column-gap:0 !important;
+    justify-content:initial !important;
+  }
+  .mega-column{
+    width:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
+    text-align:left !important;
+  }
+  .mega-column>ul{
+    width:100% !important;
+    justify-items:start !important;
+  }
+  .mega-column li{width:100% !important}
+  .mega-column li a{white-space:nowrap !important}
+  /* 공지사항 하위 두 항목은 기존처럼 한 단계 안쪽으로 */
+  .mega-column li.has-sub>ul.sub-list{
+    margin:8px 0 0 !important;
+    padding-left:14px !important;
+    box-sizing:border-box !important;
+  }
+}
+</style>
+
+
+<style id="aid-header-scroll-layer-fix">
+/* 헤더와 메뉴를 내부 스크롤 영역보다 위에 유지 */
+.header{
+  position:fixed !important;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000 !important;
+}
+/* PC 메가메뉴는 화면 전체를 기준으로 고정해 오른쪽으로 밀리는 현상 방지 */
+@media (min-width:951px){
+  .mega-menu{
+    position:fixed !important;
+    top:78px !important;
+    left:0 !important;
+    right:0 !important;
+    width:100vw !important;
+    z-index:1001 !important;
+  }
+  /* 하위 메뉴 3열은 기존 대메뉴 정렬 기준을 유지 */
+  .mega-menu-inner{
+    width:min(660px, calc(100vw - 360px)) !important;
+    max-width:660px !important;
+    margin:0 4.5% 0 auto !important;
+  }
+}
+</style>
+
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#/" aria-label="홈으로"><img class="brand-logo" src="images/aid-logo.png" loading="eager" decoding="async" fetchpriority="high" alt="우송정보대학 로고" onload="this.style.display='block';this.nextElementSibling.style.display='none';" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';"><b class="brand-text">WOOSONG</b><small>AID 전환 중점<br>전문대학 지원사업</small></a>
+  <nav class="nav" id="mainNav" aria-label="주요 메뉴">
+    <div class="nav-group"><a class="nav-top" href="about.html">AID사업단</a></div>
+    <div class="nav-group"><a class="nav-top" href="#notice">알림마당</a></div>
+    <div class="nav-group"><a class="nav-top" href="promo.html">홍보실</a></div>
+    <div class="mega-menu" aria-label="전체 메뉴">
+      <div class="mega-menu-inner">
+        <section class="mega-column">
+          <h3><a href="about.html">AID사업단</a></h3>
+          <ul>
+            <li><a href="about.html">사업소개</a></li>
+            <li><a href="location.html">오시는 길</a></li>
+          </ul>
+        </section>
+        <section class="mega-column">
+          <h3><a href="#notice">알림마당</a></h3>
+          <ul>
+            <li class="has-sub">
+              <a class="sub-label" href="#notice">공지사항</a>
+              <ul class="sub-list">
+                <li><a href="https://www.wsi.ac.kr/board/index.jsp?code=square1201" target="_blank" rel="noopener">AID 공지사항</a></li>
+                <li><a href="https://www.wsi.ac.kr/board/index.jsp?code=square0101" target="_blank" rel="noopener">우송정보대학 공지사항</a></li>
+              </ul>
+            </li>
+            <li><a href="https://www.wsi.ac.kr/board/index.jsp?code=square1201" target="_blank" rel="noopener">자료실</a></li>
+          </ul>
+        </section>
+        <section class="mega-column">
+          <h3><a href="promo.html">홍보실</a></h3>
+          <ul>
+            <li><a href="promo.html">홍보</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </nav>
+  <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+</header>
+
+<div class="scroller">
+<main>
+<div class="page home-page active" id="homePage">
+  <section class="hero">
+    <div class="swiper heroSwiper"><div class="swiper-wrapper">
+      <article class="swiper-slide slide"><div class="copy"><div class="eyebrow">AI · DIGITAL TRANSFORMATION</div><h1 class="hero-title"><span class="hero-line hero-line-left">AI로 배우고,</span><span class="hero-line hero-line-left"><em>함께 성장하는</em></span><span class="hero-line-mask"><span class="hero-line hero-line-up">대학과 지역사회</span></span></h1><p>우송정보대학 AID 전환 중점 전문대학 지원사업</p><div class="buttons"><a class="btn primary" href="about.html">사업 알아보기　→</a></div></div><div class="hero-art"><div class="orbit"></div><div class="letters">AID</div></div></article>
+      <article class="swiper-slide slide s2"><div class="copy"><div class="eyebrow">AI COMPETENCY · CAMPUS</div><h1 class="hero-title"><span class="hero-line hero-line-left">대학에서 지역·산업체까지,</span><span class="hero-line hero-line-left"><em>현장 중심 AI 역량</em> 강화</span></h1><p>교직원 연수 · 재학생 프로그램 · 지역사회 맞춤형 교육 운영</p><div class="buttons"><a class="btn primary" href="#programs">실행사업 보기　→</a></div></div><div class="hero-art"><div class="orbit"></div><div class="letters">AI+</div></div></article>
+      <article class="swiper-slide slide s3"><div class="copy"><div class="eyebrow">AI-BASED CURRICULUM</div><h1 class="hero-title"><span class="hero-line hero-line-left">전공과 AI가 만나는</span><span class="hero-line hero-line-left"><em>실무형 교육과정</em></span></h1><p>AI 기초부터 전공연계 · 소단위 과정(MD)까지 단계별 운영</p><div class="buttons"><a class="btn primary" href="#curriculum">교육과정 보기　→</a></div></div><div class="hero-art"><div class="orbit"></div><div class="letters">X+AI</div></div></article>
+    </div><div class="controls"><div class="swiper-pagination"></div><div class="arrows"><button class="prev" type="button" aria-label="이전 배너">‹</button><button class="next" type="button" aria-label="다음 배너">›</button><button class="hero-toggle" type="button" aria-label="배너 멈춤" aria-pressed="false">Ⅱ</button></div></div></div>
+      <div class="ai-badge" role="note" aria-label="AI GENERATED"><span class="ai-badge-star" aria-hidden="true">✦</span>AI GENERATED</div>
+  </section>
+
+  <section class="notice-popup-section" id="notice" aria-label="공지사항 및 팝업존">
+    <div class="notice-popup-grid">
+      <div class="notice-board">
+        <div class="notice-board-head">
+          <h2 class="notice-board-title">NOTICE</h2>
+          <div class="notice-tabs">
+            <button class="notice-more" type="button" aria-label="공지사항 더보기">＋</button>
+          </div>
+        </div>
+        <div class="notice-list" aria-live="polite">
+          <a class="notice-item" href="#notice"><span class="notice-date"><strong>12.08</strong><span>2026</span></span><span class="notice-item-title">AID 전환 중점 전문대학 지원사업 교육 프로그램 안내</span><span class="notice-new">N</span></a>
+          <a class="notice-item" href="#notice"><span class="notice-date"><strong>12.05</strong><span>2026</span></span><span class="notice-item-title">교직원 대상 생성형 AI 실무 활용 교육 운영 안내</span><span class="notice-new">N</span></a>
+          <a class="notice-item" href="#notice"><span class="notice-date"><strong>12.02</strong><span>2026</span></span><span class="notice-item-title">재직자 AI 융합 직무특화 단기과정 참여 안내</span><span class="notice-new">N</span></a>
+          <a class="notice-item" href="#notice"><span class="notice-date"><strong>11.28</strong><span>2026</span></span><span class="notice-item-title">지역주민 디지털·AI 활용 교육 프로그램 안내</span><span class="notice-new">N</span></a>
+          <a class="notice-item" href="#notice"><span class="notice-date"><strong>11.25</strong><span>2026</span></span><span class="notice-item-title">2026 AID 사업 주요 교육 및 프로그램 운영 소식</span><span class="notice-new">N</span></a>
+        </div>
+      </div>
+      <aside class="popup-zone" aria-label="팝업존">
+        <div class="popupzone swiper">
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide" data-popup-board-item>
+              <a class="popup-card popup-card-one" href="#programs" data-popup-link>
+                <span class="popup-kicker">WOOSONG AID PROGRAM</span>
+                <span class="popup-main">AI와 함께하는<br><strong>새로운 배움</strong></span>
+                <span class="popup-sub">대학과 지역사회를 잇는 AI 교육</span>
+                <span class="popup-orbit" aria-hidden="true"></span>
+                <span class="popup-chip">AI EDUCATION</span>
+              </a>
+            </li>
+            <li class="swiper-slide" data-popup-board-item>
+              <a class="popup-card popup-card-two" href="#programs" data-popup-link>
+                <span class="popup-kicker">AI FOR EVERYONE</span>
+                <span class="popup-main">지역과 함께하는<br><strong>AI 교육</strong></span>
+                <span class="popup-sub">누구나 쉽게 배우고 활용하는 디지털 역량</span>
+                <span class="popup-orbit" aria-hidden="true"></span>
+                <span class="popup-chip">LOCAL COMMUNITY</span>
+              </a>
+            </li>
+            <li class="swiper-slide" data-popup-board-item>
+              <a class="popup-card popup-card-three" href="#curriculum" data-popup-link>
+                <span class="popup-kicker">AI + MAJOR</span>
+                <span class="popup-main">전공과 AI의<br><strong>새로운 융합</strong></span>
+                <span class="popup-sub">전공 특성에 맞춘 실무 중심 AI 교육과정</span>
+                <span class="popup-orbit" aria-hidden="true"></span>
+                <span class="popup-chip">X + AI CURRICULUM</span>
+              </a>
+            </li>
+            <li class="swiper-slide" data-popup-board-item>
+              <a class="popup-card popup-card-four" href="#programs" data-popup-link>
+                <span class="popup-kicker">AI FOR FACULTY & STAFF</span>
+                <span class="popup-main">일하는 방식의<br><strong>AI 혁신</strong></span>
+                <span class="popup-sub">교직원 생성형 AI 실무 역량 강화 프로그램</span>
+                <span class="popup-orbit" aria-hidden="true"></span>
+                <span class="popup-chip">AI PRACTICAL CLASS</span>
+              </a>
+            </li>
+            <li class="swiper-slide" data-popup-board-item>
+              <a class="popup-card popup-card-five" href="#programs" data-popup-link>
+                <span class="popup-kicker">AI WITH COMMUNITY</span>
+                <span class="popup-main">지역과 함께<br><strong>미래를 열다</strong></span>
+                <span class="popup-sub">지역주민과 소상공인을 위한 AI·디지털 교육</span>
+                <span class="popup-orbit" aria-hidden="true"></span>
+                <span class="popup-chip">COMMUNITY AI</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="title-bar">
+          <h3><strong>POP UP</strong> ZONE</h3>
+          <div class="pagination">
+            <div class="popupzone-swiper-pagination"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- AID 사업단 소개 (신규 섹션: 왼쪽 소개 텍스트 / 오른쪽 대표 홍보영상) -->
+  <section class="section aid-intro" id="aid-intro" aria-label="AID 사업단 소개"><div class="wrap aid-intro-grid">
+    <div class="aid-intro-copy">
+      <div class="kicker">AID PROJECT TEAM</div>
+      <h2>AID 사업단 소개</h2>
+      <p class="desc">AID사업단은 AI·DX 교육혁신을 통해 대학과 지역사회의 AI 활용 역량을 키웁니다.</p>
+      <ul class="aid-intro-points">
+        <li>교육부 AID 전환 중점 전문대학 지원사업</li>
+        <li>교직원 · 재학생 · 지역사회 · 산업체 대상 AI 교육</li>
+        <li>전공 연계 AI 교육과정과 현장 중심 프로그램</li>
+      </ul>
+    </div>
+    <figure class="aid-intro-video">
+      <video id="aidIntroVideo" controls muted controlslist="nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback preload="none" playsinline webkit-playsinline width="854" height="460" aria-label="AID 사업단">
+        <source data-src="https://raw.githubusercontent.com/aid-ws/aid/main/movies/aid_mp4_low.mp4" type="video/mp4">
+        이 브라우저에서는 영상을 재생할 수 없습니다.
+      </video>
+      <figcaption>AID 사업단 대표 홍보영상</figcaption>
+    </figure>
+  </div></section>
+
+  <section class="section" id="overview"><div class="wrap overview-grid">
+    <div class="overview-copy"><div class="kicker">ABOUT AID PROJECT</div><h2>AI 역량, 대학에서<br>지역사회까지</h2><p class="desc">교육부 AID 전환 중점 전문대학 지원사업은 AI·DX 교육혁신을 통해 대학 구성원의 역량을 높이고,<br> 지역사회와 산업체로 AI 활용 기반을 확장하는 사업입니다.</p><a class="textbtn" href="about.html">사업소개 자세히 보기　→</a></div>
+    <div class="audience-grid">
+      <a class="audience" href="#programs"><span class="tag">01 · FACULTY & STAFF</span><h3>교직원</h3><p>AI 실무특강 · 직무 활용 교육 · 자격 취득</p></a>
+      <a class="audience" href="#programs"><span class="tag">02 · STUDENTS</span><h3>재학생</h3><p>전공연계 AI 교과 <br> 원데이 프로그램<br>프롬프트 경진대회</p></a>
+      <a class="audience" href="#programs"><span class="tag">03 · COMMUNITY</span><h3>지역사회</h3><p>어르신 디지털 교육 <br>소상공인 AI 활용 교육</p></a>
+      <a class="audience" href="#programs"><span class="tag">04 · INDUSTRY</span><h3>산업체</h3><p>재직자 대상 맞춤형 AI 직무교육</p></a>
+    </div>
+  </div></section>
+
+  <section class="section soft" id="programs"><div class="wrap">
+    <div class="program-intro"><div class="section-head"><div class="kicker">PROGRAMS & OUTCOMES</div><h2>실행사업 및 성과</h2><p class="desc">수요자별 특성과 현장 요구를 반영한 AI 교육을 추진합니다.</p></div><a class="textbtn" href="#programs">전체 사업 보기　→</a></div>
+    <div class="programSwiper-wrap">
+      <button class="program-arrow program-prev" type="button" aria-label="이전 실행사업">‹</button>
+      <div class="swiper programSwiper" aria-label="실행사업 및 성과 슬라이드">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><article class="program-card"><div class="program-photo"><span>FACULTY AI CLASS</span></div><div class="program-card-body"><small>교직원</small><h3>AI 실무특강 및 역량 강화</h3><p>교직원 대상 AI 교육 8회 운영 및<br> KT AICE 교육·자격증 취득 과정</p><span class="state done">운영 완료</span></div></article></div>
+          <div class="swiper-slide"><article class="program-card"><div class="program-photo"><span>STUDENT PROGRAM</span></div><div class="program-card-body"><small>재학생</small><h3>원데이마스터·경진대회</h3><p>AI 교육 및 견학 프로그램, 프롬프트 경진대회 참여·운영</p><span class="state done">운영 완료</span></div></article></div>
+          <div class="swiper-slide"><article class="program-card"><div class="program-photo"><span>DIGITAL COMMUNITY</span></div><div class="program-card-body"><small>지역사회</small><h3>디지털·AI 활용 교육</h3><p>경로당 키오스크 교육 및 지역주민·소상공인 대상 교육 추진</p><span class="state">운영 예정<br></span></div></article></div>
+          <div class="swiper-slide"><article class="program-card"><div class="program-photo"><span>AI FOR INDUSTRY</span></div><div class="program-card-body"><small>산업체</small><h3>재직자 AI 직무교육</h3><p>산업체 수요를 반영한 AI 융합 직무특화 단기과정 기획</p><span class="state plan">기획·운영 준비</span></div></article></div>
+        </div>
+      </div>
+      <button class="program-arrow program-next" type="button" aria-label="다음 실행사업">›</button>
+      <div class="program-dots" aria-label="실행사업 슬라이드 페이지"></div>
+    </div>
+  </div></section>
+
+  <section class="section" id="curriculum"><div class="wrap">
+    <div class="section-head curriculum-heading">
+      <div class="kicker">AI CURRICULUM DEVELOPMENT</div>
+      <h2>AI 교육과정 <br class="m-br">개발 및 개편</h2>
+      <p class="desc">전 전공 학생의 AI 기초부터 전공연계(X+AI), 소단위 전공과정(MD)까지 단계별 실무 교육과정을 운영합니다.</p>
+    </div>
+    <div class="curriculum-cards">
+      <article class="curriculum-card"><span class="curriculum-num">01</span><div class="curriculum-icon">AI</div><h3>AI 기초·교양</h3><p>생성형 AI 원리, 프롬프트 활용 등 <br>전교생 기초 역량</p></article>
+      <article class="curriculum-card"><span class="curriculum-num">02</span><div class="curriculum-icon">X+</div><h3>전공연계(X+AI)</h3><p>각 전공 직무 데이터 분석<br>프로세스 AI 통합 교육</p></article>
+      <article class="curriculum-card"><span class="curriculum-num">03</span><div class="curriculum-icon">MD</div><h3>소단위 과정(MD)·비교과</h3><p>모듈형 집중과정 <br>특강·공모전·세미나 연계</p></article>
+      <article class="curriculum-card"><span class="curriculum-num">04</span><div class="curriculum-icon">✦</div><h3>학습성과 인증</h3><p>학점 누적 인정 및 디지털 배지 발급</p></article>
+    </div>
+  </div></section>
+
+  <section class="section soft"><div class="wrap notice-layout">
+    <div><div class="kicker">AID NEWS & NOTICE</div><h2>알림마당</h2><p class="desc">교육 일정과 사업 관련 주요 소식을 확인할 수 있습니다.</p><a class="textbtn" href="#notice">공지사항·자료실 보기　→</a></div>
+    <div class="notice-box"><div class="notice-row"><strong>공지사항 및 교육 일정</strong><span>게시 예정</span></div><div class="notice-row"><strong>사업 관련 자료 및 안내</strong><span>게시 예정</span></div><div class="contact"><span>문의 <b>042-629-6142, 6143</b></span><span><b>aid@wsu.ac.kr</b></span></div></div>
+  </div></section>
+</div>
+
+</main>
+
+<footer>
+  <div>
+    <div class="footbrand"><img class="footlogo" src="images/aid-logo.png" loading="lazy" decoding="async" alt="우송정보대학 로고" onerror="this.replaceWith(document.createTextNode('WOOSONG INFORMATION COLLEGE'))"></div>
+    <div class="footcopy">우송정보대학 AID 전환 중점 전문대학 지원사업</div>
+  </div>
+  <div class="family-site">
+    <label class="family-site-label" for="familySite">FAMILY SITE</label>
+    <select class="family-site-select" id="familySite" aria-label="관련 기관 홈페이지 바로가기">
+      <option value="">관련 기관 바로가기</option>
+      <option value="https://www.moe.go.kr/">교육부</option>
+      <option value="https://www.nrf.re.kr/">한국연구재단</option>
+      <option value="https://www.wsi.ac.kr/">우송정보대학</option>
+    </select>
+  </div>
+  <section class="ai-generated-notice" id="aiGeneratedNotice" aria-labelledby="aiGeneratedTitle">
+    <h4 id="aiGeneratedTitle"><span aria-hidden="true">✦</span> AI GENERATED CONTENT</h4>
+    <p>본 홈페이지는 생성형 AI 기술을 활용해 제작되었으며, 사용된 이미지와 홍보영상도 AI로 생성한 콘텐츠입니다.</p>
+  </section>
+  <div class="foot-meta">
+    <nav class="foot-legal" aria-label="푸터 안내 메뉴">
+      <a class="foot-link foot-link-strong" href="https://wsi.ac.kr/page/index.jsp?code=etc0201" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a>
+      <button type="button" class="foot-link" data-foot-dialog="copyright">저작권 안내</button>
+      <button type="button" class="foot-link" data-foot-dialog="email">이메일 무단수집 거부</button>
+    </nav>
+    <p class="foot-copy">© WOOSONG INFORMATION COLLEGE. ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+<dialog class="foot-dialog" id="footDialog" aria-labelledby="footDialogTitle">
+  <div class="foot-dialog-inner">
+    <h3 class="foot-dialog-title" id="footDialogTitle"></h3>
+    <p class="foot-dialog-body"></p>
+    <button type="button" class="foot-dialog-close">닫기</button>
+  </div>
+</dialog>
+</div><!-- /.scroller -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+// 히어로 이미지는 첫 배너부터 로드하고, 다음 배너는 전환 직전에 지연 로드
+const heroMobile=window.matchMedia('(max-width:600px)');
+let heroSwiperInstance=null;
+const heroLoadMode=new WeakMap();
+function heroImageUrl(index,mobile,ext){
+  const base=`https://raw.githubusercontent.com/aid-ws/aid/main/images/hero${index+1}`;
+  return `${base}${mobile?'_m':''}.${ext}`;
+}
+function ensureHeroImage(slide){
+  if(!slide) return;
+  const slides=[...document.querySelectorAll('.heroSwiper .swiper-slide')];
+  const rawIndex=slide.getAttribute('data-swiper-slide-index');
+  const index=Number.isInteger(Number(rawIndex)) && rawIndex!==null ? Number(rawIndex) : Math.max(0,slides.indexOf(slide));
+  const mobile=heroMobile.matches;
+  const mode=mobile?'mobile':'desktop';
+  if(heroLoadMode.get(slide)===mode || slide.dataset.heroLoading===mode) return;
+  heroLoadMode.set(slide,mode);
+  slide.dataset.heroLoading=mode;
+  slide.classList.remove('hero-image-ready','is-text-animated');
+  const candidates=mobile
+    ? [heroImageUrl(index,true,'jpg'),heroImageUrl(index,false,'jpg'),heroImageUrl(index,false,'png')]
+    : [heroImageUrl(index,false,'jpg'),heroImageUrl(index,false,'png')];
+  const tryLoad=(candidateIndex)=>{
+    if(candidateIndex>=candidates.length){
+      delete slide.dataset.heroLoading;
+      slide.classList.remove('has-hero-image');
+      slide.classList.add('hero-image-ready');
+      animateHeroTextIfActive(slide);
+      return;
+    }
+    const image=new Image();
+    image.decoding='async';
+    image.fetchPriority=index===0?'high':'low';
+    image.onload=()=>{
+      if(heroMobile.matches!==mobile) return;
+      delete slide.dataset.heroLoading;
+      slide.style.backgroundImage=`linear-gradient(90deg,rgba(8,22,43,.50) 0%,rgba(8,22,43,.28) 42%,rgba(8,22,43,.06) 100%),url('${candidates[candidateIndex]}')`;
+      slide.style.backgroundPosition=mobile?'center bottom':'right center';
+      slide.classList.add('has-hero-image','hero-image-ready');
+      animateHeroTextIfActive(slide);
+    };
+    image.onerror=()=>tryLoad(candidateIndex+1);
+    image.src=candidates[candidateIndex];
+  };
+  tryLoad(0);
+}
+function loadActiveAndNextHero(){
+  if(!heroSwiperInstance) return;
+  const slides=heroSwiperInstance.slides;
+  ensureHeroImage(slides[heroSwiperInstance.activeIndex]);
+  const nextIndex=(heroSwiperInstance.activeIndex+1)%slides.length;
+  ensureHeroImage(slides[nextIndex]);
+}
+heroMobile.addEventListener('change',()=>{
+  document.querySelectorAll('.heroSwiper .swiper-slide').forEach(slide=>{
+    heroLoadMode.delete(slide);
+    delete slide.dataset.heroLoading;
+    slide.classList.remove('hero-image-ready','is-text-animated');
+  });
+  if(heroSwiperInstance) loadActiveAndNextHero();
+  else ensureHeroImage(document.querySelector('.heroSwiper .swiper-slide'));
+});
+
+// 글자 애니메이션을 지금 바로 (처음부터) 시작
+function startHeroText(slide){
+  slide.classList.remove('is-text-animated');
+  void slide.offsetWidth; // 애니메이션을 처음부터 다시 시작하기 위한 처리
+  slide.classList.add('is-text-animated');
+}
+
+function animateHeroTextIfActive(slide){
+  if(!slide || !slide.classList.contains('hero-image-ready')) return;
+  // 슬라이더가 아직 시작 전(설정 파일 불러오는 중)이면 첫 번째 배너를 현재 배너로 보고 기다리지 않음
+  const swiperReady=!!document.querySelector('.heroSwiper.swiper-initialized');
+  const firstSlide=document.querySelector('.heroSwiper .swiper-slide');
+  const isActive=slide.classList.contains('swiper-slide-active') || (!swiperReady && slide===firstSlide);
+  if(!isActive) return;
+  if(slide.classList.contains('is-text-animated')) return; // 이미 시작했으면 다시 시작하지 않음
+  startHeroText(slide); // 이미지가 보이는 즉시 시작 (대기시간 없음)
+}
+
+function initPopupSwiper(){
+  const popupZoneElement=document.querySelector('.popupzone');
+  if(!popupZoneElement || typeof Swiper==='undefined' || popupZoneElement.swiper) return;
+  if(popupZoneElement.querySelectorAll('.swiper-slide').length<2) return;
+  new Swiper(popupZoneElement,{
+    effect:'fade',fadeEffect:{crossFade:true},loop:true,speed:800,
+    autoplay:{delay:4500,disableOnInteraction:false},
+    pagination:{el:'.popupzone-swiper-pagination',clickable:true},
+    a11y:{enabled:true}
+  });
+}
+function initHeroAndProgramSwipers(){
+  if(typeof Swiper==='undefined') return;
+  const heroElement=document.querySelector('.heroSwiper');
+  if(heroElement && !heroElement.swiper){
+    heroSwiperInstance=new Swiper(heroElement,{
+      effect:'fade',fadeEffect:{crossFade:true},loop:true,speed:1400,
+      autoplay:{delay:7000,disableOnInteraction:false},
+      pagination:{el:'.hero .swiper-pagination',clickable:true},
+      navigation:{nextEl:'.hero .next',prevEl:'.hero .prev'},
+      keyboard:{enabled:true},a11y:{enabled:true},
+      on:{
+        init:function(){heroSwiperInstance=this;loadActiveAndNextHero();},
+        slideChangeTransitionStart:function(){
+          this.slides.forEach(slide=>slide.classList.remove('is-text-animated'));
+          const active=this.slides[this.activeIndex];
+          ensureHeroImage(active);
+          ensureHeroImage(this.slides[(this.activeIndex+1)%this.slides.length]);
+          if(active && active.classList.contains('hero-image-ready')) startHeroText(active);
+        },
+        slideChangeTransitionEnd:function(){animateHeroTextIfActive(this.slides[this.activeIndex]);}
+      }
+    });
+  }
+  const heroToggle=document.querySelector('.hero-toggle');
+  if(heroToggle && !heroToggle.dataset.bound){
+    heroToggle.dataset.bound='true';
+    heroToggle.addEventListener('click',()=>{
+      if(!heroSwiperInstance) return;
+      if(heroSwiperInstance.autoplay.running){
+        heroSwiperInstance.autoplay.stop();
+        heroToggle.textContent='▶';heroToggle.setAttribute('aria-label','배너 재생');heroToggle.setAttribute('aria-pressed','true');
+      }else{
+        heroSwiperInstance.autoplay.start();
+        heroToggle.textContent='Ⅱ';heroToggle.setAttribute('aria-label','배너 멈춤');heroToggle.setAttribute('aria-pressed','false');
+      }
+    });
+  }
+  const programs=document.querySelector('.programSwiper');
+  if(programs && !programs.swiper) new Swiper(programs,{
+    slidesPerView:1.12,spaceBetween:12,speed:650,grabCursor:true,watchOverflow:true,
+    navigation:{nextEl:'.program-next',prevEl:'.program-prev'},
+    pagination:{el:'.program-dots',clickable:true},
+    breakpoints:{600:{slidesPerView:2,spaceBetween:15},950:{slidesPerView:3,spaceBetween:16}},
+    a11y:{enabled:true}
+  });
+}
+const toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('mainNav');
+const navGroups=[...nav.querySelectorAll('.nav-group')];
+const topMenuLinks=navGroups.map(group=>group.querySelector('.nav-top'));
+const megaMenu=nav.querySelector('.mega-menu');
+const megaInner=nav.querySelector('.mega-menu-inner');
+const megaColumns=[...megaInner.querySelectorAll('.mega-column')];
+function arrangeMenuColumns(){
+  const mobile=window.innerWidth<=950;
+  megaColumns.forEach((column,index)=>{
+    if(mobile){
+      navGroups[index].appendChild(column); // 각 대메뉴 바로 아래에 해당 서브메뉴 배치
+    }else{
+      megaInner.appendChild(column); // PC에서는 한 줄 메가 메뉴로 복귀
+    }
+  });
+}
+function sizeMobileMenu(){
+  if(window.innerWidth>950){
+    nav.style.removeProperty('width');
+    return;
+  }
+  const labels=[...nav.querySelectorAll('.nav-top, .mega-column li a')];
+  const probe=document.createElement('span');
+  const style=getComputedStyle(labels.find(el=>el.matches('.mega-column li a'))||labels[0]);
+  Object.assign(probe.style,{
+    position:'absolute',visibility:'hidden',whiteSpace:'nowrap',
+    font:style.font,letterSpacing:style.letterSpacing,
+    width:'max-content',left:'-9999px',top:'-9999px'
+  });
+  document.body.appendChild(probe);
+  let widest=0;
+  labels.forEach(el=>{
+    probe.textContent=el.textContent.trim();
+    widest=Math.max(widest,probe.getBoundingClientRect().width+(el.closest('.sub-list')?16:0));
+  });
+  probe.remove();
+  const target=Math.min(Math.ceil(widest+48),window.innerWidth-24);
+  nav.style.width=target+'px';
+}
+function closeMenu(){
+  if(toggle&&nav){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','메뉴 열기');nav.classList.remove('is-open');}
+  topMenuLinks.forEach(link=>link.setAttribute('aria-expanded','false'));
+  megaColumns.forEach(column=>column.classList.remove('is-expanded'));
+}
+toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.setAttribute('aria-label',open?'메뉴 열기':'메뉴 닫기');nav.classList.toggle('is-open',!open);});
+// 모바일 아코디언: 누른 대메뉴 바로 아래에서 해당 하위 메뉴만 펼침
+ topMenuLinks.forEach((link,index)=>{
+   link.setAttribute('aria-expanded','false');
+   link.addEventListener('click',event=>{
+     if(window.innerWidth>950) return;
+     event.preventDefault();
+     const column=megaColumns[index];
+     const willOpen=!column.classList.contains('is-expanded');
+     megaColumns.forEach((item,i)=>{item.classList.toggle('is-expanded',i===index&&willOpen);topMenuLinks[i].setAttribute('aria-expanded',String(i===index&&willOpen));});
+   });
+ });
+nav.querySelectorAll('.mega-column a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<=950)closeMenu();}));
+const menuBreakpoint=window.matchMedia('(max-width:950px)');
+let menuResizeFrame=0;
+function syncMenuForBreakpoint(){
+  arrangeMenuColumns();
+  if(menuBreakpoint.matches) sizeMobileMenu();
+  else { nav.style.removeProperty('width'); closeMenu(); }
+}
+syncMenuForBreakpoint();
+const onMenuBreakpointChange=()=>syncMenuForBreakpoint();
+if(menuBreakpoint.addEventListener) menuBreakpoint.addEventListener('change',onMenuBreakpointChange);
+else if(menuBreakpoint.addListener) menuBreakpoint.addListener(onMenuBreakpointChange);
+window.addEventListener('resize',()=>{
+  if(!menuBreakpoint.matches || menuResizeFrame) return;
+  menuResizeFrame=requestAnimationFrame(()=>{menuResizeFrame=0;sizeMobileMenu();});
+},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+
+// 공지사항 더보기 플러스 아이콘: 마우스를 올리면 한 바퀴 회전
+const noticeMore=document.querySelector('.notice-more');
+if(noticeMore){
+  noticeMore.addEventListener('mouseenter',()=>{
+    noticeMore.classList.remove('is-spinning');
+    void noticeMore.offsetWidth;
+    noticeMore.classList.add('is-spinning');
+  });
+  noticeMore.addEventListener('animationend',()=>noticeMore.classList.remove('is-spinning'));
+}
+
+// ===== 홈페이지 설정 파일(config.txt) =====
+// GitHub의 config.txt를 먼저 읽고, 실패하면 같은 폴더의 config.txt, 그것도 없으면 기본값을 사용합니다.
+// 변수 이름은 config.txt와 동일합니다. (popup_ / notice_ / popupzone_ ...)
+// GitHub images 폴더의 이미지 원본 주소
+const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/aid-ws/aid/main/images/';
+// config.txt는 images 폴더가 아닌 저장소 루트에서 불러옵니다.
+const CONFIG_RAW_URL = 'https://raw.githubusercontent.com/aid-ws/aid/main/config.txt';
+
+const DEFAULT_SITE_CONFIG = {
+  popup_enabled: true,      popup_count: 1,
+  notice_enabled: true,     notice_count: 3,
+  popupzone_enabled: true,  popupzone_count: 3,
+  popup_image1: 'main_notice1.jpg', popup_image2: 'main_notice2.jpg', popup_image3: 'main_notice3.jpg',
+  popupzone_image1: 'popupzone1.jpg', popupzone_image2: 'popupzone2.jpg', popupzone_image3: 'popupzone3.jpg'
+};
+// 개수 상한: 접속 팝업 3개, 팝업존 3개, 공지 5개
+const MAX_COUNT = { popup_count: 3, popupzone_count: 3, notice_count: 5 };
+function parseYesNo(value){
+  const v = String(value).trim().toLowerCase();
+  if(['y','yes','true','1','on'].includes(v)) return true;
+  if(['n','no','false','0','off'].includes(v)) return false;
+  return null; // 알 수 없는 값은 무시하고 기본값 유지
+}
+
+function parseSiteConfig(text){
+  const config = {...DEFAULT_SITE_CONFIG};
+  text.replace(/^\uFEFF/, '').split(/\r?\n/).forEach(line=>{
+    const trimmed = line.trim();
+    if(!trimmed || trimmed.startsWith('#')) return;
+    const separator = trimmed.indexOf('=');
+    if(separator < 0) return;
+    const key = trimmed.slice(0, separator).trim();
+    const value = trimmed.slice(separator + 1).trim();
+    if(key in MAX_COUNT){
+      const number = Number.parseInt(value, 10);
+      if(Number.isFinite(number) && number > 0) config[key] = Math.min(number, MAX_COUNT[key]);
+    }else if(typeof DEFAULT_SITE_CONFIG[key] === 'boolean'){
+      const flag = parseYesNo(value);
+      if(flag !== null) config[key] = flag;
+    }else if(/^(popup|popupzone)_image[1-3]$/.test(key)){
+      config[key] = value.split('/').pop(); // 이미지는 파일명만 사용
+    }
+  });
+  return config;
+}
+
+async function fetchConfigText(url){
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(), 2200); // 설정 파일 요청은 짧게 제한
+  try{
+    const response = await fetch(url, {cache:'no-cache', signal:controller.signal});
+    if(!response.ok) throw new Error(url + ' 응답 ' + response.status);
+    return await response.text();
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+async function loadSiteConfig(){
+  let config = {...DEFAULT_SITE_CONFIG};
+  const sources = ['./config.txt', CONFIG_RAW_URL];
+  for(const url of sources){
+    try{
+      config = parseSiteConfig(await fetchConfigText(url));
+      console.info('config.txt 적용 완료:', config);
+      break;
+    }catch(error){
+      console.warn('config.txt 읽기 실패:', url, error);
+    }
+  }
+
+  const section = document.querySelector('.notice-popup-section');
+  try{
+    const grid = document.querySelector('.notice-popup-grid');
+    const noticeBoard = document.querySelector('.notice-board');
+    const noticeItems = document.querySelectorAll('.notice-list .notice-item');
+    const popupAside = document.querySelector('.popup-zone');
+    const popupItems = document.querySelectorAll('.popupzone [data-popup-board-item]');
+
+    if(noticeBoard) noticeBoard.hidden = !config.notice_enabled;
+    if(popupAside) popupAside.hidden = !config.popupzone_enabled;
+    // 둘 다 N이면 구역 전체 숨김, 하나만 N이면 남은 쪽이 자리를 채움
+    if(section) section.hidden = !(config.notice_enabled || config.popupzone_enabled);
+    if(grid){
+      grid.classList.toggle('is-notice-only', config.notice_enabled && !config.popupzone_enabled);
+      grid.classList.toggle('is-popup-only', !config.notice_enabled && config.popupzone_enabled);
+    }
+    noticeItems.forEach((item,index)=>{ if(index >= config.notice_count) item.remove(); });
+    popupItems.forEach((item,index)=>{ if(index >= config.popupzone_count) item.remove(); });
+  }finally{
+    if(section) section.classList.remove('is-config-pending'); // 설정 확인 후 화면에 표시
+  }
+  return config; // 이후 팝업·팝업존 이미지 적용에 사용
+}
+
+// ===== 이미지 불러오기 공통 =====
+// 이미지가 있으면 사용하고, 없으면 null (GitHub 주소 → 같은 폴더 순서로 확인)
+function loadFirstImage(urls){
+  return new Promise(resolve=>{
+    const tryNext = i=>{
+      if(i >= urls.length) return resolve(null);
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = ()=>resolve(img);
+      img.onerror = ()=>tryNext(i+1);
+      img.src = urls[i];
+    };
+    tryNext(0);
+  });
+}
+const loadConfigImage = name => name ? loadFirstImage([GITHUB_RAW_BASE + encodeURIComponent(name), encodeURIComponent(name)]) : Promise.resolve(null);
+// ===== 메인 팝업존 이미지 (config: popupzone_image1~3) =====
+function applyPopupImages(config){
+  config=config||DEFAULT_SITE_CONFIG;
+  const items=[...document.querySelectorAll('.popupzone [data-popup-board-item]')];
+  items.forEach((item,index)=>{
+    const name=config['popupzone_image'+(index+1)];
+    const link=item.querySelector('[data-popup-link]');
+    if(!name||!link) return;
+    loadConfigImage(name).then(img=>{
+      if(!img||!link.isConnected) return;
+      const label=(link.querySelector('.popup-main')?.textContent||'AID 사업단 팝업').replace(/\s+/g,' ').trim();
+      img.alt=label;img.decoding='async';
+      link.className='popup-image-link';link.removeAttribute('href');link.replaceChildren(img);
+    });
+  });
+}
+
+// ===== 접속 팝업 (config: popup_enabled, popup_count, popup_image1~3) =====
+const ENTRY_POPUP_KEY = 'aidEntryPopupHideDate';
+const todayKey = ()=>{ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); };
+function entryPopupHiddenToday(){
+  try{ return localStorage.getItem(ENTRY_POPUP_KEY) === todayKey(); }catch(e){ return false; }
+}
+
+async function showEntryPopup(config){
+  config = config || DEFAULT_SITE_CONFIG;
+  if(!config.popup_enabled || entryPopupHiddenToday()) return;
+  const count = Math.min(config.popup_count, MAX_COUNT.popup_count);
+  const names = Array.from({length: count}, (_,i)=>config['popup_image' + (i+1)]);
+  // 이미지가 실제로 있는 팝업만 표시 (최대 4초 대기)
+  const loaded = await Promise.race([
+    Promise.all(names.map(loadConfigImage)),
+    new Promise(resolve=>setTimeout(()=>resolve([]), 4000))
+  ]);
+  const shown = loaded.map((img,i)=>({img, no:i+1})).filter(x=>x.img);
+  if(!shown.length) return;
+
+  // 전체 틀(어두운 배경 + 팝업 묶음 + 하단 버튼)
+  const layer = document.createElement('div');
+  layer.className = 'ep-layer';
+  layer.setAttribute('role','dialog');
+  layer.setAttribute('aria-modal','true');
+  layer.setAttribute('aria-label','공지 팝업');
+  const row = document.createElement('div');
+  row.className = 'ep-row';
+  row.style.setProperty('--n', shown.length);
+  const closeAll = ()=>{ layer.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e=>{ if(e.key === 'Escape') closeAll(); };
+
+  shown.forEach(({img,no})=>{
+    const win = document.createElement('div');
+    win.className = 'ep-win';
+    const bar = document.createElement('div');
+    bar.className = 'ep-bar';
+    const title = document.createElement('span');
+    title.textContent = '공지 ' + no;
+    const x = document.createElement('button');
+    x.type = 'button'; x.className = 'ep-x'; x.setAttribute('aria-label','이 팝업 닫기'); x.textContent = '×';
+    x.addEventListener('click', ()=>{ win.remove(); if(!row.children.length) closeAll(); }); // 개별 닫기
+    bar.append(title, x);
+    img.alt = '공지 팝업 ' + no;
+    const body = document.createElement('div'); // 데모: 링크 없이 이미지만 표시 (게시판 연결은 홈피팀 작업)
+    body.className = 'ep-img';
+    body.appendChild(img);
+    win.append(bar, body);
+    row.appendChild(win);
+  });
+
+  const foot = document.createElement('div');
+  foot.className = 'ep-foot';
+  const hide = document.createElement('button');
+  hide.type = 'button'; hide.textContent = '오늘 하루 보지 않기';
+  hide.addEventListener('click', ()=>{ try{ localStorage.setItem(ENTRY_POPUP_KEY, todayKey()); }catch(e){} closeAll(); });
+  const all = document.createElement('button');
+  all.type = 'button'; all.textContent = '전체 닫기';
+  all.addEventListener('click', closeAll);
+  foot.append(hide, all);
+
+  const wrap = document.createElement('div');
+  wrap.className = 'ep-wrap';
+  wrap.append(row, foot);
+  layer.appendChild(wrap);
+  document.body.appendChild(layer);
+  document.addEventListener('keydown', onKey);
+  all.focus({preventScroll:true});
+}
+
+// ===== 실행사업 및 성과 카드 이미지 (GitHub의 program1.jpg ~ program4.jpg) =====
+function applyProgramPhotos(){
+  const boxes=[...document.querySelectorAll('.programSwiper .program-photo')];
+  const load=box=>{
+    if(box.dataset.photoRequested) return;
+    box.dataset.photoRequested='true';
+    const index=boxes.indexOf(box)+1;
+    const url=GITHUB_RAW_BASE+'program'+index+'.jpg';
+    const img=new Image();img.decoding='async';img.fetchPriority='low';
+    img.onload=()=>{box.style.backgroundImage='url("'+url+'")';box.classList.add('has-image');};
+    img.src=url;
+  };
+  if(!('IntersectionObserver' in window)){boxes.forEach(load);return;}
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){load(entry.target);observer.unobserve(entry.target);}
+    });
+  },{root:null,rootMargin:'350px 0px',threshold:0.01});
+  boxes.forEach(box=>observer.observe(box));
+}
+
+// 홍보영상은 화면 근처에 도달했을 때만 실제 파일을 요청
+(function(){
+  const video=document.getElementById('aidIntroVideo');
+  const source=video?.querySelector('source[data-src]');
+  if(!video||!source) return;
+  let loaded=false;
+  const loadVideo=()=>{
+    if(loaded) return;
+    loaded=true;source.src=source.dataset.src;source.removeAttribute('data-src');video.load();
+  };
+  video.addEventListener('pointerdown',loadVideo,{once:true,passive:true});
+  video.addEventListener('keydown',loadVideo,{once:true});
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){loadVideo();observer.disconnect();}
+    },{rootMargin:'500px 0px'});
+    observer.observe(video);
+  }
+})();
+
+// 홍보영상 전체화면 차단 (일부 브라우저가 전체화면 버튼을 못 숨기는 경우를 대비한 보조 장치)
+(function(){
+  const video=document.getElementById('aidIntroVideo');
+  if(!video) return;
+  video.addEventListener('dblclick',e=>e.preventDefault());
+  video.addEventListener('webkitbeginfullscreen',()=>{ if(video.webkitExitFullscreen) video.webkitExitFullscreen(); });
+  const leaveFullscreen=()=>{
+    const el=document.fullscreenElement||document.webkitFullscreenElement;
+    if(el===video){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
+  };
+  document.addEventListener('fullscreenchange',leaveFullscreen);
+  document.addEventListener('webkitfullscreenchange',leaveFullscreen);
+})();
+
+// 푸터: 저작권 안내 · 이메일 무단수집 거부 팝업
+(function(){
+  const dlg=document.getElementById('footDialog');
+  if(!dlg) return;
+  const title=dlg.querySelector('.foot-dialog-title');
+  const body=dlg.querySelector('.foot-dialog-body');
+  const texts={
+    copyright:{t:'저작권 안내',b:'본 홈페이지에 게시된 글, 이미지, 영상 등 모든 콘텐츠는 우송정보대학 AID사업단의 사업 소개를 위해 제작되었으며, 사전 허락 없이 무단으로 복제·배포·전재하거나 상업적으로 이용할 수 없습니다. 콘텐츠 이용이 필요하신 경우 사업단으로 문의해 주세요. (문의 042-629-6142, 6143 · aid@wsu.ac.kr)'},
+    email:{t:'이메일 무단수집 거부',b:'본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집되는 것을 거부하며, 이를 위반할 경우 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」에 따라 처벌받을 수 있습니다.'}
+  };
+  const closeDlg=()=>{ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+  document.querySelectorAll('[data-foot-dialog]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const d=texts[btn.dataset.footDialog];
+      if(!d) return;
+      title.textContent=d.t;
+      body.textContent=d.b;
+      if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    });
+  });
+  dlg.querySelector('.foot-dialog-close').addEventListener('click',closeDlg);
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) closeDlg(); }); // 바깥 영역을 누르면 닫힘
+})();
+
+initHeroAndProgramSwipers(); // 설정 파일·팝업 이미지와 무관하게 첫 화면부터 초기화
+ensureHeroImage(document.querySelector('.heroSwiper .swiper-slide'));
+applyProgramPhotos();
+loadSiteConfig().then(config=>{
+  initPopupSwiper(); // 설정에 따른 슬라이드 수 조정 후 팝업존만 초기화
+  applyPopupImages(config); // 이미지 요청은 비동기로 처리해 초기화 대기에서 제외
+  window.setTimeout(()=>showEntryPopup(config),700);
+}).catch(error=>{
+  console.warn('홈페이지 설정 적용 실패:',error);
+  initPopupSwiper();
+});
+
+// Family Site에서 기관을 선택하면 해당 홈페이지를 새 창으로 엽니다.
+const familySite = document.getElementById('familySite');
+if(familySite){
+  familySite.addEventListener('change',()=>{
+    const url = familySite.value;
+    if(url) window.open(url,'_blank','noopener,noreferrer');
+    familySite.selectedIndex = 0; // 선택 후 기본 문구로 되돌립니다.
+  });
+}
+
+
+// Canvas 별빛 애니메이션 제거: 정적 배경 이미지로 대체
+
+</script>
+<script id="aid-mobile-top-menu">
+/* 모바일(950px 이하): 대메뉴는 이동 링크 없이 하위 메뉴만 여닫습니다. PC에서는 링크를 되돌립니다. */
+(function(){
+  const mq=window.matchMedia('(max-width:950px)');
+  document.querySelectorAll('#mainNav .nav-top').forEach(a=>{
+    const url=a.getAttribute('href');
+    function apply(){
+      if(mq.matches){a.removeAttribute('href');a.setAttribute('role','button');a.tabIndex=0;a.style.cursor='pointer';}
+      else{a.setAttribute('href',url);a.removeAttribute('role');a.removeAttribute('tabindex');a.style.cursor='';}
+    }
+    apply();mq.addEventListener('change',apply);
+    a.addEventListener('keydown',e=>{if(mq.matches&&!e.defaultPrevented&&(e.key==='Enter'||e.key===' ')){e.preventDefault();a.click();}});
+  });
+})();
+</script>
+<style id="aid-top-btn-style">
+/* 맨 위로 가기 버튼 */
+.to-top{position:fixed;right:max(18px,2.2vw);bottom:max(22px,env(safe-area-inset-bottom,0px) + 14px);z-index:95;width:48px;height:48px;padding:0;display:grid;place-items:center;border:1px solid rgba(139,211,255,.55);border-radius:50%;background:rgba(8,20,44,.72);color:#8bd3ff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.32),0 0 18px rgba(37,143,232,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s,box-shadow .2s}
+.to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover,.to-top:focus-visible{background:#258fe8;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.36),0 0 24px rgba(37,143,232,.55)}
+.to-top:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.to-top svg{width:20px;height:20px;display:block}
+@media(max-width:600px){.to-top{width:42px;height:42px;right:14px}.to-top svg{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){.to-top{transition:none}}
+</style>
+<button type="button" class="to-top" id="toTopBtn" aria-label="페이지 맨 위로 이동">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script id="aid-top-btn">
+(function(){
+  const btn=document.getElementById('toTopBtn');
+  const scroller=document.querySelector('.scroller');
+  if(!btn||!scroller)return;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const SHOW_AFTER=400;
+  let ticking=false;
+  function update(){
+    ticking=false;
+    btn.classList.toggle('is-visible',scroller.scrollTop>SHOW_AFTER);
+  }
+  scroller.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(update);}
+  },{passive:true});
+  btn.addEventListener('click',function(){
+    scroller.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});
+  });
+  update();
+})();
+</script>
+</body></html>
