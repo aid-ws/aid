@@ -48,11 +48,11 @@ popup_board3=게시글번호
 notice_enabled=true
 
 # 메인 공지사항 표시 개수
-notice_count=4
+notice_count=3
 
 # 게시판 연결 여부 (true: 연결 / false: 연결 안 함)
 # 홈페이지팀 작업 필요한 부분
-notice_link_enabled=false
+notice_link_enabled=true
 
 # ------------------------------------------
 # [2-2] index 파일 히어로 섹션 아래 부분2
