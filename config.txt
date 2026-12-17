@@ -94,11 +94,11 @@ popupzone_board3=게시글번호
 
 # 유튜브 채널 주소
 #youtube=https://www.youtube.com/channel/UCCUE06lHzDNazJgnBPxB2BA
-youtube=https://www.youtube.com/channel/UCbmKrNMWbnUtnsFrvSg76_A
+youtube=https://youtu.be/nr472c-xcRo
 
 # 유튜브 쇼츠 주소
 #shorts=https://www.youtube.com/channel/UCCUE06lHzDNazJgnBPxB2BA
-shorts=https://www.youtube.com/channel/UCbmKrNMWbnUtnsFrvSg76_A
+shorts=https://youtube.com/shorts/cqeo62djoT0
 
 # 인스타그램 주소
 insta=https://www.instagram.com/woosong_college/
