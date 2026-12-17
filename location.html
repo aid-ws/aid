@@ -1205,5 +1205,26 @@ if(familySite){familySite.addEventListener('change',()=>{const url=familySite.va
 })();
 </script>
 <script src="admin.js"></script>
+<script id="aid-menu-align">
+/* PC: 펼침 메뉴의 세 칸을 위 메뉴(nav)의 실제 위치와 너비에 맞춥니다. */
+(function(){
+  const header=document.querySelector('.header'),nav=document.getElementById('mainNav');
+  const inner=nav&&nav.querySelector('.mega-menu-inner');
+  if(!header||!inner)return;
+  function align(){
+    const props=['width','max-width','margin'];
+    if(window.innerWidth<=950){props.forEach(p=>inner.style.removeProperty(p));return;}
+    const n=nav.getBoundingClientRect(),h=header.getBoundingClientRect();
+    inner.style.setProperty('width',n.width+'px');
+    inner.style.setProperty('max-width','none');
+    inner.style.setProperty('margin','0 0 0 '+(n.left-h.left)+'px');
+  }
+  align();
+  window.addEventListener('resize',align);
+  window.addEventListener('load',align);
+  nav.addEventListener('mouseenter',align);
+  nav.addEventListener('focusin',align);
+})();
+</script>
 </body>
 </html>
