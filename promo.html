@@ -689,14 +689,26 @@ const PROMO={
     if(!response.ok)throw new Error('config.txt를 불러오지 못했습니다.');
     return response.text();
   }).then(config=>{
+    const youtubeItems={};
+    const shortsItems={};
     config.split(/\r?\n/).forEach(line=>{
-      const match=line.match(/^\s*(youtube|shorts|insta)\s*=\s*(.*?)\s*$/i);
-      if(!match)return;
-      const key=match[1].toLowerCase(), value=match[2];
-      if(key==='youtube')PROMO.videos=parseList(value);
-      else if(key==='shorts')PROMO.shorts=parseList(value);
-      else if(key==='insta')PROMO.instaUrl=value;
+      const match=line.match(/^\s*(youtube|shorts)(\d*)\s*=\s*(.*?)\s*$/i);
+      if(match){
+        const type=match[1].toLowerCase();
+        const number=Number(match[2] || 1);
+        const value=match[3];
+        const ids=parseList(value);
+        if(ids.length){
+          if(type==='youtube')youtubeItems[number]=ids;
+          else shortsItems[number]=ids;
+        }
+        return;
+      }
+      const instaMatch=line.match(/^\s*insta\s*=\s*(.*?)\s*$/i);
+      if(instaMatch)PROMO.instaUrl=instaMatch[1].trim();
     });
+    PROMO.videos=Object.keys(youtubeItems).map(Number).sort((a,b)=>a-b).flatMap(n=>youtubeItems[n]).slice(0,2);
+    PROMO.shorts=Object.keys(shortsItems).map(Number).sort((a,b)=>a-b).flatMap(n=>shortsItems[n]).slice(0,3);
     link($('instaLink'),PROMO.instaUrl);
     render();
   }).catch(error=>{
