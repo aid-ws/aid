@@ -102,7 +102,8 @@ youtube2=https://youtu.be/nr472c-xcRo
 # 첫 번째 쇼츠는 shorts= 에 입력하세요.
 # 추가 쇼츠는 shorts2=, shorts3= 순서로 입력할 수 있습니다.
 shorts=https://youtube.com/shorts/cqeo62djoT0
-shorts1=https://youtube.com/shorts/cqeo62djoT0
+shorts2=https://youtube.com/shorts/cqeo62djoT0
+shorts3=https://youtube.com/shorts/cqeo62djoT0
 
 # 인스타그램 주소
 insta=https://www.instagram.com/woosong_college/
