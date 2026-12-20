@@ -587,45 +587,120 @@ h1,h2,h3,.tl{overflow-wrap:anywhere;word-break:keep-all;min-width:0;max-width:10
   .infra-note{font-size:11px;line-height:1.65;text-align:center;word-break:keep-all}
 }
 
-/* ---------- 8. 푸터 ---------- */
+/* ---------- 8. 푸터 (index.html과 동일) ---------- */
 footer{
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
   gap:20px;
   padding:34px 6%;
-  background:rgba(5,7,22,.9);
-  border-top:1px solid rgba(196,181,253,.18);
   color:#d8e4f2;
+  background:rgba(4,12,27,.92);
+  border-top:1px solid rgba(120,190,245,.20);
 }
-.footlogo{display:block;height:34px;width:auto;max-width:220px;object-fit:contain}
-.footbrand{font-size:18px;font-weight:900;color:#f5f1ff}
-.footcopy{font-size:11px;color:#bcb5d5}
+.footbrand{color:var(--ink);font-size:18px;font-weight:900}
+.footlogo{display:block;width:auto;height:34px;max-width:220px;object-fit:contain}
+.footcopy{color:#aabbd0;font-size:11px}
+
 .family-site{display:flex;align-items:center;gap:12px}
-.family-site-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:#dce8f7;white-space:nowrap}
+.family-site-label{color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
 .family-site-select{
   width:220px;
   max-width:100%;
   height:42px;
   padding:0 38px 0 14px;
-  border:1px solid rgba(170,150,255,.45);
+  border:1px solid rgba(120,190,245,.55);
   border-radius:6px;
-  background:rgba(98,86,220,.18);
-  color:#f5efff;
+  outline:none;
+  background:rgba(20,117,210,.18);
+  color:var(--ink);
   font:600 12px Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
   cursor:pointer;
-  outline:none;
 }
-.family-site-select:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(56,217,255,.18)}
-.family-site-select option{background:#17132e;color:#fff}
+.family-site-select:focus{border-color:#75b8ff;box-shadow:0 0 0 3px rgba(117,184,255,.19)}
+.family-site-select option{background:#102746;color:#fff}
+
+.ai-generated-notice{
+  display:flex;
+  flex:0 0 auto;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 16px;
+  width:100%;
+  padding:12px 18px;
+  border:1px solid rgba(120,190,245,.26);
+  border-radius:12px;
+  background:rgba(255,255,255,.04);
+}
+.ai-generated-notice h4{margin:0;color:#82ccff;font-size:11px;font-weight:800;letter-spacing:.16em;white-space:nowrap}
+.ai-generated-notice p{margin:0;color:#cfdcec;font-size:12.5px;line-height:1.7;letter-spacing:-.02em;word-break:keep-all}
+
+.foot-meta{
+  display:flex;
+  flex:0 0 auto;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 24px;
+  width:100%;
+  padding-top:14px;
+  border-top:1px solid rgba(120,190,245,.16);
+}
+.foot-legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot-link{
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  color:#aabbd0;
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+  transition:color .2s;
+}
+.foot-link:hover,.foot-link:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.foot-link-strong{color:#e8f1fc;font-weight:700}
+.foot-copy{margin:0;color:#8da2bd;font-size:11px;letter-spacing:.04em}
+
+/* 저작권 · 이메일 무단수집 안내창 */
+.foot-dialog{
+  width:min(92vw,460px);
+  padding:0;
+  border:1px solid rgba(120,190,245,.4);
+  border-radius:16px;
+  background:#0d1c34;
+  color:#e6effa;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.foot-dialog::backdrop{background:rgba(2,8,20,.62);backdrop-filter:blur(3px)}
+.foot-dialog-inner{padding:26px 26px 22px}
+.foot-dialog-title{margin:0 0 12px;color:#fff;font-size:17px;font-weight:800}
+.foot-dialog-body{margin:0;color:#cfdcec;font-size:14px;line-height:1.8;word-break:keep-all}
+.foot-dialog-close{
+  display:block;
+  width:100%;
+  height:42px;
+  margin-top:20px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(135deg,#1d4f9c,#4b3f99);
+  color:#fff;
+  font:inherit;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+
 @media(max-width:950px){
-  .family-site{width:100%;justify-content:flex-start;flex-wrap:wrap}
+  .family-site{flex-wrap:wrap;justify-content:flex-start;width:100%}
   .family-site-select{width:min(100%,320px)}
 }
 @media(max-width:600px){
-  footer{align-items:flex-start;flex-direction:column;padding:30px 5%}
+  footer{flex-direction:column;align-items:flex-start;padding:30px 5%}
   .footlogo{height:30px}
-  .family-site{align-items:flex-start;flex-direction:column}
+  .ai-generated-notice{padding:12px 14px}
+  .foot-meta{flex-direction:column;align-items:flex-start}
 }
 
 /* ---------- 10. 움직임 효과 (마우스를 올릴 수 있는 기기에서만) ---------- */
@@ -815,7 +890,11 @@ footer{
         onerror="this.replaceWith(document.createTextNode('WOOSONG INFORMATION COLLEGE'))"
       >
      </a>
-    </div> 
+    </div>
+    <div class="footcopy">
+      우송정보대학 AID 전환 중점 전문대학 지원사업
+    </div>
+  </div>
   <div class="family-site">
     <label class="family-site-label" for="familySite">FAMILY SITE</label>
     <select class="family-site-select" id="familySite" aria-label="관련 기관 홈페이지 바로가기">
@@ -825,7 +904,26 @@ footer{
       <option value="https://www.wsi.ac.kr/">우송정보대학</option>
     </select>
   </div>
+  <section class="ai-generated-notice" id="aiGeneratedNotice" aria-labelledby="aiGeneratedTitle">
+    <h4 id="aiGeneratedTitle"><span aria-hidden="true">✦</span> AI GENERATED CONTENT</h4>
+    <p>본 홈페이지는 생성형 AI 기술을 활용해 제작되었으며, 사용된 이미지와 홍보영상도 AI로 생성한 콘텐츠입니다.</p>
+  </section>
+  <div class="foot-meta">
+    <nav class="foot-legal" aria-label="푸터 안내 메뉴">
+      <a class="foot-link foot-link-strong" href="https://www.wsi.ac.kr/page/index.jsp?code=etc0201" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a>
+      <button type="button" class="foot-link" data-foot-dialog="copyright">저작권 안내</button>
+      <button type="button" class="foot-link" data-foot-dialog="email">이메일 무단수집 거부</button>
+    </nav>
+    <p class="foot-copy">© WOOSONG INFORMATION COLLEGE. ALL RIGHTS RESERVED.</p>
+  </div>
 </footer>
+<dialog class="foot-dialog" id="footDialog" aria-labelledby="footDialogTitle">
+  <div class="foot-dialog-inner">
+    <h3 class="foot-dialog-title" id="footDialogTitle"></h3>
+    <p class="foot-dialog-body"></p>
+    <button type="button" class="foot-dialog-close">닫기</button>
+  </div>
+</dialog>
 </div><!-- /.scroller -->
 <button type="button" class="to-top" id="toTopBtn" aria-label="페이지 맨 위로 이동">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -1025,6 +1123,30 @@ footer{
   sync();
   window.addEventListener('resize',sync,{passive:true});
   if('ResizeObserver' in window)new ResizeObserver(sync).observe(scroller);
+})();
+
+// 푸터: 저작권 안내 · 이메일 무단수집 거부 팝업
+(function(){
+  const dlg=document.getElementById('footDialog');
+  if(!dlg) return;
+  const title=dlg.querySelector('.foot-dialog-title');
+  const body=dlg.querySelector('.foot-dialog-body');
+  const texts={
+    copyright:{t:'저작권 안내',b:'본 홈페이지에 게시된 글, 이미지, 영상 등 모든 콘텐츠는 우송정보대학 AID사업단의 사업 소개를 위해 제작되었으며, 사전 허락 없이 무단으로 복제·배포·전재하거나 상업적으로 이용할 수 없습니다.'},
+    email:{t:'이메일 무단수집 거부',b:'본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집되는 것을 거부하며, 이를 위반할 경우 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」에 따라 처벌받을 수 있습니다.'}
+  };
+  const closeDlg=()=>{ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+  document.querySelectorAll('[data-foot-dialog]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const d=texts[btn.dataset.footDialog];
+      if(!d) return;
+      title.textContent=d.t;
+      body.textContent=d.b;
+      if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    });
+  });
+  dlg.querySelector('.foot-dialog-close').addEventListener('click',closeDlg);
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) closeDlg(); }); // 바깥 영역을 누르면 닫힘
 })();
 </script>
 </body>

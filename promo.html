@@ -24,7 +24,6 @@
 .archive-panel{border:1px solid #d9e7fb;border-radius:20px;background:linear-gradient(120deg,#f2f7ff,#e8f1ff);padding:34px;display:grid;grid-template-columns:.7fr 1.8fr;gap:35px;align-items:center}.archive-panel h2{font-size:30px}.archive-view{position:relative;min-width:0;padding:0 2px 28px}.archiveSwiper{height:auto;min-height:0;overflow:hidden;padding:6px 4px 14px;margin:-6px -4px -14px}.archiveSwiper .swiper-slide{height:auto}.archive-card{height:100%;background:#fff;border:1px solid #dce7f5;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(31,55,79,.08)}.archive-photo{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,#cfdef1,#b4c9e2);color:#7894b7;font-size:12px;font-weight:800}.archive-card-body{padding:15px 17px 18px}.archive-card-body small{font-size:12px;color:#1769d2;font-weight:800}.archive-card-body h3{font-size:16px;line-height:1.4;margin:5px 0 7px}.archive-card-body p{font-size:12px;line-height:1.5;color:#66758b;margin:0}.archive-arrow{position:absolute;top:36%;z-index:2;width:32px;height:32px;border:1px solid #b8c9df;border-radius:50%;background:#fff;color:#142746;font-size:21px;cursor:pointer}.archive-prev{left:-12px}.archive-next{right:-12px}.archive-dots{display:flex;justify-content:center;gap:6px;margin-top:16px}.archive-dots .swiper-pagination-bullet{width:8px;height:8px;border-radius:20px;background:#b7c8dc;opacity:1;margin:0!important}.archive-dots .swiper-pagination-bullet-active{width:23px;background:#1769d2}
 .curriculum-heading{max-width:760px;margin-bottom:34px}.curriculum-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.curriculum-card{position:relative;min-height:230px;padding:25px 22px;border:1px solid #dce7f5;border-radius:17px;background:linear-gradient(145deg,#fff,#f5f8fd);transition:.25s}.curriculum-card:hover{transform:translateY(-4px);box-shadow:0 15px 36px #183d7015}.curriculum-num{position:absolute;top:20px;right:21px;color:#a8bad0;font-size:12px;font-weight:900;letter-spacing:.08em}.curriculum-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#eaf2ff;color:#1769d2;font-size:16px;font-weight:900;margin-bottom:23px}.curriculum-card h3{font-size:17px;line-height:1.4;color:var(--navy);margin:0 0 10px}.curriculum-card p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
 .notice-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:6%;align-items:center}.notice-box{padding:28px 30px;border:1px solid #dce7f5;border-radius:16px;background:#fff}.notice-row{display:flex;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #edf1f6;font-size:14px}.notice-row:last-child{border:0}.notice-row span{color:var(--muted);font-size:12px;white-space:nowrap}.contact{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:#526b8b;font-size:13px}.contact b{color:var(--navy)}
-footer{background:#0d1c34;color:#d8e4f2;padding:34px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px}.footbrand{font-size:18px;font-weight:900;color:white}.footcopy,.footlinks{font-size:11px;color:#aabbd0}.footlinks{display:flex;gap:20px}
 @media(max-width:950px){.menu-toggle{display:flex}.header{height:70px}.header-cta{display:none}.overview-grid,.notice-layout{grid-template-columns:1fr}.curriculum-cards{grid-template-columns:repeat(2,1fr)}.overview-copy{padding:0;margin-bottom:25px}.program-intro{align-items:flex-start;flex-direction:column}.archive-panel{grid-template-columns:1fr}.archive-panel .section-head{margin:0}.program-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.header{padding:0 5%;height:66px}.brand b{font-size:19px}.brand small{font-size:10px}.heroSwiper{height:590px;min-height:560px}.slide{padding:55px 7%;align-items:flex-start}.copy{width:100%}.copy h1{font-size:39px}.copy p{font-size:14px;max-width:300px}.hero-art{width:75%;right:-5%;bottom:7%;top:auto;height:40%;transform:none;opacity:.7}.letters{font-size:125px}.controls{left:7%}.wrap{width:90%}.section{padding:58px 0}.audience-grid{gap:9px}.audience{min-height:145px;padding:16px 14px}.audience h3{font-size:16px}.audience p{font-size:11px}.program-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.program-photo{height:105px}.program-card-body{padding:14px 13px 16px}.program-card-body h3{font-size:15px}.program-card-body p{font-size:11px}.filter{gap:5px}.filter button{padding:8px 11px;font-size:11px}.archive-panel{padding:24px 18px}.archive-arrow{display:none}.curriculum-cards{gap:9px}.curriculum-card{padding:18px 15px;min-height:205px}.curriculum-card h3{font-size:15px}.curriculum-card p{font-size:11px}.curriculum-icon{width:42px;height:42px;margin-bottom:18px}.info-grid{grid-template-columns:1fr}.sub-hero{padding:48px 0}.sub-content{padding:42px 0 65px}.notice-box{padding:20px}.notice-row{font-size:12px}footer{align-items:flex-start;flex-direction:column;padding:30px 5%}.footlinks{flex-wrap:wrap}}
 
@@ -349,11 +348,122 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .overview-band{background:linear-gradient(120deg,rgba(35,29,66,.78),rgba(15,17,43,.76))!important;border:1px solid rgba(196,181,253,.24)!important;backdrop-filter:blur(12px)}.fact{background:rgba(167,139,250,.10)!important;border-color:rgba(196,181,253,.22)!important}.fact strong{color:#f4efff!important}
 .target-icon,.infra-symbol{background:rgba(167,139,250,.18)!important;color:#d7c8ff!important}
 .about-cta{background:linear-gradient(110deg,rgba(77,55,142,.72),rgba(80,73,151,.56) 60%,rgba(71,104,158,.52))!important;border:1px solid rgba(196,181,253,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.about-cta h2{color:#fff!important}.about-cta p{color:#e5ddf8!important}.about-cta a{color:#f8f5ff!important;background:rgba(139,92,246,.25)!important;border:1px solid rgba(221,211,255,.58)!important}
-footer{background:rgba(5,7,22,.9)!important;border-top:1px solid rgba(196,181,253,.18)!important;color:#d8e4f2!important}
-.footbrand{color:#f5f1ff!important}.footcopy,.footlinks{color:#bcb5d5!important}.footlinks a:hover{color:#d8c8ff!important}
-.family-site{display:flex;align-items:center;gap:12px}.family-site-label{font-size:11px;font-weight:800;color:#dce8f7;letter-spacing:.08em;white-space:nowrap}.family-site-select{width:220px;max-width:100%;height:42px;padding:0 38px 0 14px;border:1px solid rgba(196,181,253,.5);border-radius:6px;background:rgba(139,92,246,.18);color:#f5efff;font:600 12px Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;cursor:pointer;outline:none}.family-site-select:focus{border-color:#c4b5fd;box-shadow:0 0 0 3px rgba(167,139,250,.2)}.family-site-select option{background:#17132e;color:#fff}
-@media(max-width:950px){.nav{background:rgba(12,10,31,.97)!important;border-color:rgba(196,181,253,.25)!important;box-shadow:0 15px 34px rgba(0,0,0,.35)!important;backdrop-filter:blur(18px)!important}.nav-group>.nav-top{color:#f5f1ff!important;border-color:rgba(210,199,255,.13)!important}.nav-group>.nav-top:before{color:#c4b5fd!important}.mega-column{background:rgba(167,139,250,.09)!important}.mega-column li a{color:#d8d0ed!important}.family-site{width:100%;justify-content:flex-start;flex-wrap:wrap}.family-site-select{width:min(100%,320px)}}
-@media(max-width:600px){.family-site{align-items:flex-start;flex-direction:column}.family-site-select{width:min(100%,320px)}}
+/* 푸터 (index.html과 동일) */
+footer{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:34px 6%;
+  color:#d8e4f2;
+  background:rgba(4,12,27,.92);
+  border-top:1px solid rgba(120,190,245,.20);
+}
+.footbrand{color:#f4f9ff;font-size:18px;font-weight:900}
+.footlogo{display:block;width:auto;height:34px;max-width:220px;object-fit:contain}
+.footcopy{color:#aabbd0;font-size:11px}
+
+.family-site{display:flex;align-items:center;gap:12px}
+.family-site-label{color:#f4f9ff;font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.family-site-select{
+  width:220px;
+  max-width:100%;
+  height:42px;
+  padding:0 38px 0 14px;
+  border:1px solid rgba(120,190,245,.55);
+  border-radius:6px;
+  outline:none;
+  background:rgba(20,117,210,.18);
+  color:#f4f9ff;
+  font:600 12px Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
+  cursor:pointer;
+}
+.family-site-select:focus{border-color:#75b8ff;box-shadow:0 0 0 3px rgba(117,184,255,.19)}
+.family-site-select option{background:#102746;color:#fff}
+
+.ai-generated-notice{
+  display:flex;
+  flex:0 0 auto;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 16px;
+  width:100%;
+  padding:12px 18px;
+  border:1px solid rgba(120,190,245,.26);
+  border-radius:12px;
+  background:rgba(255,255,255,.04);
+}
+.ai-generated-notice h4{margin:0;color:#82ccff;font-size:11px;font-weight:800;letter-spacing:.16em;white-space:nowrap}
+.ai-generated-notice p{margin:0;color:#cfdcec;font-size:12.5px;line-height:1.7;letter-spacing:-.02em;word-break:keep-all}
+
+.foot-meta{
+  display:flex;
+  flex:0 0 auto;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 24px;
+  width:100%;
+  padding-top:14px;
+  border-top:1px solid rgba(120,190,245,.16);
+}
+.foot-legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot-link{
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  color:#aabbd0;
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+  transition:color .2s;
+}
+.foot-link:hover,.foot-link:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.foot-link-strong{color:#e8f1fc;font-weight:700}
+.foot-copy{margin:0;color:#8da2bd;font-size:11px;letter-spacing:.04em}
+
+/* 저작권 · 이메일 무단수집 안내창 */
+.foot-dialog{
+  width:min(92vw,460px);
+  padding:0;
+  border:1px solid rgba(120,190,245,.4);
+  border-radius:16px;
+  background:#0d1c34;
+  color:#e6effa;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.foot-dialog::backdrop{background:rgba(2,8,20,.62);backdrop-filter:blur(3px)}
+.foot-dialog-inner{padding:26px 26px 22px}
+.foot-dialog-title{margin:0 0 12px;color:#fff;font-size:17px;font-weight:800}
+.foot-dialog-body{margin:0;color:#cfdcec;font-size:14px;line-height:1.8;word-break:keep-all}
+.foot-dialog-close{
+  display:block;
+  width:100%;
+  height:42px;
+  margin-top:20px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(135deg,#1d4f9c,#4b3f99);
+  color:#fff;
+  font:inherit;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+@media(max-width:950px){
+  .family-site{flex-wrap:wrap;justify-content:flex-start;width:100%}
+  .family-site-select{width:min(100%,320px)}
+}
+@media(max-width:600px){
+  footer{flex-direction:column;align-items:flex-start;padding:30px 5%}
+  .footlogo{height:30px}
+  .ai-generated-notice{padding:12px 14px}
+  .foot-meta{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:950px){.nav{background:rgba(12,10,31,.97)!important;border-color:rgba(196,181,253,.25)!important;box-shadow:0 15px 34px rgba(0,0,0,.35)!important;backdrop-filter:blur(18px)!important}.nav-group>.nav-top{color:#f5f1ff!important;border-color:rgba(210,199,255,.13)!important}.nav-group>.nav-top:before{color:#c4b5fd!important}.mega-column{background:rgba(167,139,250,.09)!important}.mega-column li a{color:#d8d0ed!important}}
 
 </style>
 <style>
@@ -416,8 +526,6 @@ footer{background:rgba(5,7,22,.9)!important;border-top:1px solid rgba(196,181,25
 .about-cta{background:linear-gradient(110deg,rgba(12,65,133,.88),rgba(18,91,171,.72) 58%,rgba(21,58,113,.78))!important;border-color:rgba(56,217,255,.42)!important}
 .about-cta a{background:#b8ff38!important;color:#14233b!important;border:1px solid #d5ff8a!important;box-shadow:0 0 18px rgba(184,255,56,.22)!important;transition:transform .2s,box-shadow .2s,background .2s}
 .about-cta a:hover{background:#d0ff75!important;transform:translateY(-2px);box-shadow:0 0 26px rgba(184,255,56,.38)!important}
-.family-site-select{background:rgba(37,135,255,.16)!important;border-color:rgba(56,217,255,.4)!important}
-.family-site-select:focus{border-color:#38d9ff!important;box-shadow:0 0 0 3px rgba(56,217,255,.18)!important}
 @media(max-width:950px){.nav-group>.nav-top:before{color:#38d9ff!important}}
 </style>
 
@@ -466,7 +574,6 @@ body{padding-top:0!important}
 }
 .about-cta a:hover,.header-cta:hover{background:var(--btn-purple-hover)!important;border-color:rgba(215,200,255,.85)!important;transform:translateY(-2px)}
 .menu-toggle{background:var(--btn-purple)!important;border:1px solid var(--btn-purple-line)!important}
-.family-site-select{background:rgba(98,86,220,.18)!important;border-color:rgba(170,150,255,.45)!important}
 
 /* 하단 CTA 카드: 가운데 정렬 */
 .about-cta{text-align:center}
@@ -835,8 +942,10 @@ const PROMO={
         onerror="this.replaceWith(document.createTextNode('WOOSONG INFORMATION COLLEGE'))"
       >
      </a>
-    </div> 
-    <div class="footcopy">우송정보대학 AID 전환 중점 전문대학 지원사업</div>
+    </div>
+    <div class="footcopy">
+      우송정보대학 AID 전환 중점 전문대학 지원사업
+    </div>
   </div>
   <div class="family-site">
     <label class="family-site-label" for="familySite">FAMILY SITE</label>
@@ -847,7 +956,26 @@ const PROMO={
       <option value="https://www.wsi.ac.kr/">우송정보대학</option>
     </select>
   </div>
-</footer></div><!-- /.scroller -->
+  <section class="ai-generated-notice" id="aiGeneratedNotice" aria-labelledby="aiGeneratedTitle">
+    <h4 id="aiGeneratedTitle"><span aria-hidden="true">✦</span> AI GENERATED CONTENT</h4>
+    <p>본 홈페이지는 생성형 AI 기술을 활용해 제작되었으며, 사용된 이미지와 홍보영상도 AI로 생성한 콘텐츠입니다.</p>
+  </section>
+  <div class="foot-meta">
+    <nav class="foot-legal" aria-label="푸터 안내 메뉴">
+      <a class="foot-link foot-link-strong" href="https://www.wsi.ac.kr/page/index.jsp?code=etc0201" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a>
+      <button type="button" class="foot-link" data-foot-dialog="copyright">저작권 안내</button>
+      <button type="button" class="foot-link" data-foot-dialog="email">이메일 무단수집 거부</button>
+    </nav>
+    <p class="foot-copy">© WOOSONG INFORMATION COLLEGE. ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+<dialog class="foot-dialog" id="footDialog" aria-labelledby="footDialogTitle">
+  <div class="foot-dialog-inner">
+    <h3 class="foot-dialog-title" id="footDialogTitle"></h3>
+    <p class="foot-dialog-body"></p>
+    <button type="button" class="foot-dialog-close">닫기</button>
+  </div>
+</dialog></div><!-- /.scroller -->
 <script>
 // 중간 메뉴 클릭 시 고정 헤더와 중간 메뉴 높이를 계산해 섹션 시작 위치로 이동
 document.querySelectorAll('.subnav a, .submenu a[href^="#"]').forEach(link=>{
@@ -1022,6 +1150,30 @@ if(familySite){familySite.addEventListener('change',()=>{const url=familySite.va
   sync();
   window.addEventListener('resize',sync,{passive:true});
   if('ResizeObserver' in window)new ResizeObserver(sync).observe(scroller);
+})();
+
+// 푸터: 저작권 안내 · 이메일 무단수집 거부 팝업
+(function(){
+  const dlg=document.getElementById('footDialog');
+  if(!dlg) return;
+  const title=dlg.querySelector('.foot-dialog-title');
+  const body=dlg.querySelector('.foot-dialog-body');
+  const texts={
+    copyright:{t:'저작권 안내',b:'본 홈페이지에 게시된 글, 이미지, 영상 등 모든 콘텐츠는 우송정보대학 AID사업단의 사업 소개를 위해 제작되었으며, 사전 허락 없이 무단으로 복제·배포·전재하거나 상업적으로 이용할 수 없습니다.'},
+    email:{t:'이메일 무단수집 거부',b:'본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집되는 것을 거부하며, 이를 위반할 경우 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」에 따라 처벌받을 수 있습니다.'}
+  };
+  const closeDlg=()=>{ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+  document.querySelectorAll('[data-foot-dialog]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const d=texts[btn.dataset.footDialog];
+      if(!d) return;
+      title.textContent=d.t;
+      body.textContent=d.b;
+      if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    });
+  });
+  dlg.querySelector('.foot-dialog-close').addEventListener('click',closeDlg);
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) closeDlg(); }); // 바깥 영역을 누르면 닫힘
 })();
 </script>
 </body>
