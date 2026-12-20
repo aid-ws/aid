@@ -1,66 +1,17 @@
 /* =====================================================
    admin.js  ·  우송정보대학 홈페이지 설정 관리
-   - 푸터의 [admin] 텍스트 버튼(data-admin-open)을 누르면 로그인 팝업 → 설정 패널
-   - config.txt를 읽고 수정한 뒤, 저장하기로 반영
-   - 사용법: 각 페이지 푸터에 버튼 1개 + </body> 앞에 <script src="admin.js"></script>
-   - 아이디: aid / 비밀번호: aid2026  (바꾸려면 아래 PW_HASH를 새 비밀번호의 SHA-256 값으로)
+   - 푸터의 [admin] 텍스트 버튼(data-admin-open)을 누르면 바로 설정 패널이 열림 (로그인 없음)
+   - ../config/config.txt를 읽어 입력란 초기값으로 채우고, 수정 후 저장하기로 내려받기
+   - 사용법: 각 페이지 푸터에 버튼 1개 + </body> 앞에 <script src="./js/admin.js"></script>
    ===================================================== */
 (function () {
 'use strict';
 
 var CFG = document.currentScript;
-var CONFIG_URL = (CFG && CFG.getAttribute('data-config')) || 'config.txt';
+var CONFIG_URL = '../config/config.txt';
 var CONFIG_FETCH_URL = new URL(CONFIG_URL, (CFG && CFG.src) || document.baseURI).href;
-var ADMIN_ID = 'aid';
-var PW_HASH  = '9b96839d419f03add8ff56ef20c2f8dfa0d8a44f014a957713817de1f1ae2c70';
 
 /* ===== CORE-START ===== */
-function sha256hex(str) {
-  var K = [
-    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-  ];
-  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-  var bytes = Array.prototype.slice.call(new TextEncoder().encode(str));
-  var bitLen = bytes.length * 8;
-  bytes.push(0x80);
-  while (bytes.length % 64 !== 56) bytes.push(0);
-  var hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
-  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
-             (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
-  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
-  for (var off = 0; off < bytes.length; off += 64) {
-    var w = new Array(64);
-    for (var i = 0; i < 16; i++) {
-      w[i] = (bytes[off+i*4] << 24) | (bytes[off+i*4+1] << 16) | (bytes[off+i*4+2] << 8) | bytes[off+i*4+3];
-    }
-    for (i = 16; i < 64; i++) {
-      var s0 = rotr(w[i-15], 7) ^ rotr(w[i-15], 18) ^ (w[i-15] >>> 3);
-      var s1 = rotr(w[i-2], 17) ^ rotr(w[i-2], 19) ^ (w[i-2] >>> 10);
-      w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
-    }
-    var a=H[0], b=H[1], c=H[2], d=H[3], e=H[4], f=H[5], g=H[6], h=H[7];
-    for (i = 0; i < 64; i++) {
-      var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-      var ch = (e & f) ^ (~e & g);
-      var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
-      var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-      var maj = (a & b) ^ (a & c) ^ (b & c);
-      var t2 = (S0 + maj) | 0;
-      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
-    }
-    H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0;
-    H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
-  }
-  return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
-}
-
 function imageRows(prefix) {
   var rows = [];
   for (var i = 1; i <= 3; i++) {
@@ -185,23 +136,6 @@ button.admin-open:focus-visible{
 .adm-ov button{font:inherit}
 @keyframes admFade{from{opacity:0}to{opacity:1}}
 @keyframes admPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes admShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-
-/* 로그인 */
-.adm-login{position:relative;width:min(380px,100%);padding:36px 30px 28px;border-radius:24px;color:#e8f1fc;background:linear-gradient(160deg,#142848,#0a162c);border:1px solid rgba(120,190,245,.28);box-shadow:0 30px 80px rgba(0,0,0,.55);animation:admPop .26s ease}
-.adm-login.shake{animation:admShake .4s}
-.adm-badge{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 30% 25%,#6cbcff,#1769d2);box-shadow:0 10px 28px rgba(23,105,210,.55)}
-.adm-badge svg{width:24px;height:24px}
-.adm-login h2{margin:0;text-align:center;font-size:21px;font-weight:850}
-.adm-login .sub{margin:6px 0 24px;text-align:center;font-size:13px;color:#9db5d1}
-.adm-login label{display:block;margin:0 0 6px;font-size:12px;font-weight:700;color:#9db5d1}
-.adm-login input{width:100%;height:48px;margin-bottom:14px;padding:0 15px;border-radius:13px;border:1px solid rgba(160,200,240,.25);background:rgba(255,255,255,.06);color:#fff;font-size:15px;outline:0;transition:.15s}
-.adm-login input:focus{border-color:#5db4ff;background:rgba(255,255,255,.09);box-shadow:0 0 0 3px rgba(93,180,255,.2)}
-.adm-err{min-height:20px;margin:-2px 0 8px;font-size:12.5px;color:#ff918c}
-.adm-btn{width:100%;height:50px;border:0;border-radius:13px;color:#fff;font-size:15px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#2a86ec,#1769d2);box-shadow:0 8px 22px rgba(23,105,210,.45);transition:.15s}
-.adm-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.adm-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#9db5d1;font-size:22px;line-height:1;cursor:pointer}
-.adm-close:hover{background:rgba(255,255,255,.08);color:#fff}
 
 /* 관리 패널 */
 .adm-panel{width:min(1000px,100%);height:min(88vh,780px);display:grid;grid-template-columns:232px minmax(0,1fr);border-radius:24px;overflow:hidden;background:#f3f6fb;box-shadow:0 30px 90px rgba(0,0,0,.55);animation:admPop .26s ease}
@@ -292,17 +226,6 @@ var NAV = [
 var ROWS = {};
 SECTIONS.forEach(function (s) { s.rows.forEach(function (r) { ROWS[r.key] = r; }); });
 
-var LOGIN_HTML =
-  '<form class="adm-login" id="admLoginForm" autocomplete="off" role="dialog" aria-modal="true" aria-label="관리자 로그인">' +
-    '<button type="button" class="adm-close" data-adm-close aria-label="닫기">×</button>' +
-    '<div class="adm-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>' +
-    '<h2>관리자 로그인</h2><p class="sub">홈페이지 설정 관리</p>' +
-    '<label for="admUid">아이디</label><input id="admUid" type="text" autocomplete="off" required>' +
-    '<label for="admPw">비밀번호</label><input id="admPw" type="password" autocomplete="off" required>' +
-    '<div class="adm-err" id="admErr" role="alert"></div>' +
-    '<button class="adm-btn" type="submit">로그인</button>' +
-  '</form>';
-
 var PANEL_HTML =
   '<div class="adm-panel" role="dialog" aria-modal="true" aria-label="홈페이지 설정 관리">' +
     '<aside class="adm-side">' +
@@ -310,7 +233,6 @@ var PANEL_HTML =
       NAV.map(function (x, i) { return '<button type="button" class="adm-nav" data-tab="' + i + '"><b>' + (i + 1) + '</b>' + x.n + '</button>'; }).join('') +
       '<div class="adm-side-bottom">' +
         '<button type="button" class="adm-ghost" id="admOpenConfig">다른 config.txt 열기</button><input type="file" id="admFile" accept=".txt,text/plain" hidden>' +
-        '<button type="button" class="adm-ghost" id="admLogout">로그아웃</button>' +
       '</div>' +
     '</aside>' +
     '<section class="adm-main">' +
@@ -329,8 +251,6 @@ var configLoadPromise = null;
 
 function $(s, r) { return (r || document).querySelector(s); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
-function ssGet() { try { return sessionStorage.getItem('cfgAdmin') === '1'; } catch (e) { return false; } }
-function ssSet(on) { try { if (on) sessionStorage.setItem('cfgAdmin', '1'); else sessionStorage.removeItem('cfgAdmin'); } catch (e) {} }
 function lock(on) { document.documentElement.style.overflow = on ? 'hidden' : ''; }
 
 function setStatus(text, kind) {
@@ -505,41 +425,24 @@ async function saveToFile() {
 
 
 /* ---------- 열기 / 닫기 ---------- */
-function openLogin() {
-  ui.login.classList.add('open'); lock(true);
-  $('#admErr').textContent = ''; $('#admPw').value = '';
-  setTimeout(function () { $('#admUid').focus(); }, 30);
-}
 function openPanel() {
-  ui.login.classList.remove('open');
   ui.panel.classList.add('open'); lock(true);
+  // 열 때마다 config.txt에서 읽은 값으로 입력란을 다시 채움 (저장하지 않고 닫은 수정값 제거)
+  if (state.loaded) renderPanes();
   setTab(curTab);
   if (!dirty && !state.loaded) loadFromServer();
 }
 function closeAll(force) {
   if (!force && ui.panel.classList.contains('open') && dirty &&
       !confirm('저장하지 않은 변경사항이 있습니다.\n그래도 닫을까요?')) return;
-  ui.login.classList.remove('open'); ui.panel.classList.remove('open'); lock(false);
+  ui.panel.classList.remove('open'); lock(false);
   setDirty(false);
 }
 
 function wire() {
-  var form = $('#admLoginForm');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if ($('#admUid').value.trim() === ADMIN_ID && sha256hex($('#admPw').value) === PW_HASH) {
-      ssSet(true); openPanel();
-    } else {
-      $('#admErr').textContent = '아이디 또는 비밀번호가 올바르지 않습니다.';
-      $('#admPw').value = ''; $('#admPw').focus();
-      form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
-    }
-  });
-
-  ui.login.addEventListener('mousedown', function (e) { if (e.target === ui.login) closeAll(true); });
   ui.panel.addEventListener('mousedown', function (e) { if (e.target === ui.panel) closeAll(false); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && (ui.login.classList.contains('open') || ui.panel.classList.contains('open'))) closeAll(false);
+    if (e.key === 'Escape' && ui.panel.classList.contains('open')) closeAll(false);
   });
   ui.root.addEventListener('click', function (e) {
     var t = e.target;
@@ -585,7 +488,6 @@ function wire() {
     // 미지원 브라우저에서는 기존 파일 선택 방식 사용
     $('#admFile').click();
   });
-  $('#admLogout').addEventListener('click', function () { ssSet(false); closeAll(false); });
   $('#admFile').addEventListener('change', function (e) {
     var f = e.target.files[0]; if (!f) return;
     configFileHandle = null;
@@ -599,19 +501,19 @@ function wire() {
 function init() {
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   var root = document.createElement('div');
-  root.innerHTML = '<div class="adm-ov" id="admLogin">' + LOGIN_HTML + '</div><div class="adm-ov" id="admPanel">' + PANEL_HTML + '</div>';
+  root.innerHTML = '<div class="adm-ov" id="admPanel">' + PANEL_HTML + '</div>';
   document.body.appendChild(root);
-  ui = { root: root, login: $('#admLogin'), panel: $('#admPanel') };
+  ui = { root: root, panel: $('#admPanel') };
   wire();
 
   // 관리자 창을 열기 전, 페이지 초기화 시점에 config.txt를 먼저 읽습니다.
-  // 따라서 최초 관리자 로그인 시에도 config.txt의 현재 값이 입력란에 표시됩니다.
+  // 따라서 처음 열 때부터 config.txt의 현재 값이 입력란에 표시됩니다.
   loadFromServer();
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-admin-open]'); if (!b) return;
     e.preventDefault();
-    if (ssGet()) openPanel(); else openLogin();
+    openPanel();
   });
 }
 
