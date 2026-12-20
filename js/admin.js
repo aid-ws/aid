@@ -2,7 +2,7 @@
    admin.js  ·  우송정보대학 홈페이지 설정 관리
    - 푸터의 [admin] 텍스트 버튼(data-admin-open)을 누르면 로그인 팝업 → 설정 패널
    - config.txt를 읽고 수정한 뒤, 저장하기로 반영
-   - 사용법: 각 페이지 푸터에 버튼 1개 + </body> 앞에 <script src="admin.js"></script>
+   - 사용법: location 페이지 푸터에 버튼 1개 + </body> 앞에 <script src="./js/admin.js"></script>
    - 아이디: aid / 비밀번호: aid2026  (바꾸려면 아래 PW_HASH를 새 비밀번호의 SHA-256 값으로)
    ===================================================== */
 (function () {
@@ -87,9 +87,12 @@ var SECTIONS = [
       { key: 'popupzone_link_enabled', type: 'bool', label: '게시판 연결' }
     ].concat(imageRows('popupzone')) },
   { title: '4. SNS 및 홍보영상 링크', rows: [
-      { key: 'youtube', type: 'url', label: '유튜브 채널 주소' },
-      { key: 'shorts',  type: 'url', label: '유튜브 쇼츠 주소' },
-      { key: 'insta',   type: 'url', label: '인스타그램 주소' }
+      { key: 'youtube',  type: 'url', label: '유튜브 가로형 영상 1 주소' },
+      { key: 'youtube2', type: 'url', label: '유튜브 가로형 영상 2 주소' },
+      { key: 'shorts',   type: 'url', label: '유튜브 쇼츠 1 주소' },
+      { key: 'shorts2',  type: 'url', label: '유튜브 쇼츠 2 주소' },
+      { key: 'shorts3',  type: 'url', label: '유튜브 쇼츠 3 주소' },
+      { key: 'insta',    type: 'url', label: '인스타그램 주소' }
     ] }
 ];
 
@@ -284,7 +287,7 @@ var NAV = [
   { n: '접속 팝업',   d: '홈페이지에 처음 접속할 때 뜨는 공지 팝업을 설정합니다.' },
   { n: '메인 공지사항', d: '메인 화면의 공지사항 영역을 설정합니다.' },
   { n: '홍보 배너',   d: '메인 POPUP ZONE(홍보 배너)을 설정합니다.' },
-  { n: 'SNS 링크',    d: '유튜브·쇼츠·인스타그램 주소를 설정합니다.' }
+  { n: '홍보 영상·SNS', d: '가로형 유튜브 영상 최대 2개, 쇼츠 최대 3개와 인스타그램 주소를 설정합니다.' }
 ];
 var ROWS = {};
 SECTIONS.forEach(function (s) { s.rows.forEach(function (r) { ROWS[r.key] = r; }); });
