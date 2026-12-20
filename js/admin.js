@@ -2,7 +2,7 @@
    admin.js  ·  우송정보대학 홈페이지 설정 관리
    - 푸터의 [admin] 텍스트 버튼(data-admin-open)을 누르면 로그인 팝업 → 설정 패널
    - config.txt를 읽고 수정한 뒤, 저장하기로 반영
-   - 사용법: location 페이지 푸터에 버튼 1개 + </body> 앞에 <script src="./js/admin.js"></script>
+   - 사용법: 각 페이지 푸터에 버튼 1개 + </body> 앞에 <script src="admin.js"></script>
    - 아이디: aid / 비밀번호: aid2026  (바꾸려면 아래 PW_HASH를 새 비밀번호의 SHA-256 값으로)
    ===================================================== */
 (function () {
@@ -325,6 +325,7 @@ var PANEL_HTML =
 var state = { lines: [], vals: {}, loaded: false };
 var ui = null, dirty = false, curTab = 0;
 var configFileHandle = null;
+var configLoadPromise = null;
 
 function $(s, r) { return (r || document).querySelector(s); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
@@ -419,7 +420,12 @@ function loadText(text, label) {
 }
 
 function loadFromServer() {
-  fetch(CONFIG_FETCH_URL, { cache: 'no-store' })
+  // 페이지가 처음 실행될 때 config.txt를 미리 읽어 초기 입력값으로 사용합니다.
+  // 이미 읽는 중이면 같은 요청을 공유하고, 읽기 실패 시 관리자 패널을 열 때 다시 시도합니다.
+  if (state.loaded) return Promise.resolve();
+  if (configLoadPromise) return configLoadPromise;
+
+  configLoadPromise = fetch(CONFIG_FETCH_URL, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
     .then(function (t) { loadText(t, 'config.txt'); })
     .catch(function (err) {
@@ -428,7 +434,10 @@ function loadFromServer() {
         ? '로컬 파일(file://)로 열면 브라우저 보안 정책상 config.txt 자동 읽기가 차단됩니다. 로컬 서버(Live Server)로 실행하거나 파일 열기를 이용해 주세요.'
         : 'config.txt 자동 읽기에 실패했습니다. 경로·파일명·웹서버 접근 권한을 확인하거나 왼쪽 [다른 config.txt 열기]를 이용해 주세요.';
       setStatus(reason + (err && err.message ? ' (' + err.message + ')' : ''), 'err');
-    });
+    })
+    .then(function () { configLoadPromise = null; });
+
+  return configLoadPromise;
 }
 
 function collectConfigText() {
@@ -505,7 +514,7 @@ function openPanel() {
   ui.login.classList.remove('open');
   ui.panel.classList.add('open'); lock(true);
   setTab(curTab);
-  if (!dirty) loadFromServer();
+  if (!dirty && !state.loaded) loadFromServer();
 }
 function closeAll(force) {
   if (!force && ui.panel.classList.contains('open') && dirty &&
@@ -594,6 +603,10 @@ function init() {
   document.body.appendChild(root);
   ui = { root: root, login: $('#admLogin'), panel: $('#admPanel') };
   wire();
+
+  // 관리자 창을 열기 전, 페이지 초기화 시점에 config.txt를 먼저 읽습니다.
+  // 따라서 최초 관리자 로그인 시에도 config.txt의 현재 값이 입력란에 표시됩니다.
+  loadFromServer();
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-admin-open]'); if (!b) return;
