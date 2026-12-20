@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aid-ws.github.io/aid/sitemap.xml
