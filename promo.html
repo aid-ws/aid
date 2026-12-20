@@ -729,7 +729,7 @@ const PROMO={
      youtube= / youtube1= / youtube2= ... : 영상 주소면 가로 영상, 채널 주소면 유튜브 바로가기 버튼
      shorts=  / shorts1=  / shorts2=  ... : 영상 주소면 쇼츠,     채널 주소면 바로가기 버튼
      적은 개수만큼만 화면에 나옵니다. 영상 줄이 하나도 없으면 위의 기본 영상을 보여줍니다. */
-  fetch('config.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(text=>{
+  fetch('./config/config.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(text=>{
     const found={youtube:[],shorts:[]};
     text.split(/\r?\n/).forEach((line,order)=>{
       const m=line.match(/^\s*(youtube|shorts|insta)(?:_videos|_?(\d+))?\s*=\s*(.+?)\s*$/i);

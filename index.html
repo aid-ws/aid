@@ -1786,7 +1786,7 @@ async function loadAIDNotices(config){
 
 async function loadSiteConfig(){
   let config = {...DEFAULT_SITE_CONFIG};
-  const sources = ['./config.txt', CONFIG_RAW_URL];
+  const sources = ['./config/config.txt', CONFIG_RAW_URL];
   for(const url of sources){
     try{
       config = parseSiteConfig(await fetchConfigText(url));
