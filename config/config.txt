@@ -1,0 +1,106 @@
+# ==========================================
+# 홈페이지 설정
+# ==========================================
+
+# ------------------------------------------
+# [1] 로딩 후, 팝업
+# ------------------------------------------
+# ----- 1. POPUP : 홈페이지 접속 공지 팝업 -----
+
+# 접속 팝업 사용 여부 (true: 표시 / false: 숨김)
+popup_enabled=false
+
+# 접속 팝업 이미지 개수 (최대 3개, 1~3 중에서 선택)
+popup_count=2
+
+# ------------------------------------------
+# 게시판 연결 여부 (true: 연결 / false: 연결 안 함)
+# 홈페이지팀 작업 필요한 부분
+popup_link_enabled=false
+# ------------------------------------------
+# 팝업 1번 이미지 파일명
+popup_image1=main_notice1.jpg
+
+# 팝업 1번 연결 게시글 번호
+popup_board1=게시글번호
+
+# 팝업 2번 이미지 파일명
+popup_image2=main_notice2.jpg
+
+# 팝업 2번 연결 게시글 번호
+popup_board2=게시글번호
+
+# 팝업 3번 이미지 파일명
+popup_image3=main_notice3.jpg
+
+# 팝업 3번 연결 게시글 번호
+popup_board3=게시글번호
+
+# ------------------------------------------
+# [2] index 파일
+#
+# [2-1] index 파일 히어로 섹션 아래 부분1
+# ------------------------------------------
+
+# ----- 2-1. NOTICE : 메인 공지사항 -----
+
+# 메인 공지사항 표시 여부 (true: 표시 / false: 숨김)
+notice_enabled=true
+
+# 메인 공지사항 표시 개수
+notice_count=3
+
+# 게시판 연결 여부 (true: 연결 / false: 연결 안 함)
+# 홈페이지팀 작업 필요한 부분
+notice_link_enabled=true
+
+# ------------------------------------------
+# [2-2] index 파일 히어로 섹션 아래 부분2
+# ------------------------------------------
+# ----- 2-2. POPUPZONE : 메인 홍보 배너 -----
+
+# 메인 POPUP ZONE 표시 여부 (true: 표시 / false: 숨김)
+popupzone_enabled=true
+
+# POPUP ZONE 이미지 개수 (최대 3개, 1~3 중에서 선택)
+popupzone_count=3
+
+# 게시판 연결 여부 (true: 연결 / false: 연결 안 함)
+# 홈페이지팀 작업 필요한 부분
+popupzone_link_enabled=false
+ 
+# 배너 1번 이미지 파일명
+popupzone_image1=popupzone1.jpg
+
+# 배너 1번 연결 게시글 번호
+popupzone_board1=게시글번호
+
+# 배너 2번 이미지 파일명
+popupzone_image2=popupzone2.jpg
+
+# 배너 2번 연결 게시글 번호
+popupzone_board2=게시글번호
+
+# 배너 3번 이미지 파일명
+popupzone_image3=popupzone3.jpg
+
+# 배너 3번 연결 게시글 번호
+popupzone_board3=게시글번호
+
+# ------------------------------------------
+# [3] promo(홍보) 파일
+# ------------------------------------------
+# ----- 3. SNS 및 홍보영상 링크 -----
+
+# 유튜브 가로형 영상 주소
+# 첫 번째 영상은 youtube= 에 입력하세요.
+# 추가 영상은 youtube2=, youtube3= 순서로 입력할 수 있습니다.
+youtube=https://youtu.be/nr472c-xcRo
+
+# 유튜브 쇼츠 영상 주소
+# 첫 번째 쇼츠는 shorts= 에 입력하세요.
+# 추가 쇼츠는 shorts2=, shorts3= 순서로 입력할 수 있습니다.
+shorts=https://youtube.com/shorts/cqeo62djoT0
+
+# 인스타그램 주소
+insta=https://www.instagram.com/woosong_college/
